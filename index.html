@@ -5,13 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>E-Rapor Pondok Pesantren Al Firdaus Kemiling Bandar Lampung</title>
 
+  <!-- Favicon Resmi Pondok Pesantren Al Firdaus dari Google Drive -->
+  <link id="app-favicon" rel="icon" type="image/png" href="https://drive.google.com/thumbnail?id=1z1BQqdI4lb4OpzbOfntyCjeFA3PacErW&sz=w256" />
+  <link rel="apple-touch-icon" href="https://drive.google.com/thumbnail?id=1z1BQqdI4lb4OpzbOfntyCjeFA3PacErW&sz=w512" />
+
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Google Fonts: Inter, Amiri (Kaligrafi Arab), & Times New Roman fallback for Rapor -->
+  <!-- Google Fonts: Plus Jakarta Sans (Modern UI), Amiri (Kaligrafi Arab), & Times New Roman untuk Rapor -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest"></script>
@@ -24,12 +28,29 @@
 
   <style>
     body {
-      font-family: 'Inter', sans-serif;
-      background-color: #f1f5f9;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: #f4f7fb;
+      color: #0f172a;
     }
 
     .font-arab {
       font-family: 'Amiri', serif;
+    }
+
+    /* Pola Geometris Islami (Arabesque Octagon & Star) */
+    .islamic-pattern-bg {
+      background-color: #0b2545;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(14, 165, 233, 0.22) 0%, transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(245, 158, 11, 0.18) 0%, transparent 45%),
+        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23facc15' stroke-opacity='0.09' stroke-width='1'%3E%3Cpath d='M30 0L37.5 22.5L60 30L37.5 37.5L30 60L22.5 37.5L0 30L22.5 22.5Z'/%3E%3Crect x='15' y='15' width='30' height='30' transform='rotate(45 30 30)'/%3E%3Ccircle cx='30' cy='30' r='8'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    .islamic-header-banner {
+      background: linear-gradient(135deg, #0b2545 0%, #134074 52%, #065f46 100%);
+      background-image:
+        url("data:image/svg+xml,%3Csvg width='48' height='48' viewBox='0 0 48 48' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23fbbf24' stroke-opacity='0.08' stroke-width='1'%3E%3Cpath d='M24 0L30 18L48 24L30 30L24 48L18 30L0 24L18 18Z'/%3E%3Ccircle cx='24' cy='24' r='6'/%3E%3C/g%3E%3C/svg%3E"),
+        linear-gradient(135deg, #0b2545 0%, #134074 52%, #065f46 100%);
     }
 
     /* Styling Khusus Dokumen Rapor Resmi A4 */
@@ -39,9 +60,9 @@
       background: #ffffff;
       color: #000000;
       font-family: "Times New Roman", Times, serif;
-      padding: 12mm 15mm;
+      padding: 11mm 14mm;
       margin: 0 auto;
-      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15);
+      box-shadow: 0 20px 35px -10px rgba(11, 37, 69, 0.18);
       box-sizing: border-box;
       position: relative;
     }
@@ -49,7 +70,7 @@
     .rapor-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 11pt;
+      font-size: 10.8pt;
     }
 
     .rapor-table th,
@@ -64,20 +85,20 @@
       text-align: center;
     }
 
-    /* Scrollbar halus */
+    /* Custom Scrollbar */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
     }
     ::-webkit-scrollbar-track {
-      background: #f1f5f9;
+      background: #e2e8f0;
     }
     ::-webkit-scrollbar-thumb {
-      background: #cbd5e1;
+      background: #94a3b8;
       border-radius: 9999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #94a3b8;
+      background: #64748b;
     }
 
     /* Print Media Query untuk Cetak Presisi A4 */
@@ -115,113 +136,116 @@
     }
   </style>
 </head>
-<body class="text-slate-800 antialiased">
+<body class="antialiased selection:bg-amber-200 selection:text-slate-900">
 
   <!-- TOAST NOTIFICATION CONTAINER -->
   <div id="toast-container" class="no-print fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm"></div>
 
-  <!-- HALAMAN LOGIN RESMI (USERNAME & PASSWORD) -->
-  <div id="login-modal" class="no-print fixed inset-0 z-50 bg-gradient-to-br from-emerald-950 via-emerald-900 to-slate-900 flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-white rounded-3xl shadow-2xl max-w-md w-full overflow-hidden border border-emerald-700/30 my-auto">
-      <div class="bg-emerald-800 text-white p-6 text-center relative border-b-4 border-amber-400">
-        <div class="w-16 h-16 mx-auto mb-3 bg-white rounded-full p-1.5 shadow-md flex items-center justify-center">
-          <!-- SVG Logo Pesantren -->
-          <svg viewBox="0 0 100 100" class="w-full h-full">
-            <circle cx="50" cy="50" r="46" fill="#facc15" stroke="#15803d" stroke-width="4"/>
-            <circle cx="50" cy="50" r="36" fill="#0284c7"/>
-            <path d="M25 65 Q50 55 75 65 L75 75 Q50 65 25 75 Z" fill="#ffffff"/>
-            <path d="M50 20 L56 45 L50 60 L44 45 Z" fill="#f97316"/>
-            <circle cx="50" cy="18" r="3" fill="#facc15"/>
-          </svg>
+  <!-- ==================================================================== -->
+  <!-- HALAMAN LOGIN MODERN ISLAMI-EDUKATIF (USERNAME & PASSWORD)           -->
+  <!-- ==================================================================== -->
+  <div id="login-modal" class="no-print fixed inset-0 z-50 islamic-pattern-bg flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl max-w-md w-full overflow-hidden border-2 border-amber-400/60 my-auto">
+      <!-- Top Hero Banner dengan Logo Resmi -->
+      <div class="islamic-header-banner text-white p-7 text-center relative border-b-4 border-amber-400">
+        <div class="w-24 h-24 mx-auto mb-3 bg-white rounded-full p-1.5 shadow-xl ring-4 ring-amber-400/50 flex items-center justify-center overflow-hidden">
+          <img
+            src="https://drive.google.com/thumbnail?id=1z1BQqdI4lb4OpzbOfntyCjeFA3PacErW&sz=w500"
+            alt="Logo Pondok Pesantren Al Firdaus"
+            class="w-full h-full object-contain rounded-full"
+            onerror="handleLogoImageError(this)"
+          />
         </div>
-        <h2 class="font-arab text-2xl text-amber-300 leading-tight">المعهد الفردوس كيميلينج بندار لمفونج</h2>
-        <h1 class="text-base sm:text-lg font-bold tracking-wide mt-1">PONDOK PESANTREN AL FIRDAUS</h1>
-        <p class="text-xs text-emerald-100 mt-0.5">Portal E-Rapor Terpadu • Kemiling Bandar Lampung</p>
+        <h2 class="font-arab text-2xl sm:text-3xl text-amber-300 leading-tight drop-shadow">المعهد الفردوس كيميلينج بندار لمفونج</h2>
+        <h1 class="text-base sm:text-lg font-extrabold tracking-wide mt-1 text-white">PONDOK PESANTREN AL FIRDAUS</h1>
+        <p class="text-xs text-sky-100 mt-1 font-medium">Sistem Informasi E-Rapor Digital • Kemiling Bandar Lampung</p>
       </div>
 
-      <form onsubmit="handleLoginSubmit(event)" class="p-6 space-y-4">
-        <div id="login-error-box" class="hidden bg-rose-50 border border-rose-200 text-rose-700 text-xs font-medium p-3 rounded-xl flex items-center gap-2">
+      <form onsubmit="handleLoginSubmit(event)" class="p-6 sm:p-7 space-y-4">
+        <div id="login-error-box" class="hidden bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold p-3 rounded-xl flex items-center gap-2">
           <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
           <span id="login-error-text">Username atau password salah.</span>
         </div>
 
         <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Username</label>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Username Akun</label>
           <div class="relative">
-            <i data-lucide="user" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3"></i>
-            <input type="text" id="login-username" required autocomplete="username" placeholder="Masukkan username Anda..." class="w-full bg-slate-50 border border-slate-300 rounded-xl pl-10 pr-3.5 py-2.5 text-sm font-medium focus:bg-white focus:ring-2 focus:ring-emerald-600 outline-none transition">
+            <i data-lucide="user" class="w-4 h-4 text-sky-700 absolute left-3.5 top-3"></i>
+            <input type="text" id="login-username" required autocomplete="username" placeholder="Masukkan username Anda..." class="w-full bg-slate-50 border border-slate-300 rounded-xl pl-10 pr-3.5 py-2.5 text-sm font-medium focus:bg-white focus:ring-2 focus:ring-sky-600 focus:border-sky-600 outline-none transition">
           </div>
         </div>
 
         <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Password</label>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Kata Sandi (Password)</label>
           <div class="relative">
-            <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute left-3.5 top-3"></i>
-            <input type="password" id="login-password" required autocomplete="current-password" placeholder="Masukkan password..." class="w-full bg-slate-50 border border-slate-300 rounded-xl pl-10 pr-10 py-2.5 text-sm font-medium focus:bg-white focus:ring-2 focus:ring-emerald-600 outline-none transition">
+            <i data-lucide="lock" class="w-4 h-4 text-sky-700 absolute left-3.5 top-3"></i>
+            <input type="password" id="login-password" required autocomplete="current-password" placeholder="Masukkan password..." class="w-full bg-slate-50 border border-slate-300 rounded-xl pl-10 pr-10 py-2.5 text-sm font-medium focus:bg-white focus:ring-2 focus:ring-sky-600 focus:border-sky-600 outline-none transition">
             <button type="button" onclick="togglePasswordVisibility()" class="absolute right-3 top-2.5 text-slate-400 hover:text-slate-600">
               <i data-lucide="eye" id="login-eye-icon" class="w-4 h-4"></i>
             </button>
           </div>
         </div>
 
-        <button type="submit" class="w-full bg-emerald-700 hover:bg-emerald-800 text-white font-bold py-2.5 px-4 rounded-xl shadow-md hover:shadow-lg transition flex items-center justify-center gap-2 text-sm">
-          <i data-lucide="log-in" class="w-4 h-4"></i> Masuk ke Sistem E-Rapor
+        <button type="submit" class="w-full bg-gradient-to-r from-[#0b2545] via-[#134074] to-[#065f46] hover:opacity-95 text-white font-bold py-3 px-4 rounded-xl shadow-lg shadow-sky-900/20 transition flex items-center justify-center gap-2 text-sm border border-amber-400/40">
+          <i data-lucide="log-in" class="w-4 h-4 text-amber-300"></i> Masuk ke Portal E-Rapor
         </button>
 
         <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
-          <button type="button" onclick="fillDemoAdminLogin()" class="text-emerald-700 hover:text-emerald-800 font-semibold flex items-center gap-1 bg-emerald-50 hover:bg-emerald-100 px-2.5 py-1.5 rounded-lg transition">
-            <i data-lucide="key-round" class="w-3.5 h-3.5"></i> Isi Demo Admin
+          <button type="button" onclick="fillDemoAdminLogin()" class="text-[#134074] hover:text-[#0b2545] font-bold flex items-center gap-1.5 bg-sky-50 hover:bg-sky-100 border border-sky-200 px-3 py-1.5 rounded-xl transition">
+            <i data-lucide="key-round" class="w-3.5 h-3.5 text-amber-600"></i> Isi Demo Admin
           </button>
           <span id="cloud-status-badge-login" class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 font-medium">
-            Mode Penyimpanan Lokal
+            Penyimpanan Lokal
           </span>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- MAIN APP LAYOUT -->
+  <!-- ==================================================================== -->
+  <!-- MAIN APP SHELL                                                       -->
+  <!-- ==================================================================== -->
   <div id="app-shell" class="hidden min-h-screen flex flex-col">
 
-    <!-- TOP NAVBAR -->
-    <header class="no-print bg-emerald-900 text-white shadow-md sticky top-0 z-30">
+    <!-- TOP NAVBAR BERNUANSA ROYAL BLUE, EMERALD & GOLD -->
+    <header class="no-print islamic-header-banner text-white shadow-lg sticky top-0 z-30 border-b-2 border-amber-400">
       <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
-          <div class="w-10 h-10 bg-white rounded-full p-1 flex items-center justify-center shrink-0">
-            <svg viewBox="0 0 100 100" class="w-full h-full">
-              <circle cx="50" cy="50" r="46" fill="#facc15" stroke="#15803d" stroke-width="5"/>
-              <circle cx="50" cy="50" r="35" fill="#0284c7"/>
-              <path d="M25 65 Q50 55 75 65 L75 75 Q50 65 25 75 Z" fill="#ffffff"/>
-              <path d="M50 20 L56 45 L50 60 L44 45 Z" fill="#f97316"/>
-            </svg>
+          <div class="w-11 h-11 bg-white rounded-full p-1 flex items-center justify-center shrink-0 shadow-md ring-2 ring-amber-400 overflow-hidden">
+            <img
+              src="https://drive.google.com/thumbnail?id=1z1BQqdI4lb4OpzbOfntyCjeFA3PacErW&sz=w256"
+              alt="Logo Al Firdaus"
+              class="w-full h-full object-contain rounded-full"
+              onerror="handleLogoImageError(this)"
+            />
           </div>
           <div>
             <div class="flex items-center gap-2">
-              <span class="font-bold text-base sm:text-lg leading-none">E-Rapor Al Firdaus</span>
-              <span class="hidden sm:inline-block text-[11px] bg-emerald-700 text-emerald-100 px-2 py-0.5 rounded-full">Kemiling - Bandar Lampung</span>
+              <span class="font-extrabold text-base sm:text-lg tracking-tight text-white">E-Rapor Al Firdaus</span>
+              <span class="hidden sm:inline-block text-[11px] bg-amber-400/20 border border-amber-300/40 text-amber-200 font-semibold px-2.5 py-0.5 rounded-full">Kemiling • Bandar Lampung</span>
             </div>
-            <p class="text-xs text-emerald-200 mt-0.5" id="header-semester-info">Semester Ganjil • TA 2026-2027</p>
+            <p class="text-xs text-sky-100 mt-0.5 font-medium" id="header-semester-info">Semester Ganjil • TA 2026-2027</p>
           </div>
         </div>
 
         <!-- User & Sync Controls -->
         <div class="flex items-center gap-2 flex-wrap">
-          <button onclick="openModal('modal-sync')" class="flex items-center gap-1.5 bg-emerald-800 hover:bg-emerald-700 border border-emerald-600 text-xs font-medium px-3 py-2 rounded-xl transition">
+          <button onclick="openModal('modal-sync')" class="flex items-center gap-1.5 bg-white/10 hover:bg-white/20 backdrop-blur-xs border border-white/20 text-xs font-semibold px-3 py-2 rounded-xl transition">
             <span id="sync-indicator-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
             <span id="sync-indicator-text">Sinkronisasi & Cloud</span>
           </button>
 
-          <button onclick="openModal('modal-github-guide')" class="hidden md:flex items-center gap-1.5 bg-slate-800 hover:bg-slate-700 text-xs font-medium px-3 py-2 rounded-xl transition">
-            <i data-lucide="github" class="w-3.5 h-3.5"></i> Deploy GitHub
+          <button onclick="openModal('modal-github-guide')" class="hidden md:flex items-center gap-1.5 bg-slate-900/60 hover:bg-slate-900 border border-white/15 text-xs font-semibold px-3 py-2 rounded-xl transition">
+            <i data-lucide="github" class="w-3.5 h-3.5 text-amber-300"></i> Deploy GitHub
           </button>
 
-          <div class="flex items-center gap-2 bg-white/10 px-3 py-1.5 rounded-xl">
-            <div class="w-7 h-7 rounded-full bg-amber-400 text-emerald-950 font-bold text-xs flex items-center justify-center" id="active-user-avatar">A</div>
+          <div class="flex items-center gap-2 bg-white/15 backdrop-blur-xs border border-amber-300/30 px-3 py-1.5 rounded-xl">
+            <div class="w-7 h-7 rounded-full bg-gradient-to-br from-amber-300 to-amber-500 text-slate-950 font-extrabold text-xs flex items-center justify-center shadow-xs" id="active-user-avatar">A</div>
             <div class="hidden sm:block">
-              <div class="text-xs font-semibold leading-tight" id="active-user-name">Administrator</div>
-              <div class="text-[10px] text-amber-300 leading-tight" id="active-user-role">Admin Utama</div>
+              <div class="text-xs font-bold leading-tight text-white" id="active-user-name">Administrator</div>
+              <div class="text-[10px] text-amber-300 font-medium leading-tight" id="active-user-role">Admin Utama</div>
             </div>
-            <button onclick="logoutUser()" title="Keluar / Ganti Akun" class="ml-1 p-1.5 rounded-lg bg-rose-600/80 hover:bg-rose-600 text-white transition flex items-center gap-1 text-xs font-semibold">
+            <button onclick="logoutUser()" title="Keluar / Ganti Akun" class="ml-1 p-1.5 rounded-lg bg-rose-600/90 hover:bg-rose-600 text-white transition flex items-center gap-1 text-xs font-semibold shadow-xs">
               <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
               <span class="hidden md:inline">Keluar</span>
             </button>
@@ -230,21 +254,21 @@
       </div>
 
       <!-- NAVIGATION TABS -->
-      <nav class="bg-emerald-950/60 border-t border-emerald-800 overflow-x-auto">
+      <nav class="bg-[#081b33]/90 border-t border-white/10 overflow-x-auto">
         <div class="max-w-7xl mx-auto px-4 flex space-x-1">
-          <button onclick="switchTab('input-nilai')" data-tab="input-nilai" class="nav-tab active-tab flex items-center gap-2 px-4 py-2.5 text-sm font-medium border-b-2 border-amber-400 text-amber-300 whitespace-nowrap transition">
-            <i data-lucide="edit-3" class="w-4 h-4"></i> Input Nilai & Checklist Mapel
+          <button onclick="switchTab('input-nilai')" data-tab="input-nilai" class="nav-tab active-tab flex items-center gap-2 px-4 py-2.5 text-sm font-semibold border-b-2 border-amber-400 text-amber-300 whitespace-nowrap transition">
+            <i data-lucide="edit-3" class="w-4 h-4"></i> Input Nilai & Deskripsi Otomatis
           </button>
-          <button onclick="switchTab('pratinjau-rapor')" data-tab="pratinjau-rapor" class="nav-tab flex items-center gap-2 px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-emerald-100 hover:text-white whitespace-nowrap transition">
+          <button onclick="switchTab('pratinjau-rapor')" data-tab="pratinjau-rapor" class="nav-tab flex items-center gap-2 px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-sky-100 hover:text-white whitespace-nowrap transition">
             <i data-lucide="printer" class="w-4 h-4"></i> Pratinjau & Cetak Rapor
           </button>
-          <button onclick="switchTab('data-santri')" data-tab="data-santri" class="nav-tab flex items-center gap-2 px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-emerald-100 hover:text-white whitespace-nowrap transition">
+          <button onclick="switchTab('data-santri')" data-tab="data-santri" class="nav-tab flex items-center gap-2 px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-sky-100 hover:text-white whitespace-nowrap transition">
             <i data-lucide="users" class="w-4 h-4"></i> Data Santri
           </button>
-          <button onclick="switchTab('akun-musyrif')" data-tab="akun-musyrif" id="nav-tab-musyrif" class="nav-tab flex items-center gap-2 px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-emerald-100 hover:text-white whitespace-nowrap transition">
+          <button onclick="switchTab('akun-musyrif')" data-tab="akun-musyrif" id="nav-tab-musyrif" class="nav-tab flex items-center gap-2 px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-sky-100 hover:text-white whitespace-nowrap transition">
             <i data-lucide="shield-check" class="w-4 h-4"></i> Akun Musyrif/ah
           </button>
-          <button onclick="switchTab('pengaturan-master')" data-tab="pengaturan-master" id="nav-tab-pengaturan" class="nav-tab flex items-center gap-2 px-4 py-2.5 text-sm font-medium border-b-2 border-transparent text-emerald-100 hover:text-white whitespace-nowrap transition">
+          <button onclick="switchTab('pengaturan-master')" data-tab="pengaturan-master" id="nav-tab-pengaturan" class="nav-tab flex items-center gap-2 px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-sky-100 hover:text-white whitespace-nowrap transition">
             <i data-lucide="settings" class="w-4 h-4"></i> Kurikulum & Kop Rapor
           </button>
         </div>
@@ -255,51 +279,57 @@
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6">
 
       <!-- ============================================================== -->
-      <!-- TAB 1: INPUT NILAI CEPAT & CHECKLIST MAPEL PER TINGKAT         -->
+      <!-- TAB 1: INPUT NILAI CEPAT, CHECKLIST MAPEL & DESKRIPSI OTOMATIS -->
       <!-- ============================================================== -->
       <section id="tab-input-nilai" class="tab-section space-y-5">
+
+        <!-- Ringkasan Statistik Edukatif Tingkat Aktif -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4" id="level-summary-cards">
+          <!-- Dirender dinamis via JS -->
+        </div>
+
         <!-- Filter & Action Bar -->
-        <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200/90 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div class="flex flex-wrap items-center gap-3">
             <div>
-              <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Pilih Jenjang Tingkat</label>
-              <select id="filter-kelas-input" onchange="onInputLevelChange()" class="bg-emerald-50 border border-emerald-300 text-emerald-950 rounded-xl px-3.5 py-2 text-sm font-bold focus:ring-2 focus:ring-emerald-500 outline-none">
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Pilih Jenjang Tingkat</label>
+              <select id="filter-kelas-input" onchange="onInputLevelChange()" class="bg-sky-50 border border-sky-300 text-[#0b2545] rounded-xl px-3.5 py-2 text-sm font-extrabold focus:ring-2 focus:ring-sky-600 outline-none">
                 <!-- Diisi dinamis -->
               </select>
             </div>
             <div class="flex-1 min-w-[200px]">
-              <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Cari Nama Santri</label>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Cari Nama Santri</label>
               <div class="relative">
                 <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
-                <input type="text" id="search-santri-input" oninput="renderGradeGrid()" placeholder="Ketik nama santri..." class="w-full bg-slate-50 border border-slate-300 rounded-xl pl-9 pr-3 py-2 text-sm focus:ring-2 focus:ring-emerald-500 outline-none">
+                <input type="text" id="search-santri-input" oninput="renderGradeGrid()" placeholder="Ketik nama santri..." class="w-full bg-slate-50 border border-slate-300 rounded-xl pl-9 pr-3 py-2 text-sm focus:ring-2 focus:ring-sky-600 outline-none">
               </div>
             </div>
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
-            <button onclick="regenerateAllDescriptionsForClass()" class="flex items-center gap-1.5 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 px-3.5 py-2 rounded-xl text-sm font-semibold transition">
-              <i data-lucide="sparkles" class="w-4 h-4"></i> Update Deskripsi Otomatis
+            <button onclick="regenerateAllDescriptionsForClass()" class="flex items-center gap-1.5 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 px-3.5 py-2 rounded-xl text-sm font-bold transition shadow-2xs">
+              <i data-lucide="sparkles" class="w-4 h-4 text-amber-600"></i> Generate Ulang Semua Deskripsi
             </button>
-            <button onclick="exportLegerExcel()" class="flex items-center gap-1.5 bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2 rounded-xl text-sm font-semibold shadow-sm transition">
+            <button onclick="exportLegerExcel()" class="flex items-center gap-1.5 bg-gradient-to-r from-[#065f46] to-[#047857] hover:opacity-95 text-white px-4 py-2 rounded-xl text-sm font-bold shadow-sm transition">
               <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Unduh Excel (.xlsx)
             </button>
           </div>
         </div>
 
         <!-- PANEL CHECKLIST MATA PELAJARAN AKTIF UNTUK TINGKAT YANG DIPILIH -->
-        <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 space-y-3">
+        <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200/90 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div class="flex items-center gap-2">
-              <span class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center">
+            <div class="flex items-center gap-2.5">
+              <span class="w-8 h-8 rounded-xl bg-sky-100 text-[#134074] flex items-center justify-center border border-sky-200">
                 <i data-lucide="check-square" class="w-4 h-4"></i>
               </span>
               <div>
-                <h3 class="text-sm font-bold text-slate-800">Checklist Mata Pelajaran Aktif — <span id="checklist-banner-level" class="text-emerald-700">Tingkat 6 (Enam)</span></h3>
-                <p class="text-xs text-slate-500">Centang mata pelajaran yang diajarkan pada tingkat ini. Kolom nilai & tabel rapor otomatis menyesuaikan.</p>
+                <h3 class="text-sm font-bold text-slate-800">Checklist Mata Pelajaran Aktif — <span id="checklist-banner-level" class="text-[#134074]">Tingkat 6 (Enam)</span></h3>
+                <p class="text-xs text-slate-500">Centang mata pelajaran yang diajarkan pada tingkat ini. Predikat mutu huruf (<span class="font-semibold text-emerald-700">A: Sangat Baik</span>, <span class="font-semibold text-sky-700">B: Baik</span>, <span class="font-semibold text-amber-700">C: Cukup</span>, <span class="font-semibold text-rose-700">D: Perlu Bimbingan</span>) & deskripsi terhitung otomatis.</p>
               </div>
             </div>
             <div class="flex items-center gap-1.5">
-              <button onclick="toggleAllSubjectsForCurrentLevel(true)" class="text-xs font-semibold text-emerald-700 hover:bg-emerald-50 border border-emerald-200 px-2.5 py-1.5 rounded-lg transition">
+              <button onclick="toggleAllSubjectsForCurrentLevel(true)" class="text-xs font-bold text-[#134074] hover:bg-sky-50 border border-sky-200 px-2.5 py-1.5 rounded-lg transition">
                 Centang Semua
               </button>
               <button onclick="toggleAllSubjectsForCurrentLevel(false)" class="text-xs font-semibold text-slate-600 hover:bg-slate-100 border border-slate-200 px-2.5 py-1.5 rounded-lg transition">
@@ -308,13 +338,13 @@
             </div>
           </div>
 
-          <div id="quick-level-subject-checklist" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-4 gap-2 pt-1">
+          <div id="quick-level-subject-checklist" class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
             <!-- Checkbox mapel dirender di sini -->
           </div>
         </div>
 
         <!-- Spreadsheet Grid Container -->
-        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden">
           <div class="overflow-x-auto">
             <table class="w-full text-sm text-left border-collapse" id="grade-grid-table">
               <!-- Diisi via JS -->
@@ -328,16 +358,16 @@
       <!-- ============================================================== -->
       <section id="tab-pratinjau-rapor" class="tab-section hidden space-y-5">
         <!-- Toolbar Cetak & Pilih Santri -->
-        <div class="no-print bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="no-print bg-white p-4 rounded-2xl shadow-sm border border-slate-200/90 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div class="flex flex-wrap items-center gap-3">
             <div>
-              <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Tingkat / Kelas</label>
-              <select id="preview-kelas-select" onchange="populatePreviewSantriSelect()" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm font-medium outline-none">
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Tingkat / Kelas</label>
+              <select id="preview-kelas-select" onchange="populatePreviewSantriSelect()" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold outline-none">
               </select>
             </div>
             <div class="min-w-[230px]">
-              <label class="block text-[11px] font-semibold uppercase tracking-wider text-slate-500 mb-1">Pilih Santri</label>
-              <select id="preview-santri-select" onchange="renderRaporPreview()" class="w-full bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold text-emerald-900 outline-none">
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Pilih Santri</label>
+              <select id="preview-santri-select" onchange="renderRaporPreview()" class="w-full bg-sky-50 border border-sky-300 rounded-xl px-3 py-2 text-sm font-bold text-[#0b2545] outline-none">
               </select>
             </div>
             <div class="flex items-end gap-1.5 pt-4">
@@ -351,20 +381,20 @@
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
-            <button onclick="openEditSingleRaporModal()" class="flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 px-3.5 py-2 rounded-xl text-sm font-semibold transition">
-              <i data-lucide="file-edit" class="w-4 h-4"></i> Edit Catatan Santri Ini
+            <button onclick="openEditSingleRaporModal()" class="flex items-center gap-1.5 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 px-3.5 py-2 rounded-xl text-sm font-bold transition">
+              <i data-lucide="file-edit" class="w-4 h-4 text-amber-600"></i> Edit Manual Deskripsi & Catatan
             </button>
-            <button onclick="downloadSinglePDF()" class="flex items-center gap-1.5 bg-rose-600 hover:bg-rose-700 text-white px-4 py-2 rounded-xl text-sm font-semibold shadow-sm transition">
+            <button onclick="downloadSinglePDF()" class="flex items-center gap-1.5 bg-rose-600 hover:bg-rose-700 text-white px-4 py-2 rounded-xl text-sm font-bold shadow-sm transition">
               <i data-lucide="file-down" class="w-4 h-4"></i> Unduh PDF (1 Santri)
             </button>
-            <button onclick="printAllClassRapor()" class="flex items-center gap-1.5 bg-emerald-800 hover:bg-emerald-900 text-white px-4 py-2 rounded-xl text-sm font-semibold shadow-sm transition">
-              <i data-lucide="printer" class="w-4 h-4"></i> Cetak / PDF Satu Tingkat
+            <button onclick="printAllClassRapor()" class="flex items-center gap-1.5 bg-[#0b2545] hover:bg-[#134074] text-white px-4 py-2 rounded-xl text-sm font-bold shadow-sm transition">
+              <i data-lucide="printer" class="w-4 h-4 text-amber-300"></i> Cetak / PDF Satu Tingkat
             </button>
           </div>
         </div>
 
         <!-- Wrapper Pratinjau Rapor A4 -->
-        <div id="print-area-wrapper" class="bg-slate-300/70 p-4 sm:p-8 rounded-2xl overflow-x-auto flex flex-col items-center gap-8">
+        <div id="print-area-wrapper" class="bg-slate-200/80 p-4 sm:p-8 rounded-2xl overflow-x-auto flex flex-col items-center gap-8 border border-slate-300">
           <div id="rapor-preview-container">
             <!-- Lembar Rapor A4 dirender di sini -->
           </div>
@@ -375,9 +405,9 @@
       <!-- TAB 3: DATA SANTRI                                             -->
       <!-- ============================================================== -->
       <section id="tab-data-santri" class="tab-section hidden space-y-5">
-        <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200/90 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div class="flex flex-wrap items-center gap-3">
-            <select id="santri-filter-kelas" onchange="renderSantriTable()" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm font-medium outline-none">
+            <select id="santri-filter-kelas" onchange="renderSantriTable()" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold outline-none">
               <option value="ALL">Semua Tingkat Binaan</option>
             </select>
             <div class="relative min-w-[220px]">
@@ -394,13 +424,13 @@
             <button onclick="downloadTemplateSantriExcel()" class="flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-2 rounded-xl text-xs font-semibold transition" title="Unduh Template Excel Impor Santri">
               <i data-lucide="download" class="w-3.5 h-3.5"></i> Template
             </button>
-            <button onclick="openSantriModal()" class="flex items-center gap-1.5 bg-emerald-700 hover:bg-emerald-800 text-white px-4 py-2 rounded-xl text-sm font-semibold shadow-sm transition">
-              <i data-lucide="plus" class="w-4 h-4"></i> Tambah Santri
+            <button onclick="openSantriModal()" class="flex items-center gap-1.5 bg-[#134074] hover:bg-[#0b2545] text-white px-4 py-2 rounded-xl text-sm font-bold shadow-sm transition">
+              <i data-lucide="plus" class="w-4 h-4 text-amber-300"></i> Tambah Santri
             </button>
           </div>
         </div>
 
-        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden">
           <div class="overflow-x-auto">
             <table class="w-full text-sm text-left">
               <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 uppercase text-xs">
@@ -410,7 +440,7 @@
                   <th class="px-4 py-3">Nama Lengkap Santri</th>
                   <th class="px-4 py-3">Tingkat</th>
                   <th class="px-4 py-3">Musyrif / Musyrifah</th>
-                  <th class="px-4 py-3 text-center">Rata-rata Nilai</th>
+                  <th class="px-4 py-3 text-center">Rata-rata & Mutu</th>
                   <th class="px-4 py-3 text-right">Aksi</th>
                 </tr>
               </thead>
@@ -426,24 +456,24 @@
       <!-- TAB 4: KELOLA AKUN MUSYRIF / MUSYRIFAH (KHUSUS ADMIN)          -->
       <!-- ============================================================== -->
       <section id="tab-akun-musyrif" class="tab-section hidden space-y-5">
-        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200/90 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h2 class="text-lg font-bold text-slate-800 flex items-center gap-2">
-              <i data-lucide="shield-check" class="w-5 h-5 text-emerald-700"></i> Manajemen Akun Musyrif & Musyrifah
+            <h2 class="text-lg font-extrabold text-slate-800 flex items-center gap-2">
+              <i data-lucide="shield-check" class="w-5 h-5 text-[#134074]"></i> Manajemen Akun Musyrif & Musyrifah
             </h2>
             <p class="text-xs text-slate-500 mt-0.5">Sebagai Admin Utama, Anda dapat membuatkan akun login (Username & Password) untuk para Musyrif/Musyrifah serta menentukan tingkat binaan masing-masing.</p>
           </div>
           <div class="flex items-center gap-2">
-            <button onclick="openChangeAdminPasswordModal()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-semibold px-3.5 py-2.5 rounded-xl flex items-center gap-1.5 transition">
-              <i data-lucide="key" class="w-4 h-4"></i> Ubah Password Admin
+            <button onclick="openChangeAdminPasswordModal()" class="bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs sm:text-sm font-bold px-3.5 py-2.5 rounded-xl flex items-center gap-1.5 transition">
+              <i data-lucide="key" class="w-4 h-4 text-amber-600"></i> Ubah Password Admin
             </button>
-            <button onclick="openMusyrifModal()" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl flex items-center gap-1.5 shadow-sm transition">
-              <i data-lucide="user-plus" class="w-4 h-4"></i> Buat Akun Musyrif/ah Baru
+            <button onclick="openMusyrifModal()" class="bg-[#134074] hover:bg-[#0b2545] text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl flex items-center gap-1.5 shadow-sm transition">
+              <i data-lucide="user-plus" class="w-4 h-4 text-amber-300"></i> Buat Akun Musyrif/ah Baru
             </button>
           </div>
         </div>
 
-        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden">
           <div class="overflow-x-auto">
             <table class="w-full text-sm text-left">
               <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 uppercase text-xs">
@@ -471,19 +501,19 @@
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
 
           <!-- Pengaturan Checklist Mata Pelajaran Per Tingkat & KKM -->
-          <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+          <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200/90 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
-              <h3 class="font-bold text-base text-slate-800 flex items-center gap-2">
-                <i data-lucide="check-square" class="w-5 h-5 text-emerald-700"></i> Checklist Mapel & KKM Per Tingkat
+              <h3 class="font-extrabold text-base text-slate-800 flex items-center gap-2">
+                <i data-lucide="check-square" class="w-5 h-5 text-[#134074]"></i> Checklist Mapel & KKM Per Tingkat
               </h3>
-              <button onclick="addNewCustomSubject()" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold px-3 py-1.5 rounded-lg flex items-center gap-1 transition">
-                <i data-lucide="plus" class="w-3.5 h-3.5"></i> Tambah Mapel Kustom
+              <button onclick="addNewCustomSubject()" class="bg-[#134074] hover:bg-[#0b2545] text-white text-xs font-bold px-3 py-1.5 rounded-lg flex items-center gap-1 transition">
+                <i data-lucide="plus" class="w-3.5 h-3.5 text-amber-300"></i> Tambah Mapel Kustom
               </button>
             </div>
 
-            <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <label class="text-xs font-bold text-emerald-950">Atur Checklist Kurikulum Untuk Tingkat:</label>
-              <select id="settings-curriculum-level" onchange="renderSettingsTab()" class="bg-white border border-emerald-300 rounded-lg px-3 py-1.5 text-sm font-bold text-emerald-900 outline-none">
+            <div class="bg-sky-50/80 border border-sky-200 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <label class="text-xs font-bold text-[#0b2545]">Atur Checklist Kurikulum Untuk Tingkat:</label>
+              <select id="settings-curriculum-level" onchange="renderSettingsTab()" class="bg-white border border-sky-300 rounded-lg px-3 py-1.5 text-sm font-extrabold text-[#0b2545] outline-none">
                 <option value="1 (Satu)">1 (Satu)</option>
                 <option value="2 (Dua)">2 (Dua)</option>
                 <option value="3 (Tiga)">3 (Tiga)</option>
@@ -501,64 +531,64 @@
           </div>
 
           <!-- Pengaturan Kop & Identitas Rapor -->
-          <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+          <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200/90 space-y-4">
             <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-              <h3 class="font-bold text-base text-slate-800 flex items-center gap-2">
-                <i data-lucide="file-text" class="w-5 h-5 text-emerald-700"></i> Identitas Kop & Tanda Tangan Rapor
+              <h3 class="font-extrabold text-base text-slate-800 flex items-center gap-2">
+                <i data-lucide="file-text" class="w-5 h-5 text-[#134074]"></i> Identitas Kop & Tanda Tangan Rapor
               </h3>
-              <button onclick="saveKopSettings()" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold px-3.5 py-1.5 rounded-lg transition">
+              <button onclick="saveKopSettings()" class="bg-[#065f46] hover:bg-[#047857] text-white text-xs font-bold px-3.5 py-1.5 rounded-lg transition">
                 Simpan Pengaturan
               </button>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
               <div class="sm:col-span-2">
-                <label class="block text-xs font-semibold text-slate-600 mb-1">Kaligrafi Arab (Header Atas)</label>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Kaligrafi Arab (Header Atas)</label>
                 <input type="text" id="set-arab" class="w-full font-arab text-lg border border-slate-300 rounded-xl px-3 py-1.5 text-right">
               </div>
               <div class="sm:col-span-2">
-                <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Lembaga / Pondok Pesantren</label>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Nama Lembaga / Pondok Pesantren</label>
                 <input type="text" id="set-nama-pondok" class="w-full border border-slate-300 rounded-xl px-3 py-2">
               </div>
               <div class="sm:col-span-2">
-                <label class="block text-xs font-semibold text-slate-600 mb-1">Motto Pesantren</label>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Motto Pesantren</label>
                 <input type="text" id="set-motto" class="w-full border border-slate-300 rounded-xl px-3 py-2">
               </div>
               <div class="sm:col-span-2">
-                <label class="block text-xs font-semibold text-slate-600 mb-1">Alamat Lengkap</label>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Alamat Lengkap</label>
                 <input type="text" id="set-alamat" class="w-full border border-slate-300 rounded-xl px-3 py-2">
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1">Semester</label>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Semester</label>
                 <input type="text" id="set-semester" class="w-full border border-slate-300 rounded-xl px-3 py-2" placeholder="Ganjil">
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1">Tahun Ajaran</label>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Tahun Ajaran</label>
                 <input type="text" id="set-tahun" class="w-full border border-slate-300 rounded-xl px-3 py-2" placeholder="2026-2027">
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1">Tempat & Tanggal Rapor</label>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Tempat & Tanggal Rapor</label>
                 <input type="text" id="set-tanggal" class="w-full border border-slate-300 rounded-xl px-3 py-2" placeholder="Bandar Lampung, 11 Desember 2026">
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Mudir Ma'had</label>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Nama Mudir Ma'had</label>
                 <input type="text" id="set-mudir" class="w-full border border-slate-300 rounded-xl px-3 py-2">
               </div>
               <div class="sm:col-span-2">
-                <label class="block text-xs font-semibold text-slate-600 mb-1">Judul Bagian II (Program Khas Pesantren)</label>
+                <label class="block text-xs font-bold text-slate-600 mb-1">Judul Bagian II (Program Khas Pesantren)</label>
                 <input type="text" id="set-judul-bagian2" class="w-full border border-slate-300 rounded-xl px-3 py-2">
               </div>
             </div>
           </div>
 
           <!-- Daftar Program Khas Pesantren (Bagian II) -->
-          <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 space-y-4 lg:col-span-2">
+          <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200/90 space-y-4 lg:col-span-2">
             <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-              <h3 class="font-bold text-base text-slate-800 flex items-center gap-2">
-                <i data-lucide="award" class="w-5 h-5 text-emerald-700"></i> II. Program Kepesantrenan (Muhadloroh, Majlis Pagi & Petang, dll)
+              <h3 class="font-extrabold text-base text-slate-800 flex items-center gap-2">
+                <i data-lucide="award" class="w-5 h-5 text-amber-600"></i> II. Program Kepesantrenan (Muhadloroh, Majlis Pagi & Petang, dll)
               </h3>
-              <button onclick="addNewProgram()" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold px-3 py-1.5 rounded-lg flex items-center gap-1 transition">
-                <i data-lucide="plus" class="w-3.5 h-3.5"></i> Tambah Program
+              <button onclick="addNewProgram()" class="bg-[#134074] hover:bg-[#0b2545] text-white text-xs font-bold px-3 py-1.5 rounded-lg flex items-center gap-1 transition">
+                <i data-lucide="plus" class="w-3.5 h-3.5 text-amber-300"></i> Tambah Program
               </button>
             </div>
             <div id="settings-program-list" class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
@@ -578,71 +608,71 @@
 
   <!-- MODAL TAMBAH / EDIT SANTRI -->
   <div id="modal-santri" class="no-print hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl shadow-xl max-w-md w-full p-6 space-y-4">
+    <div class="bg-white rounded-2xl shadow-xl max-w-md w-full p-6 space-y-4 border border-slate-200">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-        <h3 class="font-bold text-lg" id="modal-santri-title">Tambah Data Santri</h3>
+        <h3 class="font-extrabold text-lg text-[#0b2545]" id="modal-santri-title">Tambah Data Santri</h3>
         <button onclick="closeModal('modal-santri')" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <input type="hidden" id="form-santri-id">
       <div class="space-y-3 text-sm">
         <div>
-          <label class="block font-semibold text-slate-700 mb-1">NIS / Nomor Induk Santri</label>
+          <label class="block font-bold text-slate-700 mb-1">NIS / Nomor Induk Santri</label>
           <input type="text" id="form-santri-nis" class="w-full border border-slate-300 rounded-xl px-3 py-2" placeholder="Contoh: 20260601">
         </div>
         <div>
-          <label class="block font-semibold text-slate-700 mb-1">Nama Lengkap Santri *</label>
+          <label class="block font-bold text-slate-700 mb-1">Nama Lengkap Santri *</label>
           <input type="text" id="form-santri-nama" class="w-full border border-slate-300 rounded-xl px-3 py-2" placeholder="Contoh: Muhammad Fatih Al-Ayyubi">
         </div>
         <div>
-          <label class="block font-semibold text-slate-700 mb-1">Tingkat *</label>
-          <select id="form-santri-kelas" class="w-full border border-slate-300 rounded-xl px-3 py-2 bg-white font-medium">
+          <label class="block font-bold text-slate-700 mb-1">Tingkat *</label>
+          <select id="form-santri-kelas" class="w-full border border-slate-300 rounded-xl px-3 py-2 bg-white font-semibold">
             <!-- Diisi dinamis -->
           </select>
         </div>
         <div>
-          <label class="block font-semibold text-slate-700 mb-1">Nama Orang Tua / Wali</label>
+          <label class="block font-bold text-slate-700 mb-1">Nama Orang Tua / Wali</label>
           <input type="text" id="form-santri-wali" class="w-full border border-slate-300 rounded-xl px-3 py-2" placeholder="Contoh: Bapak Hendra Wijaya">
         </div>
         <div>
-          <label class="block font-semibold text-slate-700 mb-1">Musyrif / Musyrifah Binaan (Tercetak di Rapor)</label>
+          <label class="block font-bold text-slate-700 mb-1">Musyrif / Musyrifah Binaan (Tercetak di Rapor)</label>
           <input type="text" id="form-santri-musyrif" class="w-full border border-slate-300 rounded-xl px-3 py-2" placeholder="Contoh: Ust. Ahmad Fauzi, S.Pd.">
         </div>
       </div>
       <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
-        <button onclick="closeModal('modal-santri')" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100">Batal</button>
-        <button onclick="saveSantriForm()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-emerald-700 hover:bg-emerald-800 text-white">Simpan Santri</button>
+        <button onclick="closeModal('modal-santri')" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100">Batal</button>
+        <button onclick="saveSantriForm()" class="px-4 py-2 rounded-xl text-sm font-bold bg-[#134074] hover:bg-[#0b2545] text-white">Simpan Santri</button>
       </div>
     </div>
   </div>
 
   <!-- MODAL BUAT / EDIT AKUN MUSYRIF / MUSYRIFAH (ADMIN) -->
   <div id="modal-musyrif" class="no-print hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl shadow-xl max-w-lg w-full p-6 space-y-4">
+    <div class="bg-white rounded-2xl shadow-xl max-w-lg w-full p-6 space-y-4 border border-slate-200">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-        <h3 class="font-bold text-lg" id="modal-musyrif-title">Buat Akun Musyrif / Musyrifah</h3>
+        <h3 class="font-extrabold text-lg text-[#0b2545]" id="modal-musyrif-title">Buat Akun Musyrif / Musyrifah</h3>
         <button onclick="closeModal('modal-musyrif')" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <input type="hidden" id="form-musyrif-id">
       <div class="space-y-3 text-sm">
         <div>
-          <label class="block font-semibold text-slate-700 mb-1">Nama Lengkap Musyrif / Musyrifah (beserta gelar) *</label>
+          <label class="block font-bold text-slate-700 mb-1">Nama Lengkap Musyrif / Musyrifah (beserta gelar) *</label>
           <input type="text" id="form-musyrif-nama" class="w-full border border-slate-300 rounded-xl px-3 py-2" placeholder="Contoh: Ustadzah Siti Fatimah, S.Pd.I.">
         </div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
-            <label class="block font-semibold text-slate-700 mb-1">Username Login *</label>
+            <label class="block font-bold text-slate-700 mb-1">Username Login *</label>
             <input type="text" id="form-musyrif-username" class="w-full border border-slate-300 rounded-xl px-3 py-2 font-mono text-xs" placeholder="Contoh: ustadzah_fatimah">
           </div>
           <div>
-            <label class="block font-semibold text-slate-700 mb-1">Password Login *</label>
+            <label class="block font-bold text-slate-700 mb-1">Password Login *</label>
             <input type="text" id="form-musyrif-password" class="w-full border border-slate-300 rounded-xl px-3 py-2 font-mono text-xs" placeholder="Contoh: firdaus123">
           </div>
         </div>
         <div>
-          <label class="block font-semibold text-slate-700 mb-1.5">Tingkat Binaan yang Dipegang:</label>
+          <label class="block font-bold text-slate-700 mb-1.5">Tingkat Binaan yang Dipegang:</label>
           <div class="border border-slate-200 rounded-xl p-3 bg-slate-50 space-y-2">
-            <label class="flex items-center gap-2 text-xs font-bold text-emerald-800 cursor-pointer pb-1.5 border-b border-slate-200">
-              <input type="checkbox" id="form-musyrif-all-levels" onchange="toggleMusyrifLevelCheckboxes()" class="rounded text-emerald-600">
+            <label class="flex items-center gap-2 text-xs font-bold text-[#134074] cursor-pointer pb-1.5 border-b border-slate-200">
+              <input type="checkbox" id="form-musyrif-all-levels" onchange="toggleMusyrifLevelCheckboxes()" class="rounded text-sky-600">
               <span>Akses Semua Tingkat (1 s.d. 6)</span>
             </label>
             <div id="musyrif-levels-checkboxes" class="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-1">
@@ -652,49 +682,54 @@
         </div>
       </div>
       <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
-        <button onclick="closeModal('modal-musyrif')" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100">Batal</button>
-        <button onclick="saveMusyrifForm()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-emerald-700 hover:bg-emerald-800 text-white">Simpan Akun Musyrif/ah</button>
+        <button onclick="closeModal('modal-musyrif')" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100">Batal</button>
+        <button onclick="saveMusyrifForm()" class="px-4 py-2 rounded-xl text-sm font-bold bg-[#134074] hover:bg-[#0b2545] text-white">Simpan Akun Musyrif/ah</button>
       </div>
     </div>
   </div>
 
   <!-- MODAL UBAH CREDENTIAL ADMIN -->
   <div id="modal-admin-pass" class="no-print hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl shadow-xl max-w-md w-full p-6 space-y-4">
+    <div class="bg-white rounded-2xl shadow-xl max-w-md w-full p-6 space-y-4 border border-slate-200">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-        <h3 class="font-bold text-lg">Ubah Username & Password Admin</h3>
+        <h3 class="font-extrabold text-lg text-[#0b2545]">Ubah Username & Password Admin</h3>
         <button onclick="closeModal('modal-admin-pass')" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <div class="space-y-3 text-sm">
         <div>
-          <label class="block font-semibold text-slate-700 mb-1">Nama Tampilan Admin</label>
+          <label class="block font-bold text-slate-700 mb-1">Nama Tampilan Admin</label>
           <input type="text" id="admin-edit-nama" class="w-full border border-slate-300 rounded-xl px-3 py-2">
         </div>
         <div>
-          <label class="block font-semibold text-slate-700 mb-1">Username Admin *</label>
+          <label class="block font-bold text-slate-700 mb-1">Username Admin *</label>
           <input type="text" id="admin-edit-user" class="w-full border border-slate-300 rounded-xl px-3 py-2 font-mono">
         </div>
         <div>
-          <label class="block font-semibold text-slate-700 mb-1">Password Baru Admin *</label>
+          <label class="block font-bold text-slate-700 mb-1">Password Baru Admin *</label>
           <input type="text" id="admin-edit-pass" class="w-full border border-slate-300 rounded-xl px-3 py-2 font-mono">
         </div>
       </div>
       <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
-        <button onclick="closeModal('modal-admin-pass')" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100">Batal</button>
-        <button onclick="saveAdminCredentials()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-emerald-700 hover:bg-emerald-800 text-white">Simpan Perubahan</button>
+        <button onclick="closeModal('modal-admin-pass')" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100">Batal</button>
+        <button onclick="saveAdminCredentials()" class="px-4 py-2 rounded-xl text-sm font-bold bg-[#134074] hover:bg-[#0b2545] text-white">Simpan Perubahan</button>
       </div>
     </div>
   </div>
 
-  <!-- MODAL EDIT CATATAN & DESKRIPSI MANUAL PER SANTRI -->
+  <!-- MODAL EDIT DESKRIPSI PROGRAM & CATATAN MANUAL PER SANTRI -->
   <div id="modal-edit-rapor-detail" class="no-print hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl shadow-xl max-w-2xl w-full p-6 space-y-4 max-h-[90vh] overflow-y-auto">
+    <div class="bg-white rounded-2xl shadow-xl max-w-2xl w-full p-6 space-y-4 max-h-[90vh] overflow-y-auto border border-slate-200">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
         <div>
-          <h3 class="font-bold text-lg" id="edit-detail-santri-name">Edit Deskripsi Rapor Santri</h3>
-          <p class="text-xs text-slate-500">Sesuaikan deskripsi program atau catatan wali santri secara manual jika diperlukan.</p>
+          <h3 class="font-extrabold text-lg text-[#0b2545]" id="edit-detail-santri-name">Edit Deskripsi Rapor Santri</h3>
+          <p class="text-xs text-slate-500">Deskripsi otomatis disusun dari nilai & predikat mutu huruf (Sangat Baik, Baik, Cukup, Perlu Bimbingan). Anda dapat mengeditnya secara manual di bawah ini.</p>
         </div>
         <button onclick="closeModal('modal-edit-rapor-detail')" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <!-- Ringkasan Mutu Huruf Mapel Santri -->
+      <div id="edit-detail-subject-badges" class="bg-slate-50 border border-slate-200 rounded-xl p-3 flex flex-wrap gap-1.5">
+        <!-- Badge nilai & mutu mapel -->
       </div>
 
       <div id="edit-detail-programs-container" class="space-y-3 text-sm">
@@ -702,46 +737,49 @@
       </div>
 
       <div class="text-sm">
-        <div class="flex items-center justify-between mb-1">
-          <label class="font-bold text-slate-700">Catatan untuk Wali Santri (Kesimpulan Kualitas & Kuantitas)</label>
-          <button onclick="regenerateSingleSantriDescriptionInModal()" class="text-xs text-amber-700 hover:text-amber-800 font-semibold flex items-center gap-1 bg-amber-50 px-2.5 py-1 rounded-lg border border-amber-200">
-            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Susun Ulang Otomatis
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+          <div class="flex items-center gap-2">
+            <label class="font-bold text-slate-700">Catatan untuk Wali Santri (Kualitas & Kuantitas)</label>
+            <span id="edit-detail-mode-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Otomatis</span>
+          </div>
+          <button onclick="regenerateSingleSantriDescriptionInModal()" class="text-xs text-amber-800 hover:text-amber-900 font-bold flex items-center gap-1 bg-amber-50 hover:bg-amber-100 px-2.5 py-1 rounded-lg border border-amber-300 transition">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-600"></i> Generate Ulang Otomatis
           </button>
         </div>
-        <textarea id="edit-detail-catatan" rows="4" class="w-full border border-slate-300 rounded-xl p-3 text-sm leading-relaxed"></textarea>
+        <textarea id="edit-detail-catatan" oninput="markManualEditInModal()" rows="4" class="w-full border border-slate-300 rounded-xl p-3 text-sm leading-relaxed focus:ring-2 focus:ring-sky-600 outline-none"></textarea>
       </div>
 
       <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
-        <button onclick="closeModal('modal-edit-rapor-detail')" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 hover:bg-slate-100">Batal</button>
-        <button onclick="saveSingleRaporDetailModal()" class="px-4 py-2 rounded-xl text-sm font-semibold bg-emerald-700 hover:bg-emerald-800 text-white">Simpan Perubahan</button>
+        <button onclick="closeModal('modal-edit-rapor-detail')" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100">Batal</button>
+        <button onclick="saveSingleRaporDetailModal()" class="px-4 py-2 rounded-xl text-sm font-bold bg-[#065f46] hover:bg-[#047857] text-white">Simpan Perubahan</button>
       </div>
     </div>
   </div>
 
   <!-- MODAL SINKRONISASI KOLABORATIF & CLOUD FIREBASE -->
   <div id="modal-sync" class="no-print hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl shadow-xl max-w-2xl w-full p-6 space-y-5 max-h-[90vh] overflow-y-auto">
+    <div class="bg-white rounded-2xl shadow-xl max-w-2xl w-full p-6 space-y-5 max-h-[90vh] overflow-y-auto border border-slate-200">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-        <h3 class="font-bold text-lg flex items-center gap-2">
-          <i data-lucide="refresh-cw" class="w-5 h-5 text-emerald-700"></i> Sinkronisasi Musyrif/ah & Cloud Live
+        <h3 class="font-extrabold text-lg text-[#0b2545] flex items-center gap-2">
+          <i data-lucide="refresh-cw" class="w-5 h-5 text-[#134074]"></i> Sinkronisasi Musyrif/ah & Cloud Live
         </h3>
         <button onclick="closeModal('modal-sync')" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
 
-      <!-- Opsi 1: Gabung File JSON (Tanpa Server / Kirim via WA) -->
-      <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-4 space-y-3">
-        <h4 class="font-bold text-sm text-emerald-900 flex items-center gap-2">
-          <i data-lucide="share-2" class="w-4 h-4"></i> Metode 1: Gabung Nilai Antar Musyrif/ah via File (Tanpa Server)
+      <!-- Opsi 1: Gabung File JSON -->
+      <div class="bg-sky-50/80 border border-sky-200 rounded-xl p-4 space-y-3">
+        <h4 class="font-bold text-sm text-[#0b2545] flex items-center gap-2">
+          <i data-lucide="share-2" class="w-4 h-4 text-sky-700"></i> Metode 1: Gabung Nilai Antar Musyrif/ah via File (Tanpa Server)
         </h4>
-        <p class="text-xs text-emerald-800 leading-relaxed">
+        <p class="text-xs text-slate-700 leading-relaxed">
           Musyrif/ah mengisi nilai santri binaannya, lalu klik <strong>"Ekspor File Sinkronisasi (.json)"</strong> dan kirim ke Admin via WhatsApp. Admin cukup klik <strong>"Gabung (Merge) File Musyrif/ah"</strong> agar semua data nilai terkumpul rapi.
         </p>
         <div class="flex flex-wrap gap-2">
-          <button onclick="exportSyncJSON()" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs font-semibold px-3.5 py-2 rounded-xl flex items-center gap-1.5">
-            <i data-lucide="download" class="w-4 h-4"></i> Ekspor File Sinkronisasi (.json)
+          <button onclick="exportSyncJSON()" class="bg-[#134074] hover:bg-[#0b2545] text-white text-xs font-bold px-3.5 py-2 rounded-xl flex items-center gap-1.5">
+            <i data-lucide="download" class="w-4 h-4 text-amber-300"></i> Ekspor File Sinkronisasi (.json)
           </button>
-          <label class="cursor-pointer bg-white hover:bg-emerald-100 text-emerald-900 border border-emerald-300 text-xs font-semibold px-3.5 py-2 rounded-xl flex items-center gap-1.5">
-            <i data-lucide="git-merge" class="w-4 h-4"></i> Gabung (Merge) File Musyrif/ah
+          <label class="cursor-pointer bg-white hover:bg-sky-100 text-[#0b2545] border border-sky-300 text-xs font-bold px-3.5 py-2 rounded-xl flex items-center gap-1.5">
+            <i data-lucide="git-merge" class="w-4 h-4 text-sky-700"></i> Gabung (Merge) File Musyrif/ah
             <input type="file" accept=".json" onchange="importAndMergeJSON(event)" class="hidden">
           </label>
         </div>
@@ -751,16 +789,16 @@
       <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-3">
         <div class="flex items-center justify-between">
           <h4 class="font-bold text-sm text-slate-800 flex items-center gap-2">
-            <i data-lucide="cloud" class="w-4 h-4 text-blue-600"></i> Metode 2: Cloud Live Real-Time (Firebase Realtime DB)
+            <i data-lucide="cloud" class="w-4 h-4 text-emerald-700"></i> Metode 2: Cloud Live Real-Time (Firebase Realtime DB)
           </h4>
-          <span id="firebase-modal-status" class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700">Nonaktif</span>
+          <span id="firebase-modal-status" class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700">Nonaktif</span>
         </div>
         <p class="text-xs text-slate-600 leading-relaxed">
           Dengan Firebase Realtime Database gratis, akun Musyrif/ah yang dibuat Admin dan seluruh nilai santri langsung tersinkron otomatis antar HP/Laptop secara real-time:
         </p>
         <div class="flex flex-col sm:flex-row gap-2">
           <input type="url" id="firebase-db-url-input" placeholder="https://nama-proyek-default-rtdb.asia-southeast1.firebasedatabase.app" class="flex-1 bg-white border border-slate-300 rounded-xl px-3 py-2 text-xs font-mono">
-          <button onclick="connectFirebaseRealtime()" class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold px-4 py-2 rounded-xl whitespace-nowrap">
+          <button onclick="connectFirebaseRealtime()" class="bg-[#065f46] hover:bg-[#047857] text-white text-xs font-bold px-4 py-2 rounded-xl whitespace-nowrap">
             Hubungkan Live
           </button>
           <button onclick="disconnectFirebaseRealtime()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-semibold px-3 py-2 rounded-xl">
@@ -772,7 +810,7 @@
       <!-- Reset Data Demo -->
       <div id="admin-reset-zone" class="border-t border-slate-200 pt-3 flex items-center justify-between">
         <span class="text-xs text-slate-500">Ingin mengulang seluruh data aplikasi ke contoh awal?</span>
-        <button onclick="resetToDemoData()" class="text-xs text-rose-600 hover:text-rose-700 font-semibold underline">
+        <button onclick="resetToDemoData()" class="text-xs text-rose-600 hover:text-rose-700 font-bold underline">
           Reset ke Data Awal
         </button>
       </div>
@@ -781,22 +819,22 @@
 
   <!-- MODAL PANDUAN DEPLOY GITHUB PAGES -->
   <div id="modal-github-guide" class="no-print hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-2xl shadow-xl max-w-lg w-full p-6 space-y-4">
+    <div class="bg-white rounded-2xl shadow-xl max-w-lg w-full p-6 space-y-4 border border-slate-200">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
-        <h3 class="font-bold text-lg flex items-center gap-2">
+        <h3 class="font-extrabold text-lg text-[#0b2545] flex items-center gap-2">
           <i data-lucide="github" class="w-5 h-5"></i> Cara Deploy Gratis ke GitHub Pages
         </h3>
         <button onclick="closeModal('modal-github-guide')" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
       <ol class="list-decimal list-inside space-y-2.5 text-sm text-slate-700">
-        <li>Simpan halaman ini sebagai file bernama <code class="bg-slate-100 px-1.5 py-0.5 rounded font-mono text-xs">index.html</code> (atau klik tombol <strong>Unduh Kode HTML</strong> di bawah).</li>
-        <li>Buka <a href="https://github.com" target="_blank" class="text-emerald-700 font-semibold underline">github.com</a>, buat Repository baru (misal: <code class="bg-slate-100 px-1.5 py-0.5 rounded font-mono text-xs">erapor-alfirdaus</code>) dengan akses <strong>Public</strong>.</li>
+        <li>Simpan halaman ini sebagai file bernama <code class="bg-slate-100 px-1.5 py-0.5 rounded font-mono text-xs">index.html</code>.</li>
+        <li>Buka <a href="https://github.com" target="_blank" class="text-[#134074] font-bold underline">github.com</a>, buat Repository baru (misal: <code class="bg-slate-100 px-1.5 py-0.5 rounded font-mono text-xs">erapor-alfirdaus</code>) dengan akses <strong>Public</strong>.</li>
         <li>Klik <strong>Add file &rarr; Upload files</strong>, lalu unggah file <code class="bg-slate-100 px-1.5 py-0.5 rounded font-mono text-xs">index.html</code> tersebut dan klik <strong>Commit changes</strong>.</li>
         <li>Masuk ke tab <strong>Settings &rarr; Pages</strong> di repository Anda. Pada bagian <em>Branch</em>, pilih <code class="bg-slate-100 px-1.5 py-0.5 rounded font-mono text-xs">main</code> dan folder <code class="bg-slate-100 px-1.5 py-0.5 rounded font-mono text-xs">/ (root)</code>, lalu klik <strong>Save</strong>.</li>
-        <li>Dalam 1 menit, website E-Rapor Pesantren Al Firdaus langsung online dan bisa diakses dari HP/Laptop semua guru!</li>
+        <li>Dalam 1 menit, website E-Rapor Pesantren Al Firdaus langsung online dan bisa diakses dari HP/Laptop semua Musyrif/ah!</li>
       </ol>
       <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
-        <button onclick="closeModal('modal-github-guide')" class="px-4 py-2 rounded-xl text-sm font-semibold bg-slate-800 text-white">Mengerti</button>
+        <button onclick="closeModal('modal-github-guide')" class="px-4 py-2 rounded-xl text-sm font-bold bg-[#0b2545] text-white">Mengerti</button>
       </div>
     </div>
   </div>
@@ -806,13 +844,38 @@
   <!-- ==================================================================== -->
   <script>
     // =========================================================================
-    // 1. DEFAULT STATE & DUMMY DATA PESANTREN AL FIRDAUS
+    // 1. LOGO GOOGLE DRIVE DENGAN FALLBACK OTOMATIS
     // =========================================================================
-    const STORAGE_KEY = 'erapor_alfirdaus_kemiling_v3';
-    const SESSION_KEY = 'erapor_alfirdaus_session_v3';
+    const GDRIVE_FILE_ID = '1z1BQqdI4lb4OpzbOfntyCjeFA3PacErW';
+    const LOGO_PRIMARY_URL = `https://drive.google.com/thumbnail?id=${GDRIVE_FILE_ID}&sz=w1000`;
+    const LOGO_SECONDARY_URL = `https://lh3.googleusercontent.com/d/${GDRIVE_FILE_ID}`;
+    const LOGO_SVG_DATA_URI = "data:image/svg+xml;utf8," + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+        <circle cx="60" cy="60" r="56" fill="#facc15" stroke="#15803d" stroke-width="4"/>
+        <circle cx="60" cy="60" r="42" fill="#0ea5e9" stroke="#1e3a8a" stroke-width="1.5"/>
+        <path d="M32 76 Q60 66 88 76 L88 86 Q60 76 32 86 Z" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
+        <path d="M60 24 L68 54 L60 72 L52 54 Z" fill="#f97316" stroke="#7c2d12" stroke-width="1.2"/>
+        <circle cx="60" cy="21" r="3.5" fill="#fef08a"/>
+      </svg>`
+    );
+
+    function handleLogoImageError(imgEl) {
+      if (!imgEl.dataset.triedFallback1) {
+        imgEl.dataset.triedFallback1 = 'true';
+        imgEl.src = LOGO_SECONDARY_URL;
+      } else {
+        imgEl.onerror = null;
+        imgEl.src = LOGO_SVG_DATA_URI;
+      }
+    }
+
+    // =========================================================================
+    // 2. DEFAULT STATE & CATALOG PESANTREN AL FIRDAUS
+    // =========================================================================
+    const STORAGE_KEY = 'erapor_alfirdaus_kemiling_v4';
+    const SESSION_KEY = 'erapor_alfirdaus_session_v4';
     const FIREBASE_URL_KEY = 'erapor_alfirdaus_fb_url';
 
-    // Katalog Resmi 8 Mata Pelajaran Pondok Pesantren Al Firdaus
     const OFFICIAL_SUBJECT_CATALOG = [
       'Aqidatul Awwam',
       'Hadits Arba’in',
@@ -824,7 +887,6 @@
       'Muhadatsah'
     ];
 
-    // Standar Resmi Jenjang Tingkat Pesantren
     const OFFICIAL_LEVELS = [
       '1 (Satu)',
       '2 (Dua)',
@@ -856,7 +918,6 @@
         { id: 'sub_7', name: 'Mahfudzat', kkm: 75 },
         { id: 'sub_8', name: 'Muhadatsah', kkm: 75 }
       ],
-      // Checklist mata pelajaran yang aktif per jenjang tingkat (berbeda-beda tiap tingkat)
       levelSubjects: {
         '1 (Satu)': ['sub_1', 'sub_5', 'sub_6', 'sub_7'],
         '2 (Dua)': ['sub_1', 'sub_3', 'sub_5', 'sub_6', 'sub_7'],
@@ -869,7 +930,6 @@
         { id: 'prog_1', name: 'Muhadloroh' },
         { id: 'prog_2', name: 'Majlis Pagi & Petang' }
       ],
-      // Hanya akun Admin Utama secara bawaan; akun Musyrif/Musyrifah dibuat sendiri oleh Admin
       users: [
         {
           id: 'usr_admin',
@@ -892,6 +952,7 @@
           programGrades: { prog_1: 'A', prog_2: 'A' },
           programDescriptions: {},
           customCatatan: '',
+          isManualCatatan: false,
           updatedAt: Date.now()
         },
         {
@@ -905,6 +966,7 @@
           programGrades: { prog_1: 'A', prog_2: 'A' },
           programDescriptions: {},
           customCatatan: '',
+          isManualCatatan: false,
           updatedAt: Date.now()
         },
         {
@@ -918,6 +980,7 @@
           programGrades: { prog_1: 'B', prog_2: 'A' },
           programDescriptions: {},
           customCatatan: '',
+          isManualCatatan: false,
           updatedAt: Date.now()
         },
         {
@@ -927,10 +990,11 @@
           kelas: '4 (Empat)',
           wali: 'Bapak Irwan Setiawan',
           musyrif: '',
-          scores: { sub_1: 88, sub_2: 82, sub_3: 85, sub_4: 74, sub_5: 89, sub_6: 86, sub_7: 84 },
+          scores: { sub_1: 88, sub_2: 82, sub_3: 85, sub_4: 73, sub_5: 89, sub_6: 86, sub_7: 84 },
           programGrades: { prog_1: 'B', prog_2: 'B' },
           programDescriptions: {},
           customCatatan: '',
+          isManualCatatan: false,
           updatedAt: Date.now()
         },
         {
@@ -944,6 +1008,7 @@
           programGrades: { prog_1: 'A', prog_2: 'B' },
           programDescriptions: {},
           customCatatan: '',
+          isManualCatatan: false,
           updatedAt: Date.now()
         },
         {
@@ -957,6 +1022,7 @@
           programGrades: { prog_1: 'A', prog_2: 'A' },
           programDescriptions: {},
           customCatatan: '',
+          isManualCatatan: false,
           updatedAt: Date.now()
         },
         {
@@ -970,6 +1036,7 @@
           programGrades: { prog_1: 'B', prog_2: 'A' },
           programDescriptions: {},
           customCatatan: '',
+          isManualCatatan: false,
           updatedAt: Date.now()
         }
       ]
@@ -981,7 +1048,36 @@
     let firebaseDbUrl = localStorage.getItem(FIREBASE_URL_KEY) || '';
 
     // =========================================================================
-    // 2. INITIALIZATION & STORAGE ENGINE
+    // 3. HELPER PREDIKAT & MUTU HURUF (SANGAT BAIK, BAIK, CUKUP, PERLU BIMBINGAN)
+    // =========================================================================
+    function getPredicateFromNumeric(score, kkm = 75) {
+      const val = parseFloat(score);
+      if (isNaN(val)) {
+        return { letter: '-', label: 'Belum Dinilai', badgeClass: 'bg-slate-100 text-slate-500 border-slate-200' };
+      }
+      if (val >= 90) {
+        return { letter: 'A', label: 'Sangat Baik', badgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-300' };
+      }
+      if (val >= 80) {
+        return { letter: 'B', label: 'Baik', badgeClass: 'bg-sky-100 text-sky-800 border-sky-300' };
+      }
+      if (val >= kkm) {
+        return { letter: 'C', label: 'Cukup', badgeClass: 'bg-amber-100 text-amber-800 border-amber-300' };
+      }
+      return { letter: 'D', label: 'Perlu Bimbingan', badgeClass: 'bg-rose-100 text-rose-800 border-rose-300' };
+    }
+
+    function getPredicateFromLetter(letterCode) {
+      const code = (letterCode || '').toUpperCase().trim();
+      if (code === 'A') return { letter: 'A', label: 'Sangat Baik', badgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-300' };
+      if (code === 'B') return { letter: 'B', label: 'Baik', badgeClass: 'bg-sky-100 text-sky-800 border-sky-300' };
+      if (code === 'C') return { letter: 'C', label: 'Cukup', badgeClass: 'bg-amber-100 text-amber-800 border-amber-300' };
+      if (code === 'D') return { letter: 'D', label: 'Perlu Bimbingan', badgeClass: 'bg-rose-100 text-rose-800 border-rose-300' };
+      return { letter: '-', label: 'Belum Dinilai', badgeClass: 'bg-slate-100 text-slate-500 border-slate-200' };
+    }
+
+    // =========================================================================
+    // 4. INITIALIZATION & STORAGE ENGINE
     // =========================================================================
     function initApp() {
       const saved = localStorage.getItem(STORAGE_KEY);
@@ -995,7 +1091,6 @@
         appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
       }
 
-      // Pastikan struktur levelSubjects & users lengkap
       if (!appState.levelSubjects) {
         appState.levelSubjects = JSON.parse(JSON.stringify(DEFAULT_STATE.levelSubjects));
       }
@@ -1010,6 +1105,7 @@
 
       // Generate deskripsi awal jika kosong
       appState.students.forEach(std => {
+        if (!std.programDescriptions) std.programDescriptions = {};
         appState.programs.forEach(prog => {
           if (!std.programDescriptions[prog.id]) {
             std.programDescriptions[prog.id] = generateProgramDescription(std, prog);
@@ -1017,6 +1113,7 @@
         });
         if (!std.customCatatan) {
           std.customCatatan = generateCatatanWali(std);
+          std.isManualCatatan = false;
         }
       });
 
@@ -1028,7 +1125,6 @@
         startFirebaseSync(firebaseDbUrl);
       }
 
-      // Cek sesi login aktif
       const savedSessionUserId = sessionStorage.getItem(SESSION_KEY);
       if (savedSessionUserId && appState.users.some(u => u.id === savedSessionUserId)) {
         completeUserLogin(savedSessionUserId, false);
@@ -1051,12 +1147,12 @@
       const container = document.getElementById('toast-container');
       const toast = document.createElement('div');
       const colors = {
-        success: 'bg-emerald-800 text-white border-emerald-600',
-        info: 'bg-slate-800 text-white border-slate-600',
-        warning: 'bg-amber-600 text-white border-amber-400',
-        error: 'bg-rose-700 text-white border-rose-500'
+        success: 'bg-[#065f46] text-white border-emerald-400',
+        info: 'bg-[#0b2545] text-white border-sky-400',
+        warning: 'bg-amber-600 text-white border-amber-300',
+        error: 'bg-rose-700 text-white border-rose-400'
       };
-      toast.className = `${colors[type] || colors.info} border px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-medium flex items-center gap-2 transition-all duration-300`;
+      toast.className = `${colors[type] || colors.info} border px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all duration-300`;
       toast.innerHTML = `<span>${message}</span>`;
       container.appendChild(toast);
       setTimeout(() => {
@@ -1066,7 +1162,7 @@
     }
 
     // =========================================================================
-    // 3. HELPER KURIKULUM CHECKLIST PER TINGKAT & STATISTIK KUALITAS/KUANTITAS
+    // 5. STATISTIK KUALITAS/KUANTITAS & GENERATOR DESKRIPSI OTOMATIS
     // =========================================================================
     function getActiveSubjectsForLevel(kelasName) {
       const checkedIds = appState.levelSubjects[kelasName] || [];
@@ -1101,14 +1197,18 @@
       let highestScore = -1;
       let lowestSub = null;
       let lowestScore = 101;
+      let belowKkmList = [];
 
       activeSubs.forEach(sub => {
         const val = parseFloat(student.scores[sub.id]);
+        const kkm = parseFloat(sub.kkm) || 75;
         if (!isNaN(val)) {
           total += val;
           count++;
-          if (val >= (parseFloat(sub.kkm) || 75)) {
+          if (val >= kkm) {
             tuntasCount++;
+          } else {
+            belowKkmList.push(`${sub.name} (${val})`);
           }
           if (val > highestScore) {
             highestScore = val;
@@ -1122,20 +1222,29 @@
       });
 
       const average = count > 0 ? (total / count) : 0;
+      const overallPredicate = count > 0
+        ? getPredicateFromNumeric(average, 75)
+        : { letter: '-', label: 'Belum Dinilai', badgeClass: 'bg-slate-100 text-slate-500 border-slate-200' };
+
+      const highestPredicate = highestScore >= 0 ? getPredicateFromNumeric(highestScore, 75) : null;
+
       return {
         total,
         count,
         totalSubjects: activeSubs.length,
         tuntasCount,
         average,
+        overallPredicate,
         highestSub,
         highestScore,
+        highestPredicate,
         lowestSub,
-        lowestScore
+        lowestScore,
+        belowKkmList
       };
     }
 
-    // Deskripsi Otomatis Bagian II (Program Muhadloroh, Majlis Pagi & Petang, dll.)
+    // Deskripsi Otomatis Bagian II (Program Muhadloroh, Majlis Pagi & Petang, dll.) berdasarkan Mutu Huruf
     function generateProgramDescription(student, program) {
       const grade = (student.programGrades[program.id] || '').toUpperCase().trim();
       const namaPendek = student.nama.split(' ').slice(0, 2).join(' ');
@@ -1145,54 +1254,59 @@
         return `Alhamdulillah Ananda ${namaPendek} mengikuti kegiatan program ${progLabel} dengan tertib.`;
       }
       if (grade === 'A') {
-        return `Alhamdulillah Ananda ${namaPendek} menunjukkan capaian Sangat baik dalam program ${progLabel}`;
+        return `Alhamdulillah Ananda ${namaPendek} menunjukkan capaian Sangat Baik (A) dengan keaktifan, kelancaran, dan kedisiplinan yang menonjol dalam program ${progLabel}.`;
       }
       if (grade === 'B') {
-        return `Alhamdulillah Ananda ${namaPendek} menunjukkan capaian Baik dalam program ${progLabel}`;
+        return `Alhamdulillah Ananda ${namaPendek} menunjukkan capaian Baik (B) serta konsisten mengikuti seluruh rangkaian program ${progLabel}.`;
       }
       if (grade === 'C') {
-        return `Alhamdulillah Ananda ${namaPendek} Cukup baik dalam program ${progLabel} dan perlu terus ditingkatkan kedisiplinannya`;
+        return `Alhamdulillah Ananda ${namaPendek} menunjukkan capaian Cukup (C) dalam program ${progLabel} dan perlu terus ditingkatkan keberanian serta kedisiplinannya.`;
       }
-      return `Ananda ${namaPendek} perlu bimbingan dan motivasi lebih dalam mengikuti program ${progLabel}`;
+      return `Ananda ${namaPendek} mendapatkan predikat Perlu Bimbingan (D) dalam program ${progLabel} sehingga memerlukan motivasi dan pendampingan lebih lanjut.`;
     }
 
-    // Deskripsi Kesimpulan Kualitas & Kuantitas (Catatan untuk Wali Santri)
+    // Deskripsi Otomatis Kesimpulan Kualitas & Kuantitas (Catatan untuk Wali Santri)
     function generateCatatanWali(student) {
       const stats = getStudentStats(student);
       const namaPendek = student.nama.split(' ').slice(0, 2).join(' ');
       const semText = appState.settings.semester.toLowerCase() === 'ganjil' ? '1 (Ganjil)' : '2 (Genap)';
 
-      let predikatKualitas = 'baik';
-      if (stats.average >= 88) predikatKualitas = 'sangat baik';
-      else if (stats.average >= 78) predikatKualitas = 'baik';
-      else if (stats.average > 0) predikatKualitas = 'cukup baik';
+      const mutuLabel = stats.count > 0 ? stats.overallPredicate.label : 'Baik';
+      const mutuLetter = stats.count > 0 ? stats.overallPredicate.letter : '-';
 
-      let ringkasanCapaian = '';
+      let ringkasanKuantitasKualitas = '';
       if (stats.count > 0) {
         const avgFormatted = stats.average.toFixed(1).replace('.', ',');
-        ringkasanCapaian = ` (rata-rata nilai ${avgFormatted}, tuntas pada ${stats.tuntasCount} dari ${stats.count} mata pelajaran`;
-        if (stats.highestSub) {
-          ringkasanCapaian += ` dengan kualitas capaian menonjol pada bidang ${stats.highestSub}`;
+        ringkasanKuantitasKualitas = ` dengan predikat mutu ${mutuLabel} (${mutuLetter}) — meraih jumlah nilai ${stats.total} dan rata-rata ${avgFormatted}, serta tuntas KKM pada ${stats.tuntasCount} dari ${stats.count} mata pelajaran`;
+
+        if (stats.highestSub && stats.highestPredicate) {
+          ringkasanKuantitasKualitas += `. Kualitas capaian paling menonjol terlihat pada bidang ${stats.highestSub} (${stats.highestScore} / ${stats.highestPredicate.label})`;
         }
-        if (stats.lowestScore < 75 && stats.lowestSub) {
-          ringkasanCapaian += `, serta perlu penguatan pada ${stats.lowestSub}`;
+        if (stats.belowKkmList.length > 0) {
+          ringkasanKuantitasKualitas += `, sementara penguatan dan muraja'ah lebih lanjut diperlukan pada mata pelajaran ${stats.belowKkmList.join(', ')}`;
         }
-        ringkasanCapaian += `)`;
       }
 
-      const grades = Object.values(student.programGrades || {}).filter(Boolean);
+      // Ringkasan Predikat Program Kepesantrenan
+      const programSummaryParts = [];
+      appState.programs.forEach(prog => {
+        const g = (student.programGrades[prog.id] || '').toUpperCase().trim();
+        if (g) {
+          const predObj = getPredicateFromLetter(g);
+          programSummaryParts.push(`${prog.name}: ${predObj.label} (${predObj.letter})`);
+        }
+      });
+
       let infoProgram = '';
-      if (grades.length > 0) {
-        const countA = grades.filter(g => g === 'A').length;
-        const statusProg = countA >= Math.ceil(grades.length / 2) ? 'Sangat Baik' : 'Baik';
-        infoProgram = ` serta aktif dalam kegiatan kepesantrenan dengan predikat ${statusProg}`;
+      if (programSummaryParts.length > 0) {
+        infoProgram = `. Pada pembinaan karakter kepesantrenan, Ananda memperoleh predikat ${programSummaryParts.join(' dan ')}`;
       }
 
-      return `Alhamdulillah Ananda ${namaPendek} telah menjalani proses KBM di semester ${semText} dengan ${predikatKualitas}${ringkasanCapaian}${infoProgram}. Mohon kerjasamanya bapak/ibu wali santri untuk senantiasa memotivasi dan membimbing ananda agar semakin istiqomah dalam melaksanakan ibadah.`;
+      return `Alhamdulillah Ananda ${namaPendek} telah menjalani proses KBM di semester ${semText}${ringkasanKuantitasKualitas}${infoProgram}. Mohon kerjasamanya bapak/ibu wali santri untuk senantiasa memotivasi dan membimbing ananda agar semakin istiqomah dalam melaksanakan ibadah.`;
     }
 
     // =========================================================================
-    // 4. SISTEM AUTHENTICATION (LOGIN USERNAME & PASSWORD + HAK AKSES)
+    // 6. SISTEM AUTHENTICATION (LOGIN USERNAME & PASSWORD + HAK AKSES)
     // =========================================================================
     function getCurrentUser() {
       return appState.users.find(u => u.id === currentUserId) || appState.users[0];
@@ -1273,6 +1387,7 @@
           : 'Musyrif / Musyrifah';
         document.getElementById('active-user-role').textContent = binaan;
         tabMusyrif.classList.add('hidden');
+        if (resetZone) resetZone.classList.hidden = true;
         if (resetZone) resetZone.classList.add('hidden');
       }
 
@@ -1283,7 +1398,7 @@
       switchTab('input-nilai');
 
       if (showWelcomeToast) {
-        showToast(`Selamat datang, ${user.name}!`);
+        showToast(`Assalamu'alaikum, ${user.name}!`);
       }
       lucide.createIcons();
     }
@@ -1300,7 +1415,7 @@
     }
 
     // =========================================================================
-    // 5. NAVIGATION & UI HELPERS
+    // 7. NAVIGATION & UI HELPERS
     // =========================================================================
     function switchTab(tabId) {
       if (tabId === 'akun-musyrif' && !isCurrentUserAdmin()) {
@@ -1314,10 +1429,10 @@
       document.querySelectorAll('.nav-tab').forEach(btn => {
         if (btn.dataset.tab === tabId) {
           btn.classList.add('border-amber-400', 'text-amber-300');
-          btn.classList.remove('border-transparent', 'text-emerald-100');
+          btn.classList.remove('border-transparent', 'text-sky-100');
         } else {
           btn.classList.remove('border-amber-400', 'text-amber-300');
-          btn.classList.add('border-transparent', 'text-emerald-100');
+          btn.classList.add('border-transparent', 'text-sky-100');
         }
       });
 
@@ -1380,8 +1495,70 @@
     }
 
     // =========================================================================
-    // 6. TAB 1: CHECKLIST MAPEL PER TINGKAT & SPREADSHEET INPUT NILAI CEPAT
+    // 8. TAB 1: CHECKLIST MAPEL, KARTU STATISTIK & SPREADSHEET INPUT NILAI
     // =========================================================================
+    function renderLevelSummaryCards(kelas) {
+      const students = appState.students.filter(s => s.kelas === kelas);
+      const activeSubs = getActiveSubjectsForLevel(kelas);
+      let sumAvg = 0;
+      let countAvg = 0;
+      let countSangatBaik = 0;
+
+      students.forEach(s => {
+        const st = getStudentStats(s);
+        if (st.count > 0) {
+          sumAvg += st.average;
+          countAvg++;
+          if (st.overallPredicate.letter === 'A') countSangatBaik++;
+        }
+      });
+
+      const classMean = countAvg > 0 ? (sumAvg / countAvg).toFixed(1) : '-';
+      const classPred = countAvg > 0 ? getPredicateFromNumeric(parseFloat(classMean), 75) : { letter: '-', label: 'Belum Ada Nilai' };
+
+      document.getElementById('level-summary-cards').innerHTML = `
+        <div class="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-xs flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-sky-100 text-[#134074] flex items-center justify-center shrink-0">
+            <i data-lucide="users" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="text-[11px] font-bold uppercase text-slate-400">Santri Tingkat ${kelas.split(' ')[0]}</div>
+            <div class="text-lg font-extrabold text-slate-800">${students.length} <span class="text-xs font-medium text-slate-500">Santri</span></div>
+          </div>
+        </div>
+
+        <div class="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-xs flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-emerald-100 text-[#065f46] flex items-center justify-center shrink-0">
+            <i data-lucide="book-open-check" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="text-[11px] font-bold uppercase text-slate-400">Mapel Aktif</div>
+            <div class="text-lg font-extrabold text-slate-800">${activeSubs.length} <span class="text-xs font-medium text-slate-500">Mata Pelajaran</span></div>
+          </div>
+        </div>
+
+        <div class="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-xs flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+            <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="text-[11px] font-bold uppercase text-slate-400">Rata-rata Tingkat</div>
+            <div class="text-lg font-extrabold text-slate-800">${classMean} <span class="text-xs font-semibold text-amber-700">(${classPred.label})</span></div>
+          </div>
+        </div>
+
+        <div class="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-xs flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0">
+            <i data-lucide="award" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="text-[11px] font-bold uppercase text-slate-400">Predikat Sangat Baik (A)</div>
+            <div class="text-lg font-extrabold text-slate-800">${countSangatBaik} <span class="text-xs font-medium text-slate-500">Santri</span></div>
+          </div>
+        </div>
+      `;
+    }
+
     function onInputLevelChange() {
       renderQuickLevelChecklist();
       renderGradeGrid();
@@ -1396,8 +1573,8 @@
       container.innerHTML = appState.subjects.map(sub => {
         const isChecked = checkedIds.includes(sub.id);
         return `
-          <label class="cursor-pointer flex items-center gap-2.5 p-2.5 rounded-xl border transition select-none ${isChecked ? 'bg-emerald-50/90 border-emerald-400 text-emerald-950 font-semibold shadow-2xs' : 'bg-slate-50 border-slate-200 text-slate-500 hover:bg-slate-100'}">
-            <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleSubjectForLevel('${kelas}', '${sub.id}', this.checked)" class="w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500">
+          <label class="cursor-pointer flex items-center gap-2.5 p-2.5 rounded-xl border transition select-none ${isChecked ? 'bg-sky-50/90 border-sky-400 text-[#0b2545] font-bold shadow-2xs' : 'bg-slate-50 border-slate-200 text-slate-500 hover:bg-slate-100'}">
+            <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleSubjectForLevel('${kelas}', '${sub.id}', this.checked)" class="w-4 h-4 rounded text-sky-700 focus:ring-sky-600">
             <span class="text-xs sm:text-sm truncate">${sub.name}</span>
           </label>
         `;
@@ -1416,9 +1593,10 @@
         appState.levelSubjects[kelas] = appState.levelSubjects[kelas].filter(id => id !== subjectId);
       }
 
-      // Perbarui deskripsi otomatis santri pada tingkat tersebut
       appState.students.filter(s => s.kelas === kelas).forEach(std => {
-        std.customCatatan = generateCatatanWali(std);
+        if (!std.isManualCatatan) {
+          std.customCatatan = generateCatatanWali(std);
+        }
       });
 
       saveState();
@@ -1434,7 +1612,9 @@
       appState.levelSubjects[kelas] = selectAll ? appState.subjects.map(s => s.id) : [];
 
       appState.students.filter(s => s.kelas === kelas).forEach(std => {
-        std.customCatatan = generateCatatanWali(std);
+        if (!std.isManualCatatan) {
+          std.customCatatan = generateCatatanWali(std);
+        }
       });
 
       saveState();
@@ -1447,7 +1627,8 @@
       const kelas = document.getElementById('filter-kelas-input').value || getAccessibleLevelsForCurrentUser()[0];
       const query = document.getElementById('search-santri-input').value.toLowerCase();
 
-      // Hanya ambil mata pelajaran yang dicentang pada tingkat ini
+      renderLevelSummaryCards(kelas);
+
       const visibleSubjects = getActiveSubjectsForLevel(kelas);
       const visiblePrograms = appState.programs;
 
@@ -1466,45 +1647,44 @@
               <p class="text-xs text-slate-500 max-w-md mx-auto">Silakan centang (checklist) mata pelajaran pada kotak <strong>Checklist Mata Pelajaran Aktif</strong> di atas agar kolom pengisian nilai langsung muncul.</p>
             </td>
           </tr>`;
+        lucide.createIcons();
         return;
       }
 
-      // Header Tabel
       let theadHtml = `
         <thead class="bg-slate-100 border-b border-slate-300 text-xs uppercase text-slate-700">
           <tr>
             <th class="px-3 py-3 border-r border-slate-200 text-center w-10 sticky left-0 bg-slate-100 z-10">No</th>
-            <th class="px-3 py-3 border-r border-slate-200 min-w-[190px] sticky left-10 bg-slate-100 z-10">Nama Santri</th>
+            <th class="px-3 py-3 border-r border-slate-200 min-w-[195px] sticky left-10 bg-slate-100 z-10">Nama Santri</th>
       `;
 
       visibleSubjects.forEach(sub => {
         const avgText = classAvgs[sub.id] !== null && classAvgs[sub.id] !== undefined ? classAvgs[sub.id].toFixed(1) : '-';
         theadHtml += `
-          <th class="px-2 py-2 border-r border-slate-200 text-center min-w-[105px]">
-            <div class="font-bold text-slate-800">${sub.name}</div>
-            <div class="text-[10px] font-normal text-slate-500 mt-0.5">KKM: ${sub.kkm} | Rata²: <span class="font-bold text-emerald-700" id="grid-avg-${sub.id}">${avgText}</span></div>
+          <th class="px-2 py-2 border-r border-slate-200 text-center min-w-[115px]">
+            <div class="font-extrabold text-[#0b2545]">${sub.name}</div>
+            <div class="text-[10px] font-medium text-slate-500 mt-0.5">KKM: ${sub.kkm} | Rata²: <span class="font-bold text-sky-700" id="grid-avg-${sub.id}">${avgText}</span></div>
           </th>
         `;
       });
 
       visiblePrograms.forEach(prog => {
         theadHtml += `
-          <th class="px-2 py-2 border-r border-slate-200 text-center min-w-[115px] bg-amber-50/70">
-            <div class="font-bold text-amber-900">${prog.name}</div>
-            <div class="text-[10px] font-normal text-amber-700 mt-0.5">Predikat (A/B/C/D)</div>
+          <th class="px-2 py-2 border-r border-slate-200 text-center min-w-[140px] bg-amber-50/80">
+            <div class="font-extrabold text-amber-900">${prog.name}</div>
+            <div class="text-[10px] font-medium text-amber-700 mt-0.5">Predikat & Mutu Huruf</div>
           </th>
         `;
       });
 
       theadHtml += `
-            <th class="px-3 py-2 border-r border-slate-200 text-center bg-emerald-50 text-emerald-900 min-w-[80px]">Jumlah</th>
-            <th class="px-3 py-2 border-r border-slate-200 text-center bg-emerald-50 text-emerald-900 min-w-[85px]">Rata-rata</th>
-            <th class="px-3 py-2 text-left min-w-[280px]">Kesimpulan Otomatis (Kualitas & Kuantitas)</th>
+            <th class="px-3 py-2 border-r border-slate-200 text-center bg-sky-50 text-[#0b2545] min-w-[78px]">Jumlah</th>
+            <th class="px-3 py-2 border-r border-slate-200 text-center bg-sky-50 text-[#0b2545] min-w-[115px]">Rata² & Mutu</th>
+            <th class="px-3 py-2 text-left min-w-[310px]">Deskripsi Kesimpulan Otomatis (Bisa Edit Manual)</th>
           </tr>
         </thead>
       `;
 
-      // Body Tabel
       let tbodyHtml = `<tbody class="divide-y divide-slate-200">`;
 
       if (students.length === 0) {
@@ -1512,20 +1692,24 @@
       } else {
         students.forEach((std, idx) => {
           const stats = getStudentStats(std);
+          const pred = stats.overallPredicate;
+
           tbodyHtml += `
             <tr class="hover:bg-slate-50/90 transition">
-              <td class="px-3 py-2.5 border-r border-slate-200 text-center font-medium text-slate-500 sticky left-0 bg-white">${idx + 1}</td>
-              <td class="px-3 py-2.5 border-r border-slate-200 font-semibold text-slate-800 sticky left-10 bg-white">
+              <td class="px-3 py-2.5 border-r border-slate-200 text-center font-semibold text-slate-500 sticky left-0 bg-white">${idx + 1}</td>
+              <td class="px-3 py-2.5 border-r border-slate-200 font-bold text-slate-800 sticky left-10 bg-white">
                 <div>${std.nama}</div>
-                <button onclick="jumpToStudentRapor('${std.id}')" class="text-[11px] text-emerald-700 hover:underline font-normal flex items-center gap-1 mt-0.5">
-                  <i data-lucide="eye" class="w-3 h-3"></i> Lihat Rapor
+                <button onclick="jumpToStudentRapor('${std.id}')" class="text-[11px] text-[#134074] hover:underline font-semibold flex items-center gap-1 mt-0.5">
+                  <i data-lucide="eye" class="w-3 h-3"></i> Pratinjau Rapor
                 </button>
               </td>
           `;
 
           visibleSubjects.forEach((sub, sIdx) => {
             const val = std.scores[sub.id] !== undefined && std.scores[sub.id] !== null ? std.scores[sub.id] : '';
+            const subPred = getPredicateFromNumeric(val, sub.kkm);
             const isBelowKkm = val !== '' && parseFloat(val) < parseFloat(sub.kkm);
+
             tbodyHtml += `
               <td class="p-1.5 border-r border-slate-200 text-center">
                 <input
@@ -1538,8 +1722,11 @@
                   oninput="handleScoreChange('${std.id}', '${sub.id}', this.value, this)"
                   onkeydown="handleGridKeyNav(event, ${idx}, ${sIdx})"
                   placeholder="-"
-                  class="grade-cell-input w-full text-center font-bold rounded-lg py-1.5 px-2 border ${isBelowKkm ? 'border-rose-400 bg-rose-50 text-rose-700' : 'border-slate-200 bg-slate-50 focus:bg-white text-slate-800'} focus:ring-2 focus:ring-emerald-500 outline-none"
+                  class="grade-cell-input w-full text-center font-extrabold rounded-lg py-1 px-2 border ${isBelowKkm ? 'border-rose-400 bg-rose-50 text-rose-700' : 'border-slate-200 bg-slate-50 focus:bg-white text-slate-800'} focus:ring-2 focus:ring-sky-600 outline-none"
                 >
+                <div id="cell-subpred-${std.id}-${sub.id}" class="mt-1 text-[10px] font-bold px-1.5 py-0.5 rounded border inline-block ${subPred.badgeClass}">
+                  ${val !== '' ? `${subPred.letter} • ${subPred.label}` : '-'}
+                </div>
               </td>
             `;
           });
@@ -1547,33 +1734,39 @@
           visiblePrograms.forEach(prog => {
             const pGrade = std.programGrades[prog.id] || '';
             tbodyHtml += `
-              <td class="p-1.5 border-r border-slate-200 text-center bg-amber-50/20">
+              <td class="p-1.5 border-r border-slate-200 text-center bg-amber-50/25">
                 <select
                   onchange="handleProgramGradeChange('${std.id}', '${prog.id}', this.value)"
-                  class="w-full text-center font-bold rounded-lg py-1.5 px-2 border border-amber-200 bg-white text-amber-900 focus:ring-2 focus:ring-amber-500 outline-none"
+                  class="w-full text-center text-xs font-bold rounded-lg py-1.5 px-1.5 border border-amber-300 bg-white text-amber-950 focus:ring-2 focus:ring-amber-500 outline-none"
                 >
-                  <option value="" ${pGrade === '' ? 'selected' : ''}>-</option>
+                  <option value="" ${pGrade === '' ? 'selected' : ''}>- Pilih -</option>
                   <option value="A" ${pGrade === 'A' ? 'selected' : ''}>A (Sangat Baik)</option>
                   <option value="B" ${pGrade === 'B' ? 'selected' : ''}>B (Baik)</option>
                   <option value="C" ${pGrade === 'C' ? 'selected' : ''}>C (Cukup)</option>
-                  <option value="D" ${pGrade === 'D' ? 'selected' : ''}>D (Kurang)</option>
+                  <option value="D" ${pGrade === 'D' ? 'selected' : ''}>D (Perlu Bimbingan)</option>
                 </select>
               </td>
             `;
           });
 
           tbodyHtml += `
-              <td class="px-3 py-2 border-r border-slate-200 text-center font-bold text-slate-800 bg-emerald-50/40" id="cell-total-${std.id}">
+              <td class="px-3 py-2 border-r border-slate-200 text-center font-extrabold text-slate-800 bg-sky-50/40" id="cell-total-${std.id}">
                 ${stats.count > 0 ? stats.total : '-'}
               </td>
-              <td class="px-3 py-2 border-r border-slate-200 text-center font-bold text-emerald-800 bg-emerald-50/40" id="cell-avg-${std.id}">
-                ${stats.count > 0 ? stats.average.toFixed(1) : '-'}
+              <td class="px-2 py-2 border-r border-slate-200 text-center bg-sky-50/40" id="cell-avg-wrap-${std.id}">
+                <div class="font-extrabold text-[#0b2545]">${stats.count > 0 ? stats.average.toFixed(1) : '-'}</div>
+                <span class="mt-0.5 inline-block text-[10px] font-bold px-2 py-0.5 rounded-full border ${pred.badgeClass}">
+                  ${stats.count > 0 ? `${pred.letter} (${pred.label})` : '-'}
+                </span>
               </td>
               <td class="px-3 py-2 text-xs text-slate-600 leading-snug">
                 <div id="cell-desc-${std.id}" class="line-clamp-2">${std.customCatatan || generateCatatanWali(std)}</div>
-                <button onclick="openEditSingleRaporModal('${std.id}')" class="text-[11px] text-amber-700 hover:underline font-medium mt-0.5">
-                  Edit / Detail Deskripsi
-                </button>
+                <div class="flex items-center gap-2 mt-1">
+                  <button onclick="openEditSingleRaporModal('${std.id}')" class="text-[11px] text-[#134074] hover:underline font-bold flex items-center gap-1">
+                    <i data-lucide="edit-2" class="w-3 h-3"></i> Edit Manual Deskripsi
+                  </button>
+                  ${std.isManualCatatan ? '<span class="text-[10px] bg-amber-100 text-amber-800 px-1.5 py-0.2 rounded font-semibold">Manual</span>' : ''}
+                </div>
               </td>
             </tr>
           `;
@@ -1611,25 +1804,43 @@
         student.scores[subjectId] = num;
       }
 
-      // Jika musyrif mengisi nilai dan kolom musyrif santri masih kosong, otomatis isi nama musyrif tersebut
       const curUser = getCurrentUser();
       if (curUser && curUser.role === 'musyrif' && !student.musyrif) {
         student.musyrif = curUser.name;
       }
 
+      const subPred = getPredicateFromNumeric(rawValue, subject.kkm);
       const isBelow = rawValue !== '' && parseFloat(rawValue) < parseFloat(subject.kkm);
-      inputEl.className = `grade-cell-input w-full text-center font-bold rounded-lg py-1.5 px-2 border ${isBelow ? 'border-rose-400 bg-rose-50 text-rose-700' : 'border-slate-200 bg-slate-50 focus:bg-white text-slate-800'} focus:ring-2 focus:ring-emerald-500 outline-none`;
+      inputEl.className = `grade-cell-input w-full text-center font-extrabold rounded-lg py-1 px-2 border ${isBelow ? 'border-rose-400 bg-rose-50 text-rose-700' : 'border-slate-200 bg-slate-50 focus:bg-white text-slate-800'} focus:ring-2 focus:ring-sky-600 outline-none`;
 
-      student.customCatatan = generateCatatanWali(student);
+      const subPredBadge = document.getElementById(`cell-subpred-${student.id}-${subject.id}`);
+      if (subPredBadge) {
+        subPredBadge.className = `mt-1 text-[10px] font-bold px-1.5 py-0.5 rounded border inline-block ${subPred.badgeClass}`;
+        subPredBadge.textContent = rawValue !== '' ? `${subPred.letter} • ${subPred.label}` : '-';
+      }
+
+      // Generate otomatis catatan wali santri kecuali jika pengguna sudah mengunci editan manual
+      if (!student.isManualCatatan) {
+        student.customCatatan = generateCatatanWali(student);
+      }
       student.updatedAt = Date.now();
       saveState();
 
       const stats = getStudentStats(student);
+      const pred = stats.overallPredicate;
       const totalEl = document.getElementById(`cell-total-${student.id}`);
-      const avgEl = document.getElementById(`cell-avg-${student.id}`);
+      const avgWrapEl = document.getElementById(`cell-avg-wrap-${student.id}`);
       const descEl = document.getElementById(`cell-desc-${student.id}`);
+
       if (totalEl) totalEl.textContent = stats.count > 0 ? stats.total : '-';
-      if (avgEl) avgEl.textContent = stats.count > 0 ? stats.average.toFixed(1) : '-';
+      if (avgWrapEl) {
+        avgWrapEl.innerHTML = `
+          <div class="font-extrabold text-[#0b2545]">${stats.count > 0 ? stats.average.toFixed(1) : '-'}</div>
+          <span class="mt-0.5 inline-block text-[10px] font-bold px-2 py-0.5 rounded-full border ${pred.badgeClass}">
+            ${stats.count > 0 ? `${pred.letter} (${pred.label})` : '-'}
+          </span>
+        `;
+      }
       if (descEl) descEl.textContent = student.customCatatan;
 
       const classAvgs = getClassAverages(student.kelas);
@@ -1637,6 +1848,7 @@
       if (headerAvgEl) {
         headerAvgEl.textContent = (classAvgs[subjectId] !== null && classAvgs[subjectId] !== undefined) ? classAvgs[subjectId].toFixed(1) : '-';
       }
+      renderLevelSummaryCards(student.kelas);
     }
 
     function handleProgramGradeChange(studentId, programId, gradeVal) {
@@ -1651,13 +1863,16 @@
 
       student.programGrades[programId] = gradeVal;
       student.programDescriptions[programId] = generateProgramDescription(student, program);
-      student.customCatatan = generateCatatanWali(student);
+      if (!student.isManualCatatan) {
+        student.customCatatan = generateCatatanWali(student);
+      }
       student.updatedAt = Date.now();
       saveState();
 
       const descEl = document.getElementById(`cell-desc-${student.id}`);
       if (descEl) descEl.textContent = student.customCatatan;
-      showToast(`Deskripsi ${program.name} & kesimpulan ${student.nama.split(' ')[0]} diperbarui otomatis`);
+      const predObj = getPredicateFromLetter(gradeVal);
+      showToast(`Predikat ${program.name}: ${predObj.label} (${predObj.letter}) & deskripsi diperbarui!`);
     }
 
     function regenerateAllDescriptionsForClass() {
@@ -1667,11 +1882,12 @@
           std.programDescriptions[prog.id] = generateProgramDescription(std, prog);
         });
         std.customCatatan = generateCatatanWali(std);
+        std.isManualCatatan = false;
         std.updatedAt = Date.now();
       });
       saveState();
       renderGradeGrid();
-      showToast(`Semua deskripsi program & kesimpulan Tingkat ${kelas} berhasil disusun ulang!`);
+      showToast(`Seluruh deskripsi program & kesimpulan Tingkat ${kelas} berhasil digenerate ulang otomatis!`);
     }
 
     function jumpToStudentRapor(studentId) {
@@ -1685,7 +1901,7 @@
     }
 
     // =========================================================================
-    // 7. TAB 2: PRATINJAU RAPOR A4 IDENTIK TEMPLATE CONTOH & EKSPOR PDF
+    // 9. TAB 2: PRATINJAU RAPOR A4 & EKSPOR PDF
     // =========================================================================
     function populatePreviewSantriSelect() {
       const kelas = document.getElementById('preview-kelas-select').value || getAccessibleLevelsForCurrentUser()[0];
@@ -1716,7 +1932,6 @@
       if (student.musyrif && student.musyrif.trim() !== '') {
         return student.musyrif.trim();
       }
-      // Cari akun musyrif yang membina tingkat santri ini
       const assignedMusyrif = appState.users.find(
         u => u.role === 'musyrif' && Array.isArray(u.assignedLevels) && u.assignedLevels.includes(student.kelas)
       );
@@ -1742,28 +1957,33 @@
 
       const subjectRowsHtml = activeSubs.length > 0
         ? activeSubs.map((sub, i) => {
-            const nilai = student.scores[sub.id] !== undefined && student.scores[sub.id] !== null ? student.scores[sub.id] : '-';
+            const rawVal = student.scores[sub.id];
+            const hasVal = rawVal !== undefined && rawVal !== null && rawVal !== '';
+            const subPred = getPredicateFromNumeric(rawVal, sub.kkm);
+            const prestasiDisplay = hasVal ? `${rawVal} (${subPred.letter} - ${subPred.label})` : '-';
             const avgKelas = (classAvgs[sub.id] !== null && classAvgs[sub.id] !== undefined) ? classAvgs[sub.id].toFixed(1) : '-';
             return `
               <tr>
-                <td style="text-align: center; width: 35px;">${i + 1}</td>
+                <td style="text-align: center; width: 32px;">${i + 1}</td>
                 <td style="padding-left: 8px;">${sub.name}</td>
-                <td style="text-align: center; width: 70px;">${sub.kkm}</td>
-                <td style="text-align: center; width: 115px;">${avgKelas}</td>
-                <td style="text-align: center; width: 95px; font-weight: bold;">${nilai}</td>
+                <td style="text-align: center; width: 55px;">${sub.kkm}</td>
+                <td style="text-align: center; width: 95px;">${avgKelas}</td>
+                <td style="text-align: center; width: 155px; font-weight: bold;">${prestasiDisplay}</td>
               </tr>
             `;
           }).join('')
         : `<tr><td colspan="5" style="text-align: center; padding: 10px; font-style: italic;">Belum ada mata pelajaran yang dicentang untuk Tingkat ${student.kelas}</td></tr>`;
 
       const programRowsHtml = appState.programs.map((prog, i) => {
-        const pGrade = student.programGrades[prog.id] || 'A/B';
+        const pGrade = student.programGrades[prog.id] || '';
+        const pPred = getPredicateFromLetter(pGrade);
+        const gradeDisplay = pGrade ? `${pPred.letter} (${pPred.label})` : 'A/B';
         const pDesc = student.programDescriptions[prog.id] || generateProgramDescription(student, prog);
         return `
           <tr>
-            <td style="text-align: center; width: 35px;">${i + 1}</td>
-            <td style="padding-left: 8px; width: 210px;">${prog.name}</td>
-            <td style="text-align: center; width: 70px; font-weight: bold;">${pGrade}</td>
+            <td style="text-align: center; width: 32px;">${i + 1}</td>
+            <td style="padding-left: 8px; width: 175px;">${prog.name}</td>
+            <td style="text-align: center; width: 105px; font-weight: bold;">${gradeDisplay}</td>
             <td style="padding: 5px 8px; line-height: 1.35;">${pDesc}</td>
           </tr>
         `;
@@ -1771,29 +1991,21 @@
 
       const catatanFinal = student.customCatatan || generateCatatanWali(student);
       const musyrifName = resolveMusyrifSignatureName(student);
+      const avgFinalDisplay = stats.count > 0
+        ? `${stats.average.toFixed(1)} (${stats.overallPredicate.letter} - ${stats.overallPredicate.label})`
+        : '-';
 
       return `
         <div class="rapor-sheet">
-          <!-- KOP SURAT PESANTREN SESUAI GAMBAR -->
+          <!-- KOP SURAT PESANTREN DENGAN LOGO GOOGLE DRIVE -->
           <div style="display: flex; align-items: center; gap: 12px; border-bottom: 3px double #000000; padding-bottom: 8px; margin-bottom: 10px;">
-            <div style="width: 78px; height: 78px; flex-shrink: 0;">
-              <svg viewBox="0 0 120 120" style="width: 100%; height: 100%;">
-                <circle cx="60" cy="60" r="56" fill="#facc15" stroke="#15803d" stroke-width="4"/>
-                <circle cx="60" cy="60" r="42" fill="#0ea5e9" stroke="#1e3a8a" stroke-width="1.5"/>
-                <defs>
-                  <path id="topArc" d="M 16,60 A 44,44 0 1,1 104,60" />
-                  <path id="botArc" d="M 102,66 A 43,43 0 0,1 18,66" />
-                </defs>
-                <text font-size="7.2" font-weight="bold" fill="#14532d" font-family="Arial, sans-serif">
-                  <textPath href="#topArc" startOffset="50%" text-anchor="middle">PONDOK PESANTREN AL FIRDAUS</textPath>
-                </text>
-                <text font-size="7.2" font-weight="bold" fill="#14532d" font-family="Arial, sans-serif">
-                  <textPath href="#botArc" startOffset="50%" text-anchor="middle">KEMILING BANDAR LAMPUNG</textPath>
-                </text>
-                <path d="M32 76 Q60 66 88 76 L88 86 Q60 76 32 86 Z" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>
-                <path d="M60 24 L68 54 L60 72 L52 54 Z" fill="#f97316" stroke="#7c2d12" stroke-width="1.2"/>
-                <circle cx="60" cy="21" r="3.5" fill="#fef08a"/>
-              </svg>
+            <div style="width: 78px; height: 78px; flex-shrink: 0; display: flex; align-items: center; justify-content: center;">
+              <img
+                src="${LOGO_PRIMARY_URL}"
+                alt="Logo Al Firdaus"
+                style="width: 76px; height: 76px; object-fit: contain;"
+                onerror="handleLogoImageError(this)"
+              />
             </div>
 
             <div style="flex: 1; text-align: center;">
@@ -1816,7 +2028,7 @@
           </div>
 
           <!-- IDENTITAS SANTRI -->
-          <table style="width: 100%; font-size: 11pt; margin-bottom: 12px; border: none;">
+          <table style="width: 100%; font-size: 10.8pt; margin-bottom: 10px; border: none;">
             <tr>
               <td style="width: 13%; padding: 2px 0;">Nama</td>
               <td style="width: 2%; padding: 2px 0;">:</td>
@@ -1836,21 +2048,21 @@
           </table>
 
           <!-- BAGIAN I. PENILAIAN INTRAKURIKULER -->
-          <div style="font-weight: bold; font-size: 11pt; margin-bottom: 6px; padding-left: 14px;">
+          <div style="font-weight: bold; font-size: 10.8pt; margin-bottom: 5px; padding-left: 14px;">
             I. &nbsp;&nbsp;&nbsp; PENILAIAN INTRAKURIKULER
           </div>
 
-          <table class="rapor-table" style="margin-bottom: 14px;">
+          <table class="rapor-table" style="margin-bottom: 12px;">
             <thead>
               <tr>
-                <th rowspan="2" style="width: 35px;">No</th>
+                <th rowspan="2" style="width: 32px;">No</th>
                 <th rowspan="2">Mata Pelajaran</th>
                 <th colspan="3">Nilai</th>
               </tr>
               <tr>
-                <th style="width: 70px;">KKM</th>
-                <th style="width: 115px;">Rata-rata kelas</th>
-                <th style="width: 95px;">Prestasi</th>
+                <th style="width: 55px;">KKM</th>
+                <th style="width: 95px;">Rata-rata kelas</th>
+                <th style="width: 155px;">Prestasi / Mutu</th>
               </tr>
               <tr>
                 <th>A</th>
@@ -1870,22 +2082,22 @@
               <tr>
                 <td colspan="3" style="text-align: center; font-weight: bold;">Rata-rata</td>
                 <td style="text-align: center;">${avgOfClassAvgs}</td>
-                <td style="text-align: center; font-weight: bold;">${stats.count > 0 ? stats.average.toFixed(1) : '-'}</td>
+                <td style="text-align: center; font-weight: bold;">${avgFinalDisplay}</td>
               </tr>
             </tbody>
           </table>
 
           <!-- BAGIAN II. PENILAIAN PROGRAM -->
-          <div style="font-weight: bold; font-size: 11pt; margin-bottom: 6px; padding-left: 14px;">
+          <div style="font-weight: bold; font-size: 10.8pt; margin-bottom: 5px; padding-left: 14px;">
             ${s.judulBagian2}
           </div>
 
-          <table class="rapor-table" style="margin-bottom: 16px;">
+          <table class="rapor-table" style="margin-bottom: 14px;">
             <thead>
               <tr>
-                <th style="width: 35px;">No</th>
-                <th style="width: 210px;">Program</th>
-                <th style="width: 70px;">Nilai</th>
+                <th style="width: 32px;">No</th>
+                <th style="width: 175px;">Program</th>
+                <th style="width: 105px;">Nilai / Mutu</th>
                 <th>Keterangan</th>
               </tr>
             </thead>
@@ -1895,7 +2107,7 @@
           </table>
 
           <!-- KOTAK CATATAN UNTUK WALI SANTRI -->
-          <table class="rapor-table" style="margin-bottom: 18px;">
+          <table class="rapor-table" style="margin-bottom: 16px;">
             <thead>
               <tr>
                 <th style="text-align: center; padding: 4px;">Catatan untuk wali santri</th>
@@ -1903,28 +2115,28 @@
             </thead>
             <tbody>
               <tr>
-                <td style="padding: 8px 10px; font-style: italic; line-height: 1.45; text-align: justify;">
+                <td style="padding: 8px 10px; font-style: italic; line-height: 1.42; text-align: justify;">
                   ${catatanFinal}
                 </td>
               </tr>
             </tbody>
           </table>
 
-          <!-- BLOK TANDA TANGAN 3 KOLOM SESUAI CONTOH -->
-          <div style="text-align: right; font-weight: bold; font-size: 11pt; margin-bottom: 6px; padding-right: 12px;">
+          <!-- BLOK TANDA TANGAN 3 KOLOM -->
+          <div style="text-align: right; font-weight: bold; font-size: 10.8pt; margin-bottom: 5px; padding-right: 12px;">
             ${s.tanggalCetak}
           </div>
 
-          <table style="width: 100%; font-size: 11pt; text-align: center; border: none; font-weight: bold;">
+          <table style="width: 100%; font-size: 10.8pt; text-align: center; border: none; font-weight: bold;">
             <tr>
               <td style="width: 30%;">Orang tua/Wali</td>
               <td style="width: 40%;">Mudir Ma'had Al Firdaus</td>
               <td style="width: 30%;">Musyrif/ah</td>
             </tr>
             <tr>
-              <td style="height: 68px;"></td>
-              <td style="height: 68px;"></td>
-              <td style="height: 68px;"></td>
+              <td style="height: 62px;"></td>
+              <td style="height: 62px;"></td>
+              <td style="height: 62px;"></td>
             </tr>
             <tr>
               <td>( ........................... )</td>
@@ -1986,7 +2198,7 @@
     }
 
     // =========================================================================
-    // 8. MODAL EDIT DESKRIPSI MANUAL PER SANTRI
+    // 10. MODAL EDIT DESKRIPSI PROGRAM & CATATAN MANUAL PER SANTRI
     // =========================================================================
     let editingDetailStudentId = null;
 
@@ -1995,21 +2207,68 @@
       const student = appState.students.find(s => s.id === editingDetailStudentId);
       if (!student) return;
 
-      document.getElementById('edit-detail-santri-name').textContent = `Edit Deskripsi: ${student.nama}`;
-      const progContainer = document.getElementById('edit-detail-programs-container');
+      document.getElementById('edit-detail-santri-name').textContent = `Edit Deskripsi & Catatan: ${student.nama}`;
 
+      // Tampilkan badge nilai & mutu huruf mapel aktif santri
+      const activeSubs = getActiveSubjectsForLevel(student.kelas);
+      const badgeContainer = document.getElementById('edit-detail-subject-badges');
+      badgeContainer.innerHTML = activeSubs.map(sub => {
+        const val = student.scores[sub.id];
+        const pred = getPredicateFromNumeric(val, sub.kkm);
+        return `
+          <span class="text-[11px] font-semibold px-2.5 py-1 rounded-lg border ${pred.badgeClass}">
+            ${sub.name}: <strong>${val !== undefined ? val : '-'}</strong> (${pred.letter} - ${pred.label})
+          </span>
+        `;
+      }).join('');
+
+      const progContainer = document.getElementById('edit-detail-programs-container');
       progContainer.innerHTML = appState.programs.map(prog => {
+        const pGrade = student.programGrades[prog.id] || '';
+        const pPred = getPredicateFromLetter(pGrade);
         const desc = student.programDescriptions[prog.id] || generateProgramDescription(student, prog);
         return `
-          <div>
-            <label class="block font-semibold text-slate-700 mb-1">Keterangan Program ${prog.name} (Nilai: ${student.programGrades[prog.id] || '-'})</label>
-            <textarea id="edit-prog-desc-${prog.id}" rows="2" class="w-full border border-slate-300 rounded-xl p-2.5 text-sm">${desc}</textarea>
+          <div class="bg-slate-50/70 p-3 rounded-xl border border-slate-200 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <label class="font-bold text-slate-700 text-xs sm:text-sm">
+                Program ${prog.name}
+                <span class="ml-1 text-[11px] px-2 py-0.5 rounded-full border ${pPred.badgeClass}">${pGrade ? `${pPred.letter} (${pPred.label})` : 'Belum dinilai'}</span>
+              </label>
+              <button type="button" onclick="resetSingleProgramDescInModal('${prog.id}')" class="text-[11px] text-[#134074] hover:underline font-bold">
+                Reset Otomatis
+              </button>
+            </div>
+            <textarea id="edit-prog-desc-${prog.id}" rows="2" class="w-full bg-white border border-slate-300 rounded-xl p-2.5 text-sm focus:ring-2 focus:ring-sky-600 outline-none">${desc}</textarea>
           </div>
         `;
       }).join('');
 
+      const modeBadge = document.getElementById('edit-detail-mode-badge');
+      if (student.isManualCatatan) {
+        modeBadge.textContent = 'Diedit Manual';
+        modeBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800';
+      } else {
+        modeBadge.textContent = 'Otomatis';
+        modeBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+      }
+
       document.getElementById('edit-detail-catatan').value = student.customCatatan || generateCatatanWali(student);
       openModal('modal-edit-rapor-detail');
+    }
+
+    function resetSingleProgramDescInModal(progId) {
+      const student = appState.students.find(s => s.id === editingDetailStudentId);
+      const program = appState.programs.find(p => p.id === progId);
+      if (!student || !program) return;
+      const el = document.getElementById(`edit-prog-desc-${progId}`);
+      if (el) el.value = generateProgramDescription(student, program);
+      showToast(`Deskripsi ${program.name} dikembalikan ke format otomatis`, 'info');
+    }
+
+    function markManualEditInModal() {
+      const modeBadge = document.getElementById('edit-detail-mode-badge');
+      modeBadge.textContent = 'Diedit Manual';
+      modeBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800';
     }
 
     function regenerateSingleSantriDescriptionInModal() {
@@ -2021,7 +2280,13 @@
         if (el) el.value = generateProgramDescription(student, prog);
       });
       document.getElementById('edit-detail-catatan').value = generateCatatanWali(student);
-      showToast('Deskripsi berhasil disusun ulang berdasarkan nilai terbaru!');
+      student.isManualCatatan = false;
+
+      const modeBadge = document.getElementById('edit-detail-mode-badge');
+      modeBadge.textContent = 'Otomatis';
+      modeBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+
+      showToast('Deskripsi & catatan berhasil digenerate ulang otomatis!');
     }
 
     function saveSingleRaporDetailModal() {
@@ -2032,18 +2297,22 @@
         const el = document.getElementById(`edit-prog-desc-${prog.id}`);
         if (el) student.programDescriptions[prog.id] = el.value;
       });
-      student.customCatatan = document.getElementById('edit-detail-catatan').value;
+
+      const newCatatan = document.getElementById('edit-detail-catatan').value;
+      const autoCatatan = generateCatatanWali(student);
+      student.customCatatan = newCatatan;
+      student.isManualCatatan = (newCatatan.trim() !== autoCatatan.trim());
       student.updatedAt = Date.now();
 
       saveState();
       closeModal('modal-edit-rapor-detail');
       renderGradeGrid();
       renderRaporPreview();
-      showToast('Perubahan deskripsi rapor tersimpan!');
+      showToast('Perubahan deskripsi & catatan rapor berhasil disimpan!');
     }
 
     // =========================================================================
-    // 9. EKSPOR & IMPOR EXCEL (.XLSX) MENGGUNAKAN SHEETJS
+    // 11. EKSPOR & IMPOR EXCEL (.XLSX)
     // =========================================================================
     function exportLegerExcel() {
       const kelas = document.getElementById('filter-kelas-input').value || getAccessibleLevelsForCurrentUser()[0];
@@ -2070,15 +2339,21 @@
         };
 
         activeSubs.forEach(sub => {
-          rowObj[`${sub.name} (KKM ${sub.kkm})`] = std.scores[sub.id] !== undefined ? std.scores[sub.id] : '';
+          const val = std.scores[sub.id];
+          const pred = getPredicateFromNumeric(val, sub.kkm);
+          rowObj[`${sub.name} (Angka)`] = val !== undefined ? val : '';
+          rowObj[`${sub.name} (Mutu)`] = val !== undefined ? `${pred.letter} (${pred.label})` : '-';
         });
 
         rowObj['Jumlah Nilai'] = stats.count > 0 ? stats.total : 0;
         rowObj['Rata-Rata'] = stats.count > 0 ? Number(stats.average.toFixed(2)) : 0;
+        rowObj['Predikat Mutu Rata-Rata'] = stats.count > 0 ? `${stats.overallPredicate.letter} (${stats.overallPredicate.label})` : '-';
         rowObj['Peringkat Tingkat'] = rank;
 
         appState.programs.forEach(prog => {
-          rowObj[`Nilai ${prog.name}`] = std.programGrades[prog.id] || '-';
+          const g = std.programGrades[prog.id] || '';
+          const pPred = getPredicateFromLetter(g);
+          rowObj[`Mutu ${prog.name}`] = g ? `${pPred.letter} (${pPred.label})` : '-';
           rowObj[`Keterangan ${prog.name}`] = std.programDescriptions[prog.id] || generateProgramDescription(std, prog);
         });
 
@@ -2091,7 +2366,7 @@
       XLSX.utils.book_append_sheet(wb, ws, `Leger Tingkat ${kelas.replace(/[\\/?*[\]]/g, '')}`);
 
       XLSX.writeFile(wb, `Leger_ERapor_AlFirdaus_${kelas.replace(/\s+/g, '_')}.xlsx`);
-      showToast('File Excel Leger Nilai berhasil diunduh!');
+      showToast('File Excel Leger Nilai & Mutu berhasil diunduh!');
     }
 
     function downloadTemplateSantriExcel() {
@@ -2141,6 +2416,7 @@
                 programGrades: {},
                 programDescriptions: {},
                 customCatatan: '',
+                isManualCatatan: false,
                 updatedAt: Date.now()
               };
               newStd.customCatatan = generateCatatanWali(newStd);
@@ -2162,7 +2438,7 @@
     }
 
     // =========================================================================
-    // 10. TAB 3: CRUD DATA SANTRI
+    // 12. TAB 3: CRUD DATA SANTRI
     // =========================================================================
     function renderSantriTable() {
       const filterKelas = document.getElementById('santri-filter-kelas').value;
@@ -2184,20 +2460,25 @@
 
       tbody.innerHTML = filtered.map((s, idx) => {
         const stats = getStudentStats(s);
+        const pred = stats.overallPredicate;
         const musyrifDisplay = resolveMusyrifSignatureName(s);
         return `
           <tr class="hover:bg-slate-50">
             <td class="px-4 py-3 text-slate-500">${idx + 1}</td>
             <td class="px-4 py-3 font-mono text-xs text-slate-600">${s.nis || '-'}</td>
-            <td class="px-4 py-3 font-semibold text-slate-800">${s.nama}</td>
-            <td class="px-4 py-3"><span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 text-xs font-medium">${s.kelas}</span></td>
-            <td class="px-4 py-3 text-slate-600 text-xs">${musyrifDisplay}</td>
-            <td class="px-4 py-3 text-center font-bold text-emerald-700">${stats.count > 0 ? stats.average.toFixed(1) : '-'}</td>
+            <td class="px-4 py-3 font-bold text-slate-800">${s.nama}</td>
+            <td class="px-4 py-3"><span class="px-2.5 py-1 rounded-full bg-sky-50 text-[#134074] border border-sky-200 text-xs font-bold">${s.kelas}</span></td>
+            <td class="px-4 py-3 text-slate-600 text-xs font-medium">${musyrifDisplay}</td>
+            <td class="px-4 py-3 text-center">
+              ${stats.count > 0
+                ? `<span class="font-extrabold text-slate-800 mr-1.5">${stats.average.toFixed(1)}</span><span class="text-[11px] font-bold px-2 py-0.5 rounded-full border ${pred.badgeClass}">${pred.letter} • ${pred.label}</span>`
+                : '<span class="text-slate-400">-</span>'}
+            </td>
             <td class="px-4 py-3 text-right space-x-1">
-              <button onclick="jumpToStudentRapor('${s.id}')" class="p-1.5 text-emerald-700 hover:bg-emerald-50 rounded-lg" title="Lihat Rapor">
+              <button onclick="jumpToStudentRapor('${s.id}')" class="p-1.5 text-[#134074] hover:bg-sky-50 rounded-lg" title="Lihat Rapor">
                 <i data-lucide="file-text" class="w-4 h-4"></i>
               </button>
-              <button onclick="openSantriModal('${s.id}')" class="p-1.5 text-blue-600 hover:bg-blue-50 rounded-lg" title="Edit Santri">
+              <button onclick="openSantriModal('${s.id}')" class="p-1.5 text-amber-700 hover:bg-amber-50 rounded-lg" title="Edit Santri">
                 <i data-lucide="edit" class="w-4 h-4"></i>
               </button>
               <button onclick="deleteSantri('${s.id}')" class="p-1.5 text-rose-600 hover:bg-rose-50 rounded-lg" title="Hapus Santri">
@@ -2274,6 +2555,7 @@
           programGrades: {},
           programDescriptions: {},
           customCatatan: '',
+          isManualCatatan: false,
           updatedAt: Date.now()
         };
         newStudent.customCatatan = generateCatatanWali(newStudent);
@@ -2296,7 +2578,7 @@
     }
 
     // =========================================================================
-    // 11. TAB 4: MANAJEMEN AKUN MUSYRIF / MUSYRIFAH OLEH ADMIN
+    // 13. TAB 4: MANAJEMEN AKUN MUSYRIF / MUSYRIFAH OLEH ADMIN
     // =========================================================================
     function renderMusyrifTable() {
       const tbody = document.getElementById('musyrif-table-body');
@@ -2316,8 +2598,8 @@
 
       tbody.innerHTML = musyrifList.map((u, idx) => {
         const binaanBadge = (!u.assignedLevels || u.assignedLevels.length === 0)
-          ? '<span class="px-2.5 py-1 rounded-full bg-blue-50 text-blue-800 text-xs font-semibold">Semua Tingkat (1 - 6)</span>'
-          : u.assignedLevels.map(lvl => `<span class="inline-block mr-1 mb-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-medium">${lvl}</span>`).join('');
+          ? '<span class="px-2.5 py-1 rounded-full bg-sky-50 text-[#134074] border border-sky-200 text-xs font-bold">Semua Tingkat (1 - 6)</span>'
+          : u.assignedLevels.map(lvl => `<span class="inline-block mr-1 mb-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-semibold">${lvl}</span>`).join('');
 
         return `
           <tr class="hover:bg-slate-50">
@@ -2327,7 +2609,7 @@
             <td class="px-4 py-3 font-mono text-xs text-slate-700">${u.password}</td>
             <td class="px-4 py-3">${binaanBadge}</td>
             <td class="px-4 py-3 text-right space-x-1">
-              <button onclick="openMusyrifModal('${u.id}')" class="p-1.5 text-blue-600 hover:bg-blue-50 rounded-lg" title="Edit Akun Musyrif/ah">
+              <button onclick="openMusyrifModal('${u.id}')" class="p-1.5 text-sky-700 hover:bg-sky-50 rounded-lg" title="Edit Akun Musyrif/ah">
                 <i data-lucide="edit" class="w-4 h-4"></i>
               </button>
               <button onclick="deleteMusyrifAccount('${u.id}')" class="p-1.5 text-rose-600 hover:bg-rose-50 rounded-lg" title="Hapus Akun">
@@ -2365,8 +2647,8 @@
         const checked = existing && Array.isArray(existing.assignedLevels) && existing.assignedLevels.includes(lvl) ? 'checked' : '';
         return `
           <label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer p-1.5 bg-white border border-slate-200 rounded-lg">
-            <input type="checkbox" class="musyrif-level-cb rounded text-emerald-600" value="${lvl}" ${checked}>
-            <span class="font-medium">${lvl}</span>
+            <input type="checkbox" class="musyrif-level-cb rounded text-sky-700" value="${lvl}" ${checked}>
+            <span class="font-semibold">${lvl}</span>
           </label>
         `;
       }).join('');
@@ -2402,7 +2684,6 @@
         return;
       }
 
-      // Cek duplikasi username
       const duplicate = appState.users.find(
         u => u.username.toLowerCase() === username.toLowerCase() && u.id !== id
       );
@@ -2476,7 +2757,7 @@
     }
 
     // =========================================================================
-    // 12. TAB 5: PENGATURAN CHECKLIST KURIKULUM PER TINGKAT & KOP RAPOR
+    // 14. TAB 5: PENGATURAN CHECKLIST KURIKULUM PER TINGKAT & KOP RAPOR
     // =========================================================================
     function renderSettingsTab() {
       const s = appState.settings;
@@ -2497,13 +2778,13 @@
         const isChecked = checkedIds.includes(sub.id);
         const isOfficial = OFFICIAL_SUBJECT_CATALOG.includes(sub.name);
         return `
-          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border transition ${isChecked ? 'bg-emerald-50/70 border-emerald-300' : 'bg-slate-50 border-slate-200'}">
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border transition ${isChecked ? 'bg-sky-50/80 border-sky-300' : 'bg-slate-50 border-slate-200'}">
             <label class="flex items-center gap-2.5 flex-1 cursor-pointer">
-              <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleSubjectForLevel('${selectedLevel}', '${sub.id}', this.checked)" class="w-4 h-4 rounded text-emerald-600">
+              <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleSubjectForLevel('${selectedLevel}', '${sub.id}', this.checked)" class="w-4 h-4 rounded text-sky-700">
               <span class="text-xs font-bold text-slate-400 w-4">${i + 1}.</span>
               ${isOfficial
                 ? `<span class="text-sm font-bold text-slate-800">${sub.name}</span>`
-                : `<input type="text" value="${sub.name}" onchange="updateSubject('${sub.id}', 'name', this.value)" class="bg-white border border-slate-300 rounded-lg px-2 py-1 text-sm font-semibold w-full max-w-[200px]">`
+                : `<input type="text" value="${sub.name}" onchange="updateSubject('${sub.id}', 'name', this.value)" class="bg-white border border-slate-300 rounded-lg px-2 py-1 text-sm font-bold w-full max-w-[200px]">`
               }
             </label>
             <div class="flex items-center gap-1.5">
@@ -2518,7 +2799,7 @@
       document.getElementById('settings-program-list').innerHTML = appState.programs.map((prog, i) => `
         <div class="flex items-center gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
           <span class="text-xs font-bold text-slate-400 w-5">${i + 1}.</span>
-          <input type="text" value="${prog.name}" onchange="updateProgram('${prog.id}', this.value)" class="flex-1 bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-sm font-medium">
+          <input type="text" value="${prog.name}" onchange="updateProgram('${prog.id}', this.value)" class="flex-1 bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-sm font-semibold">
           <button onclick="deleteProgram('${prog.id}')" class="p-1.5 text-rose-600 hover:bg-rose-50 rounded-lg" title="Hapus Program">
             <i data-lucide="trash-2" class="w-4 h-4"></i>
           </button>
@@ -2612,7 +2893,7 @@
     }
 
     // =========================================================================
-    // 13. SINKRONISASI KOLABORATIF (MERGE JSON & LIVE CLOUD FIREBASE)
+    // 15. SINKRONISASI KOLABORATIF (MERGE JSON & LIVE CLOUD FIREBASE)
     // =========================================================================
     function exportSyncJSON() {
       const user = getCurrentUser();
@@ -2659,14 +2940,21 @@
                   localStd.programGrades[progId] = grade;
                   const progObj = appState.programs.find(p => p.id === progId);
                   if (progObj) {
-                    localStd.programDescriptions[progId] = generateProgramDescription(localStd, progObj);
+                    localStd.programDescriptions[progId] = (incStd.programDescriptions && incStd.programDescriptions[progId])
+                      ? incStd.programDescriptions[progId]
+                      : generateProgramDescription(localStd, progObj);
                   }
                 }
               });
               if (incStd.musyrif && !localStd.musyrif) {
                 localStd.musyrif = incStd.musyrif;
               }
-              localStd.customCatatan = generateCatatanWali(localStd);
+              if (incStd.isManualCatatan && incStd.customCatatan) {
+                localStd.customCatatan = incStd.customCatatan;
+                localStd.isManualCatatan = true;
+              } else {
+                localStd.customCatatan = generateCatatanWali(localStd);
+              }
               mergedCount++;
             } else {
               appState.students.push(incStd);
@@ -2717,17 +3005,17 @@
       if (isConnected) {
         dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
         txt.textContent = 'Cloud Live Aktif';
-        modalBadge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+        modalBadge.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
         modalBadge.textContent = 'Terhubung Live';
-        loginBadge.className = 'px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-semibold';
+        loginBadge.className = 'px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold';
         loginBadge.textContent = 'Cloud Live Terhubung';
       } else {
         dot.className = 'w-2 h-2 rounded-full bg-amber-400';
         txt.textContent = 'Sinkronisasi & Cloud';
-        modalBadge.className = 'text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700';
+        modalBadge.className = 'text-[11px] font-bold px-2 py-0.5 rounded-full bg-slate-200 text-slate-700';
         modalBadge.textContent = 'Nonaktif';
         loginBadge.className = 'px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 font-medium';
-        loginBadge.textContent = 'Mode Penyimpanan Lokal';
+        loginBadge.textContent = 'Penyimpanan Lokal';
       }
     }
 
@@ -2785,7 +3073,6 @@
       showToast('Data berhasil dikembalikan ke pengaturan awal!', 'info');
     }
 
-    // Jalankan Aplikasi saat halaman selesai dimuat
     window.addEventListener('DOMContentLoaded', initApp);
   </script>
 </body>

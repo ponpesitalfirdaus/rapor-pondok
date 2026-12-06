@@ -25,7 +25,7 @@
   <!-- Lucide Icons -->
   <script src="https://unpkg.com/lucide@latest" defer></script>
 
-  <!-- Firebase Modular SDK (Inisialisasi Langsung Sebelum DOM Render) -->
+  <!-- Firebase Modular SDK -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
@@ -101,7 +101,7 @@
     }
 
     .font-arab {
-      font-family: 'Amiri', serif;
+      font-family: 'Amiri', 'Traditional Arabic', serif;
     }
 
     .islamic-header-banner {
@@ -184,7 +184,6 @@
     
     <!-- SISI KIRI: FOTO PESANTREN + TEKS MOTIVASI OTOMATIS DI POJOK KIRI BAWAH -->
     <div class="relative w-full lg:w-[55%] xl:w-[58%] min-h-[320px] sm:min-h-[390px] lg:min-h-screen overflow-hidden bg-[#062c22] flex flex-col justify-between select-none shrink-0">
-      <!-- Gambar Utama Pesantren dari Google Drive Direct Link dengan Fallback Berlapis -->
       <img
         id="login-hero-img"
         src="https://lh3.googleusercontent.com/d/1udq16X3Iuh11SHRlP3Cr8rWSdInBCNsg"
@@ -195,11 +194,10 @@
         class="absolute inset-0 w-full h-full object-cover object-center scale-100 transition-transform duration-1000 hover:scale-105"
       />
 
-      <!-- Gradient Halus agar Teks Motivasi di Pojok Kiri Bawah Terbaca Tajam -->
       <div class="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-900/35 to-[#0b2545]/45"></div>
       <div class="absolute inset-0 bg-gradient-to-r from-slate-950/55 via-transparent to-transparent"></div>
 
-      <!-- Bar Atas di Dalam Foto: Status Sistem & Jam Digital Real-Time -->
+      <!-- Bar Atas di Dalam Foto -->
       <div class="relative z-10 p-5 sm:p-8 lg:p-10 flex flex-wrap items-center justify-between gap-2">
         <div class="inline-flex items-center gap-2.5 bg-white/10 backdrop-blur-md border border-white/20 px-3.5 py-1.5 rounded-full text-white shadow-lg">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
@@ -212,7 +210,7 @@
         </div>
       </div>
 
-      <!-- POJOK KIRI BAWAH DI DALAM GAMBAR: KARTU MOTIVASI ISLAMI DINAMIS (PAGI / SIANG / SORE / MALAM) -->
+      <!-- POJOK KIRI BAWAH: KARTU MOTIVASI ISLAMI DINAMIS -->
       <div class="relative z-10 p-5 sm:p-8 lg:p-11 mt-auto max-w-2xl">
         <div class="bg-slate-900/60 backdrop-blur-md border border-white/15 rounded-2xl p-4 sm:p-6 shadow-2xl transition-all duration-500">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
@@ -238,10 +236,10 @@
       </div>
     </div>
 
-    <!-- SISI KANAN: FORM LOGIN & AKSES CEPAT 3 PERAN -->
+    <!-- SISI KANAN: FORM LOGIN -->
     <div class="w-full lg:w-[45%] xl:w-[42%] flex flex-col justify-center px-6 py-8 sm:px-10 lg:px-12 xl:px-14 bg-white">
       <div class="max-w-md w-full mx-auto space-y-5">
-        <!-- Kop Lembaga & Logo Resmi -->
+        <!-- Kop Lembaga & Logo Resmi (Tulisan Arab Telah Diperbaiki) -->
         <div class="flex items-center gap-3.5">
           <div class="w-16 h-16 sm:w-18 sm:h-18 rounded-2xl bg-white p-1.5 shadow-md ring-2 ring-amber-400/70 flex items-center justify-center shrink-0 overflow-hidden">
             <img
@@ -252,7 +250,7 @@
             />
           </div>
           <div>
-            <div class="font-arab text-xl sm:text-2xl text-[#065f46] leading-tight">???? ??????? ????????? ???????</div>
+            <div id="login-arab-title" dir="rtl" lang="ar" class="font-arab text-2xl sm:text-[26px] font-bold text-[#065f46] leading-tight text-right">مَعْهَدُ الْفِرْدَوْسِ الْإِسْلَامِيُّ</div>
             <h1 class="text-base sm:text-lg font-extrabold text-[#0b2545] tracking-tight leading-snug">PONDOK PESANTREN AL FIRDAUS</h1>
             <p class="text-xs text-slate-500 font-medium">Portal E-Rapor Digital • Kemiling Bandar Lampung</p>
           </div>
@@ -294,7 +292,7 @@
           </button>
         </form>
 
-        <!-- Footer Login Bersih: Status Database Real-Time & Bantuan -->
+        <!-- Footer Login -->
         <div class="pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs">
           <button type="button" onclick="openModal('modal-sync')" id="cloud-status-badge-login" class="self-start sm:self-auto px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-[11px] font-semibold flex items-center gap-1.5 hover:bg-slate-200/80 transition">
             <span class="w-2 h-2 rounded-full bg-amber-400"></span> Menghubungkan...
@@ -373,7 +371,7 @@
         </div>
       </div>
 
-      <!-- NAVIGATION TABS (RBAC ADAPTIF & RESPONSIF SWIPE DI HP) -->
+      <!-- NAVIGATION TABS -->
       <nav class="bg-[#081b33]/95 border-t border-white/10 overflow-x-auto no-scrollbar">
         <div class="max-w-7xl mx-auto px-3 sm:px-4 flex space-x-1">
           <button onclick="switchTab('input-nilai')" data-tab="input-nilai" id="nav-tab-input" class="nav-tab active-tab flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-amber-400 text-amber-300 whitespace-nowrap transition">
@@ -409,7 +407,6 @@
       <!-- TAB 1: INPUT NILAI CEPAT                                           -->
       <!-- ================================================================== -->
       <section id="tab-input-nilai" class="tab-section space-y-4 sm:space-y-5">
-        <!-- Banner Pengingat dari Admin 2 untuk Musyrif / Guru -->
         <div id="musyrif-reminder-alert-box" class="hidden bg-amber-50 border border-amber-300 rounded-2xl p-4 space-y-2"></div>
 
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4" id="level-summary-cards"></div>
@@ -424,7 +421,7 @@
               <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Cari Nama Santri</label>
               <div class="relative">
                 <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
-                <input type="text" id="search-santri-input" oninput="renderGradeGrid()" placeholder="Ketik nama santri..." class="w-full bg-slate-50 border border-slate-300 rounded-xl pl-9 pr-3 py-2 text-sm focus:ring-2 focus:ring-sky-600 outline-none">
+                <input type="text" id="search-santri-input" oninput="resetTablePage('gradeGrid'); renderGradeGrid();" placeholder="Ketik nama santri..." class="w-full bg-slate-50 border border-slate-300 rounded-xl pl-9 pr-3 py-2 text-sm focus:ring-2 focus:ring-sky-600 outline-none">
               </div>
             </div>
           </div>
@@ -467,14 +464,14 @@
           <div class="overflow-x-auto">
             <table class="w-full text-sm text-left border-collapse" id="grade-grid-table"></table>
           </div>
+          <div id="grade-grid-pagination"></div>
         </div>
       </section>
 
       <!-- ================================================================== -->
-      <!-- TAB 2: MONITORING & KONTROL KELENGKAPAN RAPOR (ADMIN 1 & ADMIN 2)  -->
+      <!-- TAB 2: MONITORING & KONTROL KELENGKAPAN RAPOR                      -->
       <!-- ================================================================== -->
       <section id="tab-monitoring-rapor" class="tab-section hidden space-y-5 animate-fade-in">
-        <!-- Header Panel Pengawasan Admin 2 -->
         <div class="bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-300/80 rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div class="flex items-start gap-3.5">
             <div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
@@ -494,30 +491,28 @@
           </div>
         </div>
 
-        <!-- Kartu Statistik Monitoring -->
         <div id="monitoring-summary-cards" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
 
-        <!-- Bar Filter Status & Tingkat -->
         <div class="bg-white p-4 rounded-2xl shadow-xs border border-slate-200/90 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div id="monitoring-status-pills" class="flex flex-wrap gap-2"></div>
             <div class="flex flex-wrap items-center gap-2">
-              <select id="monitoring-filter-kelas" onchange="renderMonitoringTab()" class="bg-sky-50 border border-sky-300 text-[#0b2545] rounded-xl px-3 py-2 text-xs sm:text-sm font-bold outline-none">
+              <select id="monitoring-filter-kelas" onchange="resetTablePage('monitoring'); renderMonitoringTab();" class="bg-sky-50 border border-sky-300 text-[#0b2545] rounded-xl px-3 py-2 text-xs sm:text-sm font-bold outline-none">
                 <option value="ALL">Semua Tingkat (1 - 6)</option>
               </select>
               <div class="relative min-w-[210px]">
                 <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
-                <input type="text" id="monitoring-search-input" oninput="renderMonitoringTab()" placeholder="Cari nama santri / NIS..." class="w-full bg-slate-50 border border-slate-300 rounded-xl pl-9 pr-3 py-2 text-xs sm:text-sm outline-none">
+                <input type="text" id="monitoring-search-input" oninput="resetTablePage('monitoring'); renderMonitoringTab();" placeholder="Cari nama santri / NIS..." class="w-full bg-slate-50 border border-slate-300 rounded-xl pl-9 pr-3 py-2 text-xs sm:text-sm outline-none">
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Tabel Monitoring Santri -->
         <div class="bg-white rounded-2xl shadow-xs border border-slate-200/90 overflow-hidden">
           <div class="overflow-x-auto">
             <table class="w-full text-sm text-left" id="monitoring-table"></table>
           </div>
+          <div id="monitoring-pagination"></div>
         </div>
       </section>
 
@@ -657,26 +652,76 @@
               <tbody id="musyrif-table-body" class="divide-y divide-slate-100"></tbody>
             </table>
           </div>
+          <div id="musyrif-pagination"></div>
         </div>
       </section>
 
       <!-- ================================================================== -->
-      <!-- TAB 7: PENGATURAN KURIKULUM & KOP SURAT (B / I / U / FONT SIZE)    -->
+      <!-- TAB 7: PENGATURAN KURIKULUM, LOGO RAPOR & KOP SURAT                -->
       <!-- ================================================================== -->
       <section id="tab-pengaturan-master" class="tab-section hidden space-y-6">
         <div class="grid grid-cols-1 xl:grid-cols-12 gap-6">
-          <!-- Kolom Kiri: Pengaturan Identitas Kop & Tipografi B/I/U/Ukuran Font -->
+          <!-- Kolom Kiri: Pengaturan Ukuran Logo, Identitas Kop & Tipografi B/I/U/Font Size -->
           <div class="xl:col-span-7 bg-white p-5 rounded-2xl shadow-xs border border-slate-200/90 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
               <div>
                 <h3 class="font-extrabold text-base text-slate-800 flex items-center gap-2">
-                  <i data-lucide="file-text" class="w-5 h-5 text-[#134074]"></i> Identitas & Tipografi Kop Surat Rapor
+                  <i data-lucide="file-text" class="w-5 h-5 text-[#134074]"></i> Identitas, Ukuran Logo & Kop Surat Rapor
                 </h3>
-                <p class="text-xs text-slate-500 mt-0.5">Atur teks tebal (B), miring (I), garis bawah (U), serta ukuran huruf (pt) untuk setiap baris kop.</p>
+                <p class="text-xs text-slate-500 mt-0.5">Atur ukuran logo rapor, gaya tebal (B), miring (I), garis bawah (U), dan ukuran huruf (pt) kop surat.</p>
               </div>
               <button onclick="saveKopSettings()" class="bg-[#065f46] hover:bg-[#047857] text-white text-xs font-bold px-4 py-2 rounded-xl shadow-xs transition flex items-center gap-1.5">
                 <i data-lucide="check" class="w-4 h-4"></i> Simpan Pengaturan
               </button>
+            </div>
+
+            <!-- KONTROL UKURAN LOGO DI RAPOR -->
+            <div class="p-3.5 rounded-xl bg-sky-50/80 border border-sky-200 space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="w-7 h-7 rounded-lg bg-[#0b2545] text-amber-300 flex items-center justify-center shrink-0">
+                    <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                  </span>
+                  <div>
+                    <label class="text-xs font-extrabold text-[#0b2545] block">Ukuran Logo Lembaga pada Kop Rapor</label>
+                    <span class="text-[11px] text-slate-500">Perbesar atau perkecil dimensi logo yang tercetak di halaman rapor (45px – 130px).</span>
+                  </div>
+                </div>
+                <button type="button" onclick="resetLogoSize()" class="text-[11px] font-bold text-[#134074] hover:underline bg-white border border-sky-300 px-2.5 py-1 rounded-lg">
+                  Reset Default (76px)
+                </button>
+              </div>
+
+              <div class="flex items-center gap-3 pt-1">
+                <button type="button" onclick="stepLogoSize(-4)" title="Perkecil Logo" class="p-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-slate-700">
+                  <i data-lucide="zoom-out" class="w-4 h-4"></i>
+                </button>
+                <input
+                  type="range"
+                  id="kop-logo-size-slider"
+                  min="45"
+                  max="130"
+                  step="1"
+                  value="76"
+                  oninput="updateKopLogoSize(this.value)"
+                  class="flex-1 accent-[#0b2545] cursor-pointer"
+                />
+                <button type="button" onclick="stepLogoSize(4)" title="Perbesar Logo" class="p-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-slate-700">
+                  <i data-lucide="zoom-in" class="w-4 h-4"></i>
+                </button>
+                <div class="flex items-center gap-1 bg-white border border-slate-300 rounded-lg px-2 py-1">
+                  <input
+                    type="number"
+                    id="kop-logo-size-number"
+                    min="45"
+                    max="130"
+                    value="76"
+                    onchange="updateKopLogoSize(this.value)"
+                    class="w-12 text-center text-xs font-extrabold text-[#0b2545] outline-none"
+                  />
+                  <span class="text-[11px] font-bold text-slate-400">px</span>
+                </div>
+              </div>
             </div>
 
             <!-- Kontrol Tipografi Per Baris Kop Surat -->
@@ -709,7 +754,6 @@
 
           <!-- Kolom Kanan: Live Preview Kop Surat & Kurikulum -->
           <div class="xl:col-span-5 space-y-6">
-            <!-- Live Preview Kop Surat Rapor -->
             <div class="bg-white p-5 rounded-2xl shadow-xs border border-slate-200/90 space-y-3">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-extrabold uppercase tracking-wider text-[#065f46] flex items-center gap-2">
@@ -723,7 +767,6 @@
               <div id="live-kop-preview-wrapper" class="border border-slate-300 rounded-xl p-4 bg-white text-black overflow-x-auto"></div>
             </div>
 
-            <!-- Checklist Mapel & KKM Per Tingkat -->
             <div class="bg-white p-5 rounded-2xl shadow-xs border border-slate-200/90 space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
                 <h3 class="font-extrabold text-sm text-slate-800 flex items-center gap-2">
@@ -771,7 +814,7 @@
   <!-- MODALS                                                               -->
   <!-- ==================================================================== -->
 
-  <!-- MODAL RINCIAN & KIRIM PENGINGAT MONITORING (ADMIN 2 & ADMIN 1) -->
+  <!-- MODAL RINCIAN & KIRIM PENGINGAT MONITORING -->
   <div id="modal-monitoring-detail" class="no-print hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl shadow-xl max-w-xl w-full p-6 space-y-4 max-h-[90vh] overflow-y-auto border border-slate-200">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
@@ -920,6 +963,7 @@
           <div class="overflow-x-auto">
             <table class="w-full text-xs sm:text-sm text-left border-collapse" id="viewer-archive-leger-table"></table>
           </div>
+          <div id="viewer-archive-leger-pagination"></div>
         </div>
       </div>
     </div>
@@ -962,7 +1006,7 @@
     </div>
   </div>
 
-  <!-- MODAL BUAT / EDIT AKUN PENGGUNA (MUSYRIF/AH & ADMIN 2) -->
+  <!-- MODAL BUAT / EDIT AKUN PENGGUNA -->
   <div id="modal-musyrif" class="no-print hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl shadow-xl max-w-lg w-full p-6 space-y-4 border border-slate-200">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
@@ -1183,7 +1227,7 @@ service cloud.firestore {
   <!-- ==================================================================== -->
   <script>
     // =========================================================================
-    // 1. LAZY LOADER UNTUK LIBRARY BERAT (XLSX & HTML2PDF) AGAR FAST LOADING
+    // 1. LAZY LOADER UNTUK LIBRARY BERAT (XLSX & HTML2PDF)
     // =========================================================================
     const loadedScripts = {};
     function loadExternalScript(url) {
@@ -1220,7 +1264,134 @@ service cloud.firestore {
     }
 
     // =========================================================================
-    // 2. MOTIVASI ISLAMI OTOMATIS BERDASARKAN WAKTU LOKAL (PAGI/SIANG/SORE/MALAM)
+    // 2. PAGINATION HELPER UNIVERSAL UNTUK SEMUA TABEL
+    // =========================================================================
+    const tablePaginationState = {
+      gradeGrid: { page: 1, pageSize: 10 },
+      monitoring: { page: 1, pageSize: 10 },
+      santri: { page: 1, pageSize: 10 },
+      musyrif: { page: 1, pageSize: 10 },
+      archiveLeger: { page: 1, pageSize: 10 }
+    };
+
+    function resetTablePage(key) {
+      if (tablePaginationState[key]) {
+        tablePaginationState[key].page = 1;
+      }
+    }
+
+    function paginateItems(items, key) {
+      const state = tablePaginationState[key] || { page: 1, pageSize: 10 };
+      const totalItems = items.length;
+      const totalPages = Math.max(1, Math.ceil(totalItems / state.pageSize));
+      if (state.page > totalPages) state.page = totalPages;
+      if (state.page < 1) state.page = 1;
+      const startIndex = (state.page - 1) * state.pageSize;
+      const endIndex = Math.min(startIndex + state.pageSize, totalItems);
+      return {
+        slice: items.slice(startIndex, endIndex),
+        totalItems,
+        totalPages,
+        page: state.page,
+        pageSize: state.pageSize,
+        startIndex,
+        endIndex
+      };
+    }
+
+    function changeTablePage(key, newPage) {
+      if (!tablePaginationState[key]) return;
+      tablePaginationState[key].page = newPage;
+      rerenderPaginatedTable(key);
+    }
+
+    function changeTablePageSize(key, newSize) {
+      if (!tablePaginationState[key]) return;
+      tablePaginationState[key].pageSize = parseInt(newSize, 10) || 10;
+      tablePaginationState[key].page = 1;
+      rerenderPaginatedTable(key);
+    }
+
+    function rerenderPaginatedTable(key) {
+      if (key === 'gradeGrid') renderGradeGrid();
+      else if (key === 'monitoring') renderMonitoringTab();
+      else if (key === 'santri') renderSantriTable();
+      else if (key === 'musyrif') renderMusyrifTable();
+      else if (key === 'archiveLeger') renderOpenedArchiveLeger();
+    }
+
+    function renderPaginationBar(containerId, key, meta) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+
+      if (meta.totalItems === 0) {
+        el.innerHTML = '';
+        return;
+      }
+
+      const { page, pageSize, totalItems, totalPages, startIndex, endIndex } = meta;
+
+      // Hitung tombol nomor halaman ringkas (maksimal 5 tombol terlihat)
+      let startPage = Math.max(1, page - 2);
+      let endPage = Math.min(totalPages, startPage + 4);
+      if (endPage - startPage < 4) {
+        startPage = Math.max(1, endPage - 4);
+      }
+
+      let pageButtonsHtml = '';
+      for (let p = startPage; p <= endPage; p++) {
+        const activeClass = p === page
+          ? 'bg-[#0b2545] text-amber-300 border-[#0b2545] font-extrabold'
+          : 'bg-white text-slate-700 border-slate-300 hover:bg-slate-100 font-semibold';
+        pageButtonsHtml += `
+          <button type="button" onclick="changeTablePage('${key}', ${p})"
+            class="min-w-[32px] h-8 px-2 rounded-lg border text-xs transition ${activeClass}">
+            ${p}
+          </button>
+        `;
+      }
+
+      el.innerHTML = `
+        <div class="px-4 py-3 bg-slate-50/90 border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+          <div class="flex flex-wrap items-center gap-2 text-slate-600">
+            <span>Menampilkan <strong>${startIndex + 1}–${endIndex}</strong> dari <strong>${totalItems}</strong> data</span>
+            <span class="text-slate-300">|</span>
+            <label class="inline-flex items-center gap-1.5">
+              <span>Baris:</span>
+              <select onchange="changeTablePageSize('${key}', this.value)"
+                class="bg-white border border-slate-300 rounded-lg px-2 py-1 text-xs font-bold text-[#0b2545] outline-none">
+                ${[10, 25, 50, 100].map(sz => `<option value="${sz}" ${pageSize === sz ? 'selected' : ''}>${sz}</option>`).join('')}
+              </select>
+            </label>
+          </div>
+
+          <div class="flex items-center gap-1 self-end sm:self-auto">
+            <button type="button" onclick="changeTablePage('${key}', 1)" ${page <= 1 ? 'disabled' : ''}
+              title="Halaman Pertama"
+              class="h-8 px-2 rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:pointer-events-none text-xs font-bold">
+              &laquo;
+            </button>
+            <button type="button" onclick="changeTablePage('${key}', ${page - 1})" ${page <= 1 ? 'disabled' : ''}
+              class="h-8 px-2.5 rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:pointer-events-none text-xs font-bold">
+              Prev
+            </button>
+            ${pageButtonsHtml}
+            <button type="button" onclick="changeTablePage('${key}', ${page + 1})" ${page >= totalPages ? 'disabled' : ''}
+              class="h-8 px-2.5 rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:pointer-events-none text-xs font-bold">
+              Next
+            </button>
+            <button type="button" onclick="changeTablePage('${key}', ${totalPages})" ${page >= totalPages ? 'disabled' : ''}
+              title="Halaman Terakhir"
+              class="h-8 px-2 rounded-lg border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 disabled:opacity-40 disabled:pointer-events-none text-xs font-bold">
+              &raquo;
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 3. MOTIVASI ISLAMI OTOMATIS BERDASARKAN WAKTU LOKAL
     // =========================================================================
     const MOTIVATIONS = {
       pagi: {
@@ -1321,7 +1492,7 @@ service cloud.firestore {
     }
 
     // =========================================================================
-    // 3. DARK / LIGHT MODE TOGGLE
+    // 4. DARK / LIGHT MODE TOGGLE
     // =========================================================================
     const THEME_KEY = 'erapor_alfirdaus_theme_v1';
     function initThemeMode() {
@@ -1352,7 +1523,7 @@ service cloud.firestore {
     }
 
     // =========================================================================
-    // 4. LOGO & HERO IMAGE FALLBACK HANDLERS
+    // 5. LOGO & HERO IMAGE FALLBACK HANDLERS
     // =========================================================================
     const HERO_PRIMARY_URL = 'https://lh3.googleusercontent.com/d/1udq16X3Iuh11SHRlP3Cr8rWSdInBCNsg';
     const HERO_SECONDARY_URL = 'https://drive.google.com/uc?export=view&id=1udq16X3Iuh11SHRlP3Cr8rWSdInBCNsg';
@@ -1391,11 +1562,13 @@ service cloud.firestore {
     }
 
     // =========================================================================
-    // 5. DATA MASTER, STORAGE KEY, KOP TYPOGRAPHY & DEFAULT STATE
+    // 6. DATA MASTER, STORAGE KEY, KOP TYPOGRAPHY, LOGO SIZE & DEFAULT STATE
     // =========================================================================
     const STORAGE_KEY = 'erapor_alfirdaus_kemiling_v3';
     const PENDING_QUEUE_KEY = 'erapor_alfirdaus_pending_mutations_v1';
     const SESSION_KEY = 'erapor_alfirdaus_session_v3';
+    const DEFAULT_ARAB_HEADER = 'مَعْهَدُ الْفِرْدَوْسِ الْإِسْلَامِيُّ';
+    const DEFAULT_LOGO_SIZE = 76;
 
     const JENJANG_TINGKAT = [
       '1 (Satu)',
@@ -1416,11 +1589,12 @@ service cloud.firestore {
 
     const DEFAULT_STATE = {
       settings: {
-        arabHeader: '???? ??????? ????????? ???????',
+        arabHeader: DEFAULT_ARAB_HEADER,
         subHeaderPondok: 'PONDOK PESANTREN',
         namaPondok: 'AL FIRDAUS KEMILING BANDAR LAMPUNG',
         motto: 'Beriman, cerdas, berakhlakul karimah',
         alamat: 'Jl.Cempaka 165 Kemiling Permai Kecamatan Kemiling Bandar Lampung Kode Pos 35158',
+        logoSize: DEFAULT_LOGO_SIZE,
         kopFormat: JSON.parse(JSON.stringify(DEFAULT_KOP_FORMAT)),
         semester: 'Ganjil',
         tahunAjaran: '2026-2027',
@@ -1582,7 +1756,14 @@ service cloud.firestore {
     }
 
     function ensureKopFormatDefaults(settingsObj) {
+      // Perbaiki jika arabHeader rusak menjadi tanda tanya (????) atau kosong
+      if (!settingsObj.arabHeader || /^\?+(\s+\?+)*$/.test(settingsObj.arabHeader.trim())) {
+        settingsObj.arabHeader = DEFAULT_ARAB_HEADER;
+      }
       if (!settingsObj.subHeaderPondok) settingsObj.subHeaderPondok = 'PONDOK PESANTREN';
+      if (!settingsObj.logoSize || isNaN(parseInt(settingsObj.logoSize, 10))) {
+        settingsObj.logoSize = DEFAULT_LOGO_SIZE;
+      }
       if (!settingsObj.kopFormat) {
         settingsObj.kopFormat = JSON.parse(JSON.stringify(DEFAULT_KOP_FORMAT));
       } else {
@@ -1595,7 +1776,7 @@ service cloud.firestore {
     }
 
     // =========================================================================
-    // 6. HELPER PREDIKAT, KELENGKAPAN RAPOR, & DESKRIPSI OTOMATIS
+    // 7. HELPER PREDIKAT, KELENGKAPAN RAPOR, & DESKRIPSI OTOMATIS
     // =========================================================================
     function getPredicateFromNumeric(score, kkm = 75) {
       const n = parseFloat(score);
@@ -1741,7 +1922,7 @@ service cloud.firestore {
     }
 
     // =========================================================================
-    // 7. INISIALISASI INSTAN & KONEKSI FIREBASE REAL-TIME
+    // 8. INISIALISASI INSTAN & KONEKSI FIREBASE REAL-TIME
     // =========================================================================
     function initApp() {
       initThemeMode();
@@ -1758,6 +1939,11 @@ service cloud.firestore {
 
       if (!appState.settings) appState.settings = JSON.parse(JSON.stringify(DEFAULT_STATE.settings));
       ensureKopFormatDefaults(appState.settings);
+
+      // Pastikan judul Arab di halaman login sinkron dengan setting
+      const loginArabEl = document.getElementById('login-arab-title');
+      if (loginArabEl) loginArabEl.textContent = appState.settings.arabHeader;
+
       if (!Array.isArray(appState.subjects)) appState.subjects = JSON.parse(JSON.stringify(DEFAULT_STATE.subjects));
       if (!appState.levelSubjects) appState.levelSubjects = JSON.parse(JSON.stringify(DEFAULT_STATE.levelSubjects));
       if (!Array.isArray(appState.programs)) appState.programs = JSON.parse(JSON.stringify(DEFAULT_STATE.programs));
@@ -2056,6 +2242,9 @@ service cloud.firestore {
       appState = merged;
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(appState)); } catch (e) {}
 
+      const loginArabEl = document.getElementById('login-arab-title');
+      if (loginArabEl && appState.settings) loginArabEl.textContent = appState.settings.arabHeader;
+
       if (currentUserId) {
         updateHeaderInfo();
         updateIncompleteNavBadge();
@@ -2170,7 +2359,7 @@ service cloud.firestore {
     }
 
     // =========================================================================
-    // 8. AUTENTIKASI & RBAC 3 PERAN (ADMIN UTAMA, ADMIN 2, MUSYRIF/AH)
+    // 9. AUTENTIKASI & RBAC 3 PERAN
     // =========================================================================
     function getCurrentUser() {
       return appState.users.find(u => u.id === currentUserId) || null;
@@ -2207,40 +2396,6 @@ service cloud.firestore {
         eyeIcon.setAttribute('data-lucide', 'eye');
       }
       refreshIcons();
-    }
-
-    function quickDemoLoginRole(role) {
-      let targetUser = appState.users.find(u => u.role === role);
-      if (!targetUser && role === 'admin2') {
-        targetUser = {
-          id: 'user_admin2',
-          name: 'Admin 2 (Kontrol & Monitoring)',
-          username: 'admin2',
-          password: 'admin123',
-          role: 'admin2',
-          assignedLevels: [...JENJANG_TINGKAT]
-        };
-        appState.users.push(targetUser);
-        saveState('full_sync');
-      } else if (!targetUser && role === 'musyrif') {
-        targetUser = {
-          id: 'user_musyrif1',
-          name: 'Ust. Ahmad Fauzi, S.Pd.',
-          username: 'musyrif6',
-          password: '123',
-          role: 'musyrif',
-          assignedLevels: ['6 (Enam)', '1 (Satu)']
-        };
-        appState.users.push(targetUser);
-        saveState('full_sync');
-      } else if (!targetUser) {
-        targetUser = appState.users[0];
-      }
-
-      document.getElementById('login-username').value = targetUser.username;
-      document.getElementById('login-password').value = targetUser.password;
-      loginSuccess(targetUser.id);
-      showToast(`Masuk sebagai ${targetUser.name}`);
     }
 
     function handleLoginSubmit(event) {
@@ -2310,7 +2465,6 @@ service cloud.firestore {
       const isAdmin2 = user.role === 'admin2';
       const isMusyrif = user.role === 'musyrif';
 
-      // Pengaturan visibilitas tab berdasarkan RBAC 3 Peran
       const tabInput = document.getElementById('nav-tab-input');
       const tabMonitoring = document.getElementById('nav-tab-monitoring');
       const tabSantri = document.getElementById('nav-tab-santri');
@@ -2330,7 +2484,6 @@ service cloud.firestore {
         btnEditRaporPreview.classList.remove('hidden');
         btnCreateArchive.classList.remove('hidden');
       } else if (isAdmin2) {
-        // Admin 2 fokus pada Monitoring Rapor, Pratinjau/Cetak Rapor, dan Arsip (tidak mengubah kurikulum/kop/akun/master santri)
         tabInput.classList.add('hidden');
         tabMonitoring.classList.remove('hidden');
         tabSantri.classList.add('hidden');
@@ -2340,7 +2493,6 @@ service cloud.firestore {
         btnEditRaporPreview.classList.add('hidden');
         btnCreateArchive.classList.add('hidden');
       } else if (isMusyrif) {
-        // Musyrif/ah fokus input nilai tingkat binaan, cetak rapor, & arsip
         tabInput.classList.remove('hidden');
         tabMonitoring.classList.add('hidden');
         tabSantri.classList.remove('hidden');
@@ -2355,7 +2507,6 @@ service cloud.firestore {
       updateIncompleteNavBadge();
       populateClassFilters();
 
-      // Default tab sesuai peran
       if (isAdmin2) {
         switchTab('monitoring-rapor');
       } else {
@@ -2380,10 +2531,9 @@ service cloud.firestore {
     }
 
     // =========================================================================
-    // 9. NAVIGASI TAB & MODAL HELPER
+    // 10. NAVIGASI TAB & MODAL HELPER
     // =========================================================================
     function switchTab(tabId) {
-      // Proteksi RBAC ketika perpindahan tab dipanggil
       if (isCurrentUserAdmin2() && ['input-nilai', 'data-santri', 'akun-musyrif', 'pengaturan-master'].includes(tabId)) {
         showToast('Akses dibatasi untuk peran Admin 2 (Monitoring & Kontrol).', 'warning');
         return;
@@ -2486,7 +2636,7 @@ service cloud.firestore {
     }
 
     // =========================================================================
-    // 10. BANNER PENGINGAT DARI ADMIN 2 UNTUK MUSYRIF / GURU
+    // 11. BANNER PENGINGAT DARI ADMIN 2 UNTUK MUSYRIF / GURU
     // =========================================================================
     function renderMusyrifRemindersBanner() {
       const box = document.getElementById('musyrif-reminder-alert-box');
@@ -2536,10 +2686,11 @@ service cloud.firestore {
     }
 
     // =========================================================================
-    // 11. TAB MONITORING & KONTROL KELENGKAPAN RAPOR (ADMIN 2 & ADMIN 1)
+    // 12. TAB MONITORING & KONTROL KELENGKAPAN RAPOR + PAGINATION
     // =========================================================================
     function setMonitoringStatusFilter(status) {
       currentMonitoringStatusFilter = status;
+      resetTablePage('monitoring');
       renderMonitoringTab();
     }
 
@@ -2567,7 +2718,6 @@ service cloud.firestore {
 
       const pctComplete = counts.ALL > 0 ? Math.round((counts.COMPLETE / counts.ALL) * 100) : 0;
 
-      // Render Summary Cards
       const cardsEl = document.getElementById('monitoring-summary-cards');
       cardsEl.innerHTML = `
         <div class="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-2xs flex items-center gap-3">
@@ -2608,7 +2758,6 @@ service cloud.firestore {
         </div>
       `;
 
-      // Render Filter Status Pills
       const pillsEl = document.getElementById('monitoring-status-pills');
       pillsEl.innerHTML = `
         <button onclick="setMonitoringStatusFilter('ALL')" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition ${currentMonitoringStatusFilter === 'ALL' ? 'bg-[#0b2545] text-white border-[#0b2545]' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}">
@@ -2625,8 +2774,9 @@ service cloud.firestore {
         </button>
       `;
 
-      // Render Monitoring Table
+      const pageMeta = paginateItems(finalFiltered, 'monitoring');
       const table = document.getElementById('monitoring-table');
+
       let html = `
         <thead class="bg-[#0b2545] text-white text-xs uppercase tracking-wider">
           <tr>
@@ -2641,10 +2791,11 @@ service cloud.firestore {
         <tbody class="divide-y divide-slate-200">
       `;
 
-      if (finalFiltered.length === 0) {
+      if (pageMeta.slice.length === 0) {
         html += `<tr><td colspan="6" class="p-8 text-center text-slate-500 font-semibold">Tidak ada data santri yang cocok dengan filter monitoring saat ini.</td></tr>`;
       } else {
-        finalFiltered.forEach((std, idx) => {
+        pageMeta.slice.forEach((std, idx) => {
+          const rowNumber = pageMeta.startIndex + idx + 1;
           const barColor = std.comp.status === 'COMPLETE'
             ? 'bg-emerald-600'
             : (std.comp.status === 'INCOMPLETE' ? 'bg-amber-500' : 'bg-rose-500');
@@ -2656,7 +2807,7 @@ service cloud.firestore {
 
           html += `
             <tr class="hover:bg-sky-50/40 transition">
-              <td class="px-4 py-3 text-center font-semibold text-slate-500">${idx + 1}</td>
+              <td class="px-4 py-3 text-center font-semibold text-slate-500">${rowNumber}</td>
               <td class="px-4 py-3">
                 <div class="font-bold text-slate-800">${std.nama}</div>
                 <div class="text-xs text-slate-500 mt-0.5">Tingkat <strong>${std.kelas}</strong> • Musyrif: ${musyrifLabel}</div>
@@ -2701,6 +2852,7 @@ service cloud.firestore {
 
       html += `</tbody>`;
       table.innerHTML = html;
+      renderPaginationBar('monitoring-pagination', 'monitoring', pageMeta);
       refreshIcons(cardsEl);
       refreshIcons(table);
     }
@@ -2803,9 +2955,10 @@ service cloud.firestore {
     }
 
     // =========================================================================
-    // 12. CHECKLIST MAPEL PER TINGKAT & INPUT NILAI GRID
+    // 13. CHECKLIST MAPEL PER TINGKAT & INPUT NILAI GRID + PAGINATION
     // =========================================================================
     function onInputLevelChange() {
+      resetTablePage('gradeGrid');
       renderQuickLevelChecklist();
       renderGradeGrid();
     }
@@ -2941,6 +3094,7 @@ service cloud.firestore {
         !query || s.nama.toLowerCase().includes(query) || (s.nis && s.nis.toLowerCase().includes(query))
       );
 
+      const pageMeta = paginateItems(filteredStudents, 'gradeGrid');
       const table = document.getElementById('grade-grid-table');
 
       let html = `
@@ -2968,7 +3122,7 @@ service cloud.firestore {
         <tbody class="divide-y divide-slate-200">
       `;
 
-      if (filteredStudents.length === 0) {
+      if (pageMeta.slice.length === 0) {
         html += `
           <tr>
             <td colspan="${activeSubs.length + appState.programs.length + 5}" class="p-8 text-center space-y-2">
@@ -2978,7 +3132,8 @@ service cloud.firestore {
           </tr>
         `;
       } else {
-        filteredStudents.forEach((std, idx) => {
+        pageMeta.slice.forEach((std, idx) => {
+          const rowNumber = pageMeta.startIndex + idx + 1;
           let total = 0, count = 0;
           activeSubs.forEach(sub => {
             const v = parseFloat(std.scores[sub.id]);
@@ -2991,7 +3146,7 @@ service cloud.firestore {
 
           html += `
             <tr class="hover:bg-sky-50/40 transition">
-              <td class="px-3 py-2.5 text-center text-slate-500 font-semibold sticky left-0 bg-white z-10">${idx + 1}</td>
+              <td class="px-3 py-2.5 text-center text-slate-500 font-semibold sticky left-0 bg-white z-10">${rowNumber}</td>
               <td class="px-3 py-2.5 sticky left-10 bg-white z-10 border-r border-slate-200">
                 <div class="font-bold text-slate-800 leading-snug">${std.nama}</div>
                 <div class="text-[11px] text-slate-400">NIS: ${std.nis || '-'}</div>
@@ -3060,6 +3215,7 @@ service cloud.firestore {
 
       html += `</tbody>`;
       table.innerHTML = html;
+      renderPaginationBar('grade-grid-pagination', 'gradeGrid', pageMeta);
       refreshIcons(table);
     }
 
@@ -3170,7 +3326,7 @@ service cloud.firestore {
     }
 
     // =========================================================================
-    // 13. MODAL EDIT DESKRIPSI PROGRAM & CATATAN MANUAL PER SANTRI
+    // 14. MODAL EDIT DESKRIPSI PROGRAM & CATATAN MANUAL PER SANTRI
     // =========================================================================
     let editingDetailStudentId = null;
 
@@ -3293,7 +3449,7 @@ service cloud.firestore {
     }
 
     // =========================================================================
-    // 14. BUILD KOP SURAT DINAMIS (B/I/U/FONT-SIZE) & PRATINJAU RAPOR A4
+    // 15. BUILD KOP SURAT DINAMIS (UKURAN LOGO, B/I/U/FONT-SIZE) & RAPOR A4
     // =========================================================================
     function buildKopInlineStyle(fmtObj, defaultSizePt) {
       const f = fmtObj || { bold: true, italic: false, underline: false, size: defaultSizePt };
@@ -3309,14 +3465,16 @@ service cloud.firestore {
       const s = settingsObj || appState.settings;
       ensureKopFormatDefaults(s);
       const kf = s.kopFormat;
+      const logoPx = Math.max(45, Math.min(130, parseInt(s.logoSize, 10) || DEFAULT_LOGO_SIZE));
+      const wrapperPx = logoPx + 2;
 
       return `
         <div style="display: flex; align-items: center; gap: 12px; border-bottom: 3px double #000000; padding-bottom: 8px; margin-bottom: 10px;">
-          <div style="width: 78px; height: 78px; flex-shrink: 0; display: flex; align-items: center; justify-content: center;">
-            <img src="${LOGO_PRIMARY_URL}" alt="Logo Al Firdaus" style="width: 76px; height: 76px; object-fit: contain;" onerror="handleLogoImageError(this)" />
+          <div style="width: ${wrapperPx}px; height: ${wrapperPx}px; flex-shrink: 0; display: flex; align-items: center; justify-content: center;">
+            <img src="${LOGO_PRIMARY_URL}" alt="Logo Al Firdaus" style="width: ${logoPx}px; height: ${logoPx}px; object-fit: contain;" onerror="handleLogoImageError(this)" />
           </div>
           <div style="flex: 1; text-align: center; color: #000000;">
-            <div class="font-arab" style="${buildKopInlineStyle(kf.arabHeader, 20)} line-height: 1.15; color: #000;">${s.arabHeader}</div>
+            <div dir="rtl" lang="ar" class="font-arab" style="${buildKopInlineStyle(kf.arabHeader, 20)} line-height: 1.25; color: #000;">${s.arabHeader}</div>
             <div style="${buildKopInlineStyle(kf.subHeaderPondok, 11)} letter-spacing: 0.5px; margin-top: 2px;">${s.subHeaderPondok || 'PONDOK PESANTREN'}</div>
             <div style="${buildKopInlineStyle(kf.namaPondok, 13.5)} letter-spacing: 0.3px; line-height: 1.15;">${s.namaPondok}</div>
             <div style="${buildKopInlineStyle(kf.motto, 10.5)} margin-top: 2px;">${s.motto}</div>
@@ -3640,12 +3798,13 @@ service cloud.firestore {
     }
 
     // =========================================================================
-    // 15. DATA SANTRI (CRUD + IMPOR EXCEL)
+    // 16. DATA SANTRI (CRUD + IMPOR EXCEL + PAGINATION)
     // =========================================================================
     function renderSantriTable() {
       const section = document.getElementById('tab-data-santri');
       const accessibleLevels = getAccessibleLevelsForCurrentUser();
       const visibleStudents = appState.students.filter(s => accessibleLevels.includes(s.kelas));
+      const pageMeta = paginateItems(visibleStudents, 'santri');
       const canDelete = isCurrentUserAdmin();
 
       section.innerHTML = `
@@ -3685,11 +3844,11 @@ service cloud.firestore {
                 </tr>
               </thead>
               <tbody class="divide-y divide-slate-100">
-                ${visibleStudents.length === 0
+                ${pageMeta.slice.length === 0
                   ? `<tr><td colspan="7" class="p-8 text-center text-slate-500">Belum ada data santri yang terdaftar.</td></tr>`
-                  : visibleStudents.map((s, idx) => `
+                  : pageMeta.slice.map((s, idx) => `
                     <tr class="hover:bg-slate-50">
-                      <td class="px-4 py-3 text-slate-500">${idx + 1}</td>
+                      <td class="px-4 py-3 text-slate-500">${pageMeta.startIndex + idx + 1}</td>
                       <td class="px-4 py-3 font-mono text-xs">${s.nis || '-'}</td>
                       <td class="px-4 py-3 font-bold text-slate-800">${s.nama}</td>
                       <td class="px-4 py-3"><span class="px-2.5 py-1 rounded-full bg-sky-50 text-[#134074] border border-sky-200 text-xs font-bold">${s.kelas}</span></td>
@@ -3711,8 +3870,10 @@ service cloud.firestore {
               </tbody>
             </table>
           </div>
+          <div id="santri-pagination"></div>
         </div>
       `;
+      renderPaginationBar('santri-pagination', 'santri', pageMeta);
       refreshIcons(section);
     }
 
@@ -3873,13 +4034,14 @@ service cloud.firestore {
     }
 
     // =========================================================================
-    // 16. MANAJEMEN AKUN PENGGUNA (MUSYRIF/AH & ADMIN 2 MONITORING)
+    // 17. MANAJEMEN AKUN PENGGUNA + PAGINATION
     // =========================================================================
     function renderMusyrifTable() {
       const tbody = document.getElementById('musyrif-table-body');
       const staffList = appState.users.filter(u => u.role === 'musyrif' || u.role === 'admin2');
+      const pageMeta = paginateItems(staffList, 'musyrif');
 
-      if (staffList.length === 0) {
+      if (pageMeta.slice.length === 0) {
         tbody.innerHTML = `
           <tr>
             <td colspan="6" class="p-8 text-center space-y-2">
@@ -3888,10 +4050,11 @@ service cloud.firestore {
             </td>
           </tr>
         `;
+        renderPaginationBar('musyrif-pagination', 'musyrif', pageMeta);
         return;
       }
 
-      tbody.innerHTML = staffList.map((u, idx) => {
+      tbody.innerHTML = pageMeta.slice.map((u, idx) => {
         const isAdmin2 = u.role === 'admin2';
         const roleBadge = isAdmin2
           ? `<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 text-xs font-extrabold">Admin 2 (Monitoring)</span>`
@@ -3903,7 +4066,7 @@ service cloud.firestore {
 
         return `
           <tr class="hover:bg-slate-50">
-            <td class="px-4 py-3 text-slate-500">${idx + 1}</td>
+            <td class="px-4 py-3 text-slate-500">${pageMeta.startIndex + idx + 1}</td>
             <td class="px-4 py-3 font-bold text-slate-800">${u.name}</td>
             <td class="px-4 py-3">${roleBadge}</td>
             <td class="px-4 py-3 font-mono text-xs">
@@ -3924,6 +4087,7 @@ service cloud.firestore {
           </tr>
         `;
       }).join('');
+      renderPaginationBar('musyrif-pagination', 'musyrif', pageMeta);
       refreshIcons(tbody);
     }
 
@@ -4036,22 +4200,22 @@ service cloud.firestore {
       appState.users = appState.users.filter(u => u.id !== userId);
       saveState('full_sync');
       renderMusyrifTable();
-      showToast('Akun pengguna dihapus.', 'info');
+      showToast('Akun pengguna berhasil dihapus.', 'info');
     }
 
     function openChangeAdminPasswordModal() {
-      const admin = appState.users.find(u => u.role === 'admin');
-      if (!admin) return;
-      document.getElementById('admin-edit-nama').value = admin.name;
-      document.getElementById('admin-edit-user').value = admin.username;
-      document.getElementById('admin-edit-pass').value = admin.password;
+      const adminUser = appState.users.find(u => u.role === 'admin');
+      if (!adminUser) return;
+      document.getElementById('admin-edit-nama').value = adminUser.name;
+      document.getElementById('admin-edit-user').value = adminUser.username;
+      document.getElementById('admin-edit-pass').value = adminUser.password;
       openModal('modal-admin-pass');
     }
 
     function saveAdminCredentials() {
-      const admin = appState.users.find(u => u.role === 'admin');
-      if (!admin) return;
-      const name = document.getElementById('admin-edit-nama').value.trim();
+      const adminUser = appState.users.find(u => u.role === 'admin');
+      if (!adminUser) return;
+      const nama = document.getElementById('admin-edit-nama').value.trim();
       const username = document.getElementById('admin-edit-user').value.trim();
       const password = document.getElementById('admin-edit-pass').value.trim();
 
@@ -4059,288 +4223,59 @@ service cloud.firestore {
         showToast('Username dan password Admin tidak boleh kosong!', 'warning');
         return;
       }
-      admin.name = name || 'Administrator Utama';
-      admin.username = username;
-      admin.password = password;
+
+      adminUser.name = nama || 'Administrator Utama';
+      adminUser.username = username;
+      adminUser.password = password;
       saveState('full_sync');
       closeModal('modal-admin-pass');
-      document.getElementById('active-user-name').textContent = admin.name;
+      enterAppShell();
       showToast('Kredensial Admin Utama berhasil diperbarui!');
     }
 
     // =========================================================================
-    // 17. PENGATURAN KURIKULUM & KUSTOMISASI KOP SURAT (B / I / U / FONT SIZE)
-    // =========================================================================
-    const KOP_FIELD_DEFS = [
-      { key: 'arabHeader', label: 'Baris 1 — Kaligrafi Arab', isArab: true },
-      { key: 'subHeaderPondok', label: 'Baris 2 — Sub-Judul Lembaga', isArab: false },
-      { key: 'namaPondok', label: 'Baris 3 — Nama Pondok Pesantren', isArab: false },
-      { key: 'motto', label: 'Baris 4 — Motto Pesantren', isArab: false },
-      { key: 'alamat', label: 'Baris 5 — Alamat Lengkap', isArab: false }
-    ];
-
-    function renderKopTypographyControls() {
-      const s = appState.settings;
-      ensureKopFormatDefaults(s);
-      const container = document.getElementById('kop-typography-controls');
-
-      container.innerHTML = KOP_FIELD_DEFS.map(def => {
-        const fmt = s.kopFormat[def.key];
-        const val = s[def.key] || '';
-        return `
-          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <label class="text-xs font-extrabold text-slate-700">${def.label}</label>
-              <div class="flex items-center gap-1 bg-white p-1 rounded-lg border border-slate-200 shadow-2xs">
-                <button type="button" onclick="toggleKopFormatProp('${def.key}', 'bold')" title="Tebal (Bold)"
-                  class="w-7 h-7 rounded text-xs font-extrabold transition flex items-center justify-center ${fmt.bold ? 'bg-[#0b2545] text-amber-300' : 'text-slate-600 hover:bg-slate-100'}">
-                  B
-                </button>
-                <button type="button" onclick="toggleKopFormatProp('${def.key}', 'italic')" title="Miring (Italic)"
-                  class="w-7 h-7 rounded text-xs italic font-serif font-bold transition flex items-center justify-center ${fmt.italic ? 'bg-[#0b2545] text-amber-300' : 'text-slate-600 hover:bg-slate-100'}">
-                  I
-                </button>
-                <button type="button" onclick="toggleKopFormatProp('${def.key}', 'underline')" title="Garis Bawah (Underline)"
-                  class="w-7 h-7 rounded text-xs underline font-bold transition flex items-center justify-center ${fmt.underline ? 'bg-[#0b2545] text-amber-300' : 'text-slate-600 hover:bg-slate-100'}">
-                  U
-                </button>
-                <div class="h-4 w-px bg-slate-200 mx-0.5"></div>
-                <div class="flex items-center gap-1 px-1.5">
-                  <span class="text-[10px] font-bold text-slate-400">Size:</span>
-                  <input type="number" step="0.5" min="7" max="32" value="${fmt.size}"
-                    onchange="updateKopFormatSize('${def.key}', this.value)"
-                    class="w-13 py-0.5 px-1 text-xs font-bold text-center border border-slate-300 rounded outline-none"
-                  />
-                  <span class="text-[10px] text-slate-400">pt</span>
-                </div>
-              </div>
-            </div>
-            <input type="text" id="kop-input-${def.key}" value="${val.replace(/"/g, '&quot;')}"
-              oninput="updateKopTextField('${def.key}', this.value)"
-              class="w-full bg-white border border-slate-300 rounded-xl px-3 py-1.5 text-sm ${def.isArab ? 'font-arab text-lg text-right' : ''}"
-            />
-          </div>
-        `;
-      }).join('');
-    }
-
-    function toggleKopFormatProp(key, prop) {
-      ensureKopFormatDefaults(appState.settings);
-      appState.settings.kopFormat[key][prop] = !appState.settings.kopFormat[key][prop];
-      renderKopTypographyControls();
-      liveUpdateKopPreview();
-    }
-
-    function updateKopFormatSize(key, val) {
-      ensureKopFormatDefaults(appState.settings);
-      let num = parseFloat(val);
-      if (isNaN(num)) return;
-      num = Math.max(7, Math.min(36, num));
-      appState.settings.kopFormat[key].size = num;
-      liveUpdateKopPreview();
-    }
-
-    function updateKopTextField(key, val) {
-      appState.settings[key] = val;
-      liveUpdateKopPreview();
-    }
-
-    function liveUpdateKopPreview() {
-      const wrapper = document.getElementById('live-kop-preview-wrapper');
-      if (!wrapper) return;
-      wrapper.innerHTML = buildKopHeaderBlockHTML(appState.settings);
-    }
-
-    function renderSettingsTab() {
-      const s = appState.settings;
-      renderKopTypographyControls();
-      liveUpdateKopPreview();
-
-      document.getElementById('set-semester').value = s.semester;
-      document.getElementById('set-tahun').value = s.tahunAjaran;
-      document.getElementById('set-tanggal').value = s.tanggalCetak;
-      document.getElementById('set-mudir').value = s.mudir;
-      document.getElementById('set-judul-bagian2').value = s.judulBagian2;
-
-      const selectedLevel = document.getElementById('settings-curriculum-level').value;
-      const checkedIds = (appState.levelSubjects && appState.levelSubjects[selectedLevel]) || [];
-
-      const subListEl = document.getElementById('settings-subject-checklist');
-      subListEl.innerHTML = appState.subjects.map((sub, idx) => {
-        const isChecked = checkedIds.includes(sub.id);
-        return `
-          <div class="flex items-center gap-2 p-2.5 rounded-xl border transition ${
-            isChecked ? 'bg-sky-50/70 border-sky-300' : 'bg-slate-50 border-slate-200'
-          }">
-            <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleSubjectInSettings('${selectedLevel}', '${sub.id}', this.checked)" class="w-4 h-4 rounded text-[#134074]">
-            <span class="text-xs font-bold text-slate-400 w-5">${idx + 1}.</span>
-            <input type="text" value="${sub.name}" onchange="updateSubjectMaster('${sub.id}', 'name', this.value)" class="flex-1 bg-white border border-slate-200 rounded-lg px-2.5 py-1 text-xs font-bold">
-            <div class="flex items-center gap-1">
-              <span class="text-[10px] text-slate-500 font-bold">KKM</span>
-              <input type="number" value="${sub.kkm}" onchange="updateSubjectMaster('${sub.id}', 'kkm', this.value)" class="w-14 text-center bg-white border border-slate-200 rounded-lg py-1 text-xs font-bold">
-            </div>
-            <button onclick="deleteSubjectMaster('${sub.id}')" class="p-1 text-rose-500 hover:bg-rose-50 rounded-lg" title="Hapus Mapel">
-              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-            </button>
-          </div>
-        `;
-      }).join('');
-
-      const progListEl = document.getElementById('settings-program-list');
-      progListEl.innerHTML = appState.programs.map((prog, idx) => `
-        <div class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50">
-          <span class="text-xs font-bold text-slate-400 w-6">${idx + 1}.</span>
-          <input type="text" value="${prog.name}" onchange="updateProgramMaster('${prog.id}', this.value)" class="flex-1 bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-sm font-semibold">
-          <button onclick="deleteProgramMaster('${prog.id}')" class="p-1.5 text-rose-500 hover:bg-rose-50 rounded-lg">
-            <i data-lucide="trash-2" class="w-4 h-4"></i>
-          </button>
-        </div>
-      `).join('');
-
-      refreshIcons(document.getElementById('tab-pengaturan-master'));
-    }
-
-    function toggleSubjectInSettings(level, subId, isChecked) {
-      if (!appState.levelSubjects[level]) appState.levelSubjects[level] = [];
-      if (isChecked) {
-        if (!appState.levelSubjects[level].includes(subId)) appState.levelSubjects[level].push(subId);
-      } else {
-        appState.levelSubjects[level] = appState.levelSubjects[level].filter(id => id !== subId);
-      }
-      saveState('full_sync');
-      renderSettingsTab();
-      renderQuickLevelChecklist();
-      renderGradeGrid();
-    }
-
-    function saveKopSettings() {
-      KOP_FIELD_DEFS.forEach(def => {
-        const inp = document.getElementById(`kop-input-${def.key}`);
-        if (inp) appState.settings[def.key] = inp.value;
-      });
-      appState.settings.semester = document.getElementById('set-semester').value;
-      appState.settings.tahunAjaran = document.getElementById('set-tahun').value;
-      appState.settings.tanggalCetak = document.getElementById('set-tanggal').value;
-      appState.settings.mudir = document.getElementById('set-mudir').value;
-      appState.settings.judulBagian2 = document.getElementById('set-judul-bagian2').value;
-
-      saveState('full_sync');
-      updateHeaderInfo();
-      liveUpdateKopPreview();
-      showToast('Identitas & format tipografi Kop Surat Rapor berhasil disimpan!');
-    }
-
-    function updateSubjectMaster(id, field, val) {
-      const sub = appState.subjects.find(s => s.id === id);
-      if (!sub) return;
-      sub[field] = field === 'kkm' ? (parseInt(val) || 75) : val;
-      saveState('full_sync');
-      renderQuickLevelChecklist();
-      renderGradeGrid();
-      showToast('Mata pelajaran diperbarui.');
-    }
-
-    function addNewCustomSubject() {
-      const newSub = { id: 'sub_' + Date.now(), name: 'Kitab Baru', kkm: 75 };
-      appState.subjects.push(newSub);
-      const selectedLevel = document.getElementById('settings-curriculum-level').value;
-      if (!appState.levelSubjects[selectedLevel]) appState.levelSubjects[selectedLevel] = [];
-      appState.levelSubjects[selectedLevel].push(newSub.id);
-      saveState('full_sync');
-      renderSettingsTab();
-      renderQuickLevelChecklist();
-      renderGradeGrid();
-      showToast('Mata pelajaran baru ditambahkan!');
-    }
-
-    function deleteSubjectMaster(id) {
-      appState.subjects = appState.subjects.filter(s => s.id !== id);
-      Object.keys(appState.levelSubjects).forEach(lvl => {
-        appState.levelSubjects[lvl] = appState.levelSubjects[lvl].filter(sid => sid !== id);
-      });
-      saveState('full_sync');
-      renderSettingsTab();
-      renderQuickLevelChecklist();
-      renderGradeGrid();
-      showToast('Mata pelajaran dihapus.', 'info');
-    }
-
-    function updateProgramMaster(id, val) {
-      const prog = appState.programs.find(p => p.id === id);
-      if (!prog) return;
-      prog.name = val;
-      saveState('full_sync');
-      renderGradeGrid();
-      showToast('Program kepesantrenan diperbarui.');
-    }
-
-    function addNewProgram() {
-      appState.programs.push({ id: 'prog_' + Date.now(), name: 'Program Baru' });
-      saveState('full_sync');
-      renderSettingsTab();
-      renderGradeGrid();
-      showToast('Program kepesantrenan ditambahkan.');
-    }
-
-    function deleteProgramMaster(id) {
-      appState.programs = appState.programs.filter(p => p.id !== id);
-      saveState('full_sync');
-      renderSettingsTab();
-      renderGradeGrid();
-      showToast('Program kepesantrenan dihapus.', 'info');
-    }
-
-    // =========================================================================
-    // 18. FITUR ARSIP NILAI & RAPOR PER TAHUN PELAJARAN
+    // 18. ARSIP NILAI & E-RAPOR PER TAHUN PELAJARAN
     // =========================================================================
     function renderArchiveTab() {
-      if (!Array.isArray(appState.archives)) appState.archives = [];
+      const filterSelect = document.getElementById('archive-filter-tahun');
+      const currentFilterVal = filterSelect.value || 'ALL';
+      const uniqueYears = [...new Set(appState.archives.map(a => a.tahunAjaran))];
 
-      const tahunFilter = document.getElementById('archive-filter-tahun');
-      const prevVal = tahunFilter ? tahunFilter.value : 'ALL';
-      const uniqueYears = Array.from(new Set(appState.archives.map(a => a.tahunAjaran))).sort().reverse();
-
-      if (tahunFilter) {
-        tahunFilter.innerHTML = `<option value="ALL">Semua Tahun Pelajaran (${appState.archives.length})</option>` +
-          uniqueYears.map(yr => `<option value="${yr}">TA ${yr}</option>`).join('');
-        tahunFilter.value = uniqueYears.includes(prevVal) ? prevVal : 'ALL';
+      filterSelect.innerHTML = `<option value="ALL">Semua Tahun Pelajaran</option>` +
+        uniqueYears.map(yr => `<option value="${yr}">${yr}</option>`).join('');
+      if (uniqueYears.includes(currentFilterVal)) {
+        filterSelect.value = currentFilterVal;
       }
-
       renderArchiveList();
     }
 
     function renderArchiveList() {
+      const tahunFilter = document.getElementById('archive-filter-tahun').value;
+      const query = (document.getElementById('archive-search-input').value || '').toLowerCase().trim();
       const grid = document.getElementById('archive-cards-grid');
       const counter = document.getElementById('archive-total-counter');
-      if (!grid) return;
 
-      const selectedTahun = document.getElementById('archive-filter-tahun')?.value || 'ALL';
-      const query = (document.getElementById('archive-search-input')?.value || '').toLowerCase().trim();
+      const filtered = appState.archives.filter(arc => {
+        const matchYear = tahunFilter === 'ALL' || arc.tahunAjaran === tahunFilter;
+        const matchQuery = !query ||
+          (arc.tahunAjaran && arc.tahunAjaran.toLowerCase().includes(query)) ||
+          (arc.semester && arc.semester.toLowerCase().includes(query)) ||
+          (arc.note && arc.note.toLowerCase().includes(query)) ||
+          (arc.students || []).some(s => s.nama.toLowerCase().includes(query));
+        return matchYear && matchQuery;
+      });
 
-      const filtered = (appState.archives || []).filter(arc => {
-        const matchTahun = selectedTahun === 'ALL' || arc.tahunAjaran === selectedTahun;
-        if (!matchTahun) return false;
-        if (!query) return true;
-        const inMeta = (arc.tahunAjaran || '').toLowerCase().includes(query)
-          || (arc.semester || '').toLowerCase().includes(query)
-          || (arc.note || '').toLowerCase().includes(query);
-        const inStudents = (arc.students || []).some(s => (s.nama || '').toLowerCase().includes(query));
-        return inMeta || inStudents;
-      }).sort((a, b) => (b.archivedAt || 0) - (a.archivedAt || 0));
-
-      if (counter) {
-        counter.textContent = `Menampilkan ${filtered.length} dari ${(appState.archives || []).length} Arsip Tersimpan`;
-      }
+      counter.textContent = `Menampilkan ${filtered.length} dari ${appState.archives.length} Arsip Tersimpan`;
 
       if (filtered.length === 0) {
         grid.innerHTML = `
-          <div class="col-span-full bg-white p-10 rounded-2xl border border-dashed border-slate-300 text-center space-y-3">
-            <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 mx-auto flex items-center justify-center border border-amber-200">
+          <div class="col-span-full bg-white p-10 rounded-2xl border border-slate-200 text-center space-y-2.5">
+            <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-600 flex items-center justify-center mx-auto border border-amber-200">
               <i data-lucide="archive" class="w-6 h-6"></i>
             </div>
-            <div class="text-base font-extrabold text-slate-800">Belum Ada Arsip Tahun Pelajaran</div>
+            <div class="font-extrabold text-slate-800">Belum Ada Arsip Tahun Pelajaran</div>
             <p class="text-xs text-slate-500 max-w-md mx-auto">
-              Klik tombol <strong>"Arsipkan Periode Aktif Sekarang"</strong> di kanan atas untuk mengunci dan menyimpan seluruh rapor semester saat ini ke dalam arsip permanen.
+              Klik tombol <strong>"Arsipkan Periode Aktif Sekarang"</strong> untuk menyimpan rekaman permanen nilai & rapor semester berjalan sebelum berganti semester/tahun pelajaran baru.
             </p>
           </div>
         `;
@@ -4348,88 +4283,91 @@ service cloud.firestore {
         return;
       }
 
-      const isAdmin = isCurrentUserAdmin();
-
+      const canDelete = isCurrentUserAdmin();
       grid.innerHTML = filtered.map(arc => {
-        const dateFormatted = new Date(arc.archivedAt || Date.now()).toLocaleDateString('id-ID', {
+        const dateFormatted = new Date(arc.archivedAt).toLocaleDateString('id-ID', {
           day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit'
         });
         const studentCount = (arc.students || []).length;
-        const activeLevels = Array.from(new Set((arc.students || []).map(s => s.kelas))).sort();
+        const subjectCount = (arc.subjects || []).length;
 
         return `
-          <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs hover:shadow-md transition flex flex-col justify-between overflow-hidden">
-            <div class="p-4 sm:p-5 space-y-3">
+          <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs hover:shadow-md transition p-5 flex flex-col justify-between space-y-4">
+            <div class="space-y-2.5">
               <div class="flex items-start justify-between gap-2">
-                <div>
-                  <span class="inline-flex items-center gap-1 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-sky-100 text-[#0b2545] border border-sky-200">
-                    <i data-lucide="calendar" class="w-3 h-3 text-[#134074]"></i> TA ${arc.tahunAjaran}
-                  </span>
-                  <span class="inline-flex items-center text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-[#065f46] border border-emerald-200 ml-1">
-                    Semester ${arc.semester}
-                  </span>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-extrabold bg-[#0b2545] text-amber-300">
+                  <i data-lucide="calendar" class="w-3.5 h-3.5"></i> TA ${arc.tahunAjaran}
+                </span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 text-[#065f46] border border-emerald-200">
+                  Semester ${arc.semester}
+                </span>
+              </div>
+
+              <h3 class="font-extrabold text-slate-800 text-base leading-snug">
+                ${arc.note || `Arsip Rapor Semester ${arc.semester} ${arc.tahunAjaran}`}
+              </h3>
+
+              <div class="text-[11px] text-slate-500 space-y-1 pt-1">
+                <div class="flex items-center gap-1.5">
+                  <i data-lucide="clock" class="w-3.5 h-3.5 text-slate-400"></i>
+                  <span>Diarsipkan: ${dateFormatted}</span>
                 </div>
-                ${isAdmin ? `
-                  <button onclick="deleteArchiveItem('${arc.id}')" title="Hapus Arsip" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition">
-                    <i data-lucide="trash-2" class="w-4 h-4"></i>
-                  </button>
-                ` : ''}
+                <div class="flex items-center gap-1.5">
+                  <i data-lucide="user-check" class="w-3.5 h-3.5 text-slate-400"></i>
+                  <span>Oleh: ${arc.archivedBy || 'Administrator'}</span>
+                </div>
               </div>
 
-              <div>
-                <h3 class="font-extrabold text-sm sm:text-base text-slate-800 leading-snug">${arc.note || `Arsip Rapor Semester ${arc.semester} TA ${arc.tahunAjaran}`}</h3>
-                <p class="text-[11px] text-slate-400 mt-1">Diarsipkan oleh ${arc.archivedBy || 'Admin'} • ${dateFormatted}</p>
-              </div>
-
-              <div class="grid grid-cols-2 gap-2 pt-1 text-xs">
-                <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-200/80">
+              <div class="grid grid-cols-2 gap-2 pt-2">
+                <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-2 text-center">
                   <div class="text-[10px] font-bold uppercase text-slate-400">Total Santri</div>
-                  <div class="font-extrabold text-[#0b2545] mt-0.5">${studentCount} Santri</div>
+                  <div class="text-sm font-extrabold text-[#0b2545]">${studentCount} Santri</div>
                 </div>
-                <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-200/80">
-                  <div class="text-[10px] font-bold uppercase text-slate-400">Tingkat Tercatat</div>
-                  <div class="font-extrabold text-[#065f46] mt-0.5">${activeLevels.length} Tingkat</div>
+                <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-2 text-center">
+                  <div class="text-[10px] font-bold uppercase text-slate-400">Kurikulum</div>
+                  <div class="text-sm font-extrabold text-[#065f46]">${subjectCount} Mapel</div>
                 </div>
               </div>
             </div>
 
-            <div class="bg-slate-50 px-4 py-3 border-t border-slate-200/80 flex items-center justify-between gap-2">
-              <button onclick="exportSingleArchiveJSON('${arc.id}')" class="text-xs font-bold text-slate-600 hover:text-[#0b2545] flex items-center gap-1 px-2.5 py-1.5 rounded-lg hover:bg-slate-200/70 transition" title="Unduh File Arsip JSON">
-                <i data-lucide="download" class="w-3.5 h-3.5"></i> Backup JSON
+            <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+              <button onclick="openArchiveViewer('${arc.id}')" class="flex-1 bg-[#134074] hover:bg-[#0b2545] text-white text-xs font-bold py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 transition">
+                <i data-lucide="folder-open" class="w-3.5 h-3.5 text-amber-300"></i> Buka & Cetak Rapor
               </button>
-              <button onclick="openArchiveViewerModal('${arc.id}')" class="bg-[#0b2545] hover:bg-[#134074] text-white text-xs font-bold px-3.5 py-2 rounded-xl flex items-center gap-1.5 shadow-2xs transition">
-                <i data-lucide="eye" class="w-3.5 h-3.5 text-amber-300"></i> Buka Arsip & Rapor
+              <button onclick="downloadSingleArchiveJSON('${arc.id}')" title="Unduh File Arsip (.json)" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+                <i data-lucide="download" class="w-4 h-4"></i>
               </button>
+              ${canDelete ? `
+                <button onclick="deleteArchiveRecord('${arc.id}')" title="Hapus Arsip" class="p-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 transition">
+                  <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+              ` : ''}
             </div>
           </div>
         `;
       }).join('');
-
       refreshIcons(grid);
     }
 
     function openCreateArchiveModal() {
       const s = appState.settings;
-      const accessibleLevels = getAccessibleLevelsForCurrentUser();
-      const targetStudents = isCurrentUserAdmin()
-        ? appState.students
-        : appState.students.filter(st => accessibleLevels.includes(st.kelas));
-
-      document.getElementById('archive-modal-summary-text').innerHTML =
-        `Periode Aktif: <strong>Semester ${s.semester} • Tahun Pelajaran ${s.tahunAjaran}</strong> • Jumlah Santri: <strong>${targetStudents.length} Santri</strong>.`;
-
-      document.getElementById('archive-form-tahun').value = s.tahunAjaran;
-      document.getElementById('archive-form-semester').value = s.semester;
+      document.getElementById('archive-form-tahun').value = s.tahunAjaran || '2026-2027';
+      document.getElementById('archive-form-semester').value = s.semester || 'Ganjil';
       document.getElementById('archive-form-note').value = `Arsip Final E-Rapor Semester ${s.semester} TA ${s.tahunAjaran}`;
       document.getElementById('archive-form-clear-scores').checked = false;
 
-      const resetOptionBox = document.getElementById('archive-reset-option-box');
+      const resetBox = document.getElementById('archive-reset-option-box');
       if (isCurrentUserAdmin()) {
-        resetOptionBox.classList.remove('hidden');
+        resetBox.classList.remove('hidden');
       } else {
-        resetOptionBox.classList.add('hidden');
+        resetBox.classList.add('hidden');
       }
 
+      document.getElementById('archive-modal-summary-text').innerHTML = `
+        • Total <strong>${appState.students.length} Santri</strong> lintas jenjang tingkat<br>
+        • Total <strong>${appState.subjects.length} Mata Pelajaran</strong> & <strong>${appState.programs.length} Program Kepesantrenan</strong><br>
+        • Kop Rapor & Nama Mudir: <strong>${s.mudir}</strong>
+      `;
       openModal('modal-create-archive');
     }
 
@@ -4445,43 +4383,36 @@ service cloud.firestore {
       }
 
       const curUser = getCurrentUser();
-      const accessibleLevels = getAccessibleLevelsForCurrentUser();
-      const studentsSnapshot = isCurrentUserAdmin()
-        ? JSON.parse(JSON.stringify(appState.students))
-        : JSON.parse(JSON.stringify(appState.students.filter(st => accessibleLevels.includes(st.kelas))));
-
-      const settingsSnapshot = JSON.parse(JSON.stringify(appState.settings));
-      settingsSnapshot.tahunAjaran = tahunAjaran;
-      settingsSnapshot.semester = semester;
-
-      const archiveRecord = {
+      const newArchive = {
         id: 'arc_' + Date.now(),
         tahunAjaran,
         semester,
-        note: note || `Arsip Rapor Semester ${semester} TA ${tahunAjaran}`,
+        note: note || `Arsip E-Rapor Semester ${semester} TA ${tahunAjaran}`,
         archivedAt: Date.now(),
         archivedBy: curUser ? curUser.name : 'Administrator',
-        settings: settingsSnapshot,
+        settings: JSON.parse(JSON.stringify(appState.settings)),
         subjects: JSON.parse(JSON.stringify(appState.subjects)),
         levelSubjects: JSON.parse(JSON.stringify(appState.levelSubjects)),
         programs: JSON.parse(JSON.stringify(appState.programs)),
         users: JSON.parse(JSON.stringify(appState.users)),
-        students: studentsSnapshot
+        students: JSON.parse(JSON.stringify(appState.students))
       };
 
-      if (!Array.isArray(appState.archives)) appState.archives = [];
-      appState.archives.unshift(archiveRecord);
+      newArchive.settings.tahunAjaran = tahunAjaran;
+      newArchive.settings.semester = semester;
+
+      appState.archives.unshift(newArchive);
 
       if (clearScores) {
         appState.students.forEach(std => {
           std.scores = {};
           std.programGrades = {};
           std.programDescriptions = {};
-          std.reminders = [];
-          appState.programs.forEach(p => {
-            std.programDescriptions[p.id] = generateProgramDescription(std, p);
-          });
           std.isManualCatatan = false;
+          std.reminders = [];
+          appState.programs.forEach(prog => {
+            std.programDescriptions[prog.id] = generateProgramDescription(std, prog);
+          });
           std.customCatatan = generateCatatanWali(std);
           std.updatedAt = Date.now();
         });
@@ -4493,24 +4424,24 @@ service cloud.firestore {
       renderGradeGrid();
       showToast(
         clearScores
-          ? 'Arsip tersimpan & nilai periode aktif berhasil dikosongkan untuk semester baru!'
+          ? 'Arsip berhasil disimpan & lembar nilai telah dikosongkan untuk periode baru!'
           : 'Potret nilai & rapor berhasil disimpan ke Arsip!'
       );
     }
 
-    function deleteArchiveItem(archiveId) {
+    function deleteArchiveRecord(archiveId) {
       if (!isCurrentUserAdmin()) {
-        showToast('Hanya Admin Utama yang dapat menghapus data arsip.', 'warning');
+        showToast('Hanya Admin Utama yang dapat menghapus arsip.', 'warning');
         return;
       }
-      appState.archives = (appState.archives || []).filter(a => a.id !== archiveId);
+      appState.archives = appState.archives.filter(a => a.id !== archiveId);
       saveState('full_sync');
       renderArchiveTab();
-      showToast('Item arsip telah dihapus.', 'info');
+      showToast('Arsip berhasil dihapus.', 'info');
     }
 
-    function exportSingleArchiveJSON(archiveId) {
-      const arc = (appState.archives || []).find(a => a.id === archiveId);
+    function downloadSingleArchiveJSON(archiveId) {
+      const arc = appState.archives.find(a => a.id === archiveId);
       if (!arc) return;
       const blob = new Blob([JSON.stringify(arc, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
@@ -4519,7 +4450,7 @@ service cloud.firestore {
       a.download = `Arsip_ERapor_AlFirdaus_${arc.tahunAjaran}_${arc.semester}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast('File arsip JSON berhasil diunduh!');
+      showToast('File arsip (.json) berhasil diunduh!');
     }
 
     function importArchiveJSON(event) {
@@ -4529,311 +4460,128 @@ service cloud.firestore {
       reader.onload = function (e) {
         try {
           const parsed = JSON.parse(e.target.result);
-          if (!parsed.students || !parsed.tahunAjaran) {
-            throw new Error('Format file bukan arsip E-Rapor.');
+          if (!parsed || !Array.isArray(parsed.students) || !parsed.tahunAjaran) {
+            showToast('Format file arsip JSON tidak valid.', 'error');
+            return;
           }
           parsed.id = 'arc_' + Date.now();
-          if (!Array.isArray(appState.archives)) appState.archives = [];
+          parsed.archivedAt = parsed.archivedAt || Date.now();
           appState.archives.unshift(parsed);
           saveState('full_sync');
           renderArchiveTab();
           showToast(`Arsip TA ${parsed.tahunAjaran} (${parsed.semester}) berhasil diimpor!`);
         } catch (err) {
-          showToast('File arsip tidak valid: ' + err.message, 'error');
+          showToast('Gagal membaca file JSON arsip.', 'error');
         }
         event.target.value = '';
       };
       reader.readAsText(file);
     }
 
-    // =========================================================================
-    // 19. PENINJAU ARSIP LENGKAP (LEMBAR RAPOR A4, LEGER, PDF & EXCEL)
-    // =========================================================================
-    function openArchiveViewerModal(archiveId) {
-      const arc = (appState.archives || []).find(a => a.id === archiveId);
+    function openArchiveViewer(archiveId) {
+      const arc = appState.archives.find(a => a.id === archiveId);
       if (!arc) return;
+
       currentlyOpenedArchiveId = archiveId;
+      archiveViewerMode = 'rapor';
+      resetTablePage('archiveLeger');
+
+      const dateFormatted = new Date(arc.archivedAt).toLocaleDateString('id-ID', {
+        day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit'
+      });
 
       document.getElementById('viewer-archive-title').textContent =
-        `${arc.note} (TA ${arc.tahunAjaran} • Semester ${arc.semester})`;
-      const dStr = new Date(arc.archivedAt || Date.now()).toLocaleDateString('id-ID', {
-        day: 'numeric', month: 'long', year: 'numeric'
-      });
+        `Arsip TA ${arc.tahunAjaran} • Semester ${arc.semester}`;
       document.getElementById('viewer-archive-subtitle').textContent =
-        `Diarsipkan pada ${dStr} • Total ${(arc.students || []).length} Santri`;
+        `${arc.note || ''} (Disimpan: ${dateFormatted})`;
 
-      const levelSel = document.getElementById('viewer-archive-kelas');
-      const accessible = getAccessibleLevelsForCurrentUser();
-      levelSel.innerHTML = accessible.map(l => `<option value="${l}">Tingkat ${l}</option>`).join('');
-      const firstPopulatedLevel = accessible.find(l => (arc.students || []).some(s => s.kelas === l)) || accessible[0];
-      levelSel.value = firstPopulatedLevel;
+      const accessibleLevels = getAccessibleLevelsForCurrentUser();
+      const levelSelect = document.getElementById('viewer-archive-kelas');
+      levelSelect.innerHTML = accessibleLevels.map(l => `<option value="${l}">Tingkat ${l}</option>`).join('');
+      const defaultLvl = accessibleLevels.includes('6 (Enam)') ? '6 (Enam)' : accessibleLevels[0];
+      levelSelect.value = defaultLvl;
 
       switchArchiveViewerMode('rapor');
       onViewerArchiveLevelChange();
       openModal('modal-archive-viewer');
     }
 
-    function switchArchiveViewerMode(mode) {
-      archiveViewerMode = mode;
-      const btnRapor = document.getElementById('viewer-mode-btn-rapor');
-      const btnLeger = document.getElementById('viewer-mode-btn-leger');
-      const paneRapor = document.getElementById('viewer-archive-rapor-pane');
-      const paneLeger = document.getElementById('viewer-archive-leger-pane');
-
-      if (mode === 'rapor') {
-        btnRapor.className = 'px-3 py-1.5 rounded-lg bg-[#0b2545] text-white transition';
-        btnLeger.className = 'px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition';
-        paneRapor.classList.remove('hidden');
-        paneLeger.classList.add('hidden');
-      } else {
-        btnLeger.className = 'px-3 py-1.5 rounded-lg bg-[#0b2545] text-white transition';
-        btnRapor.className = 'px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition';
-        paneLeger.classList.remove('hidden');
-        paneRapor.classList.add('hidden');
-      }
-    }
-
     function onViewerArchiveLevelChange() {
-      const arc = (appState.archives || []).find(a => a.id === currentlyOpenedArchiveId);
+      const arc = appState.archives.find(a => a.id === currentlyOpenedArchiveId);
       if (!arc) return;
+      resetTablePage('archiveLeger');
       const kelas = document.getElementById('viewer-archive-kelas').value;
       const students = (arc.students || []).filter(s => s.kelas === kelas);
-      const santriSel = document.getElementById('viewer-archive-santri');
+      const santriSelect = document.getElementById('viewer-archive-santri');
 
-      santriSel.innerHTML = students.map((s, idx) =>
-        `<option value="${s.id}">${idx + 1}. ${s.nama}</option>`
-      ).join('');
-
+      santriSelect.innerHTML = students.map((s, i) => `<option value="${s.id}">${i + 1}. ${s.nama}</option>`).join('');
       renderOpenedArchiveRapor();
       renderOpenedArchiveLeger();
     }
 
     function navigateViewerArchiveSantri(delta) {
-      const sel = document.getElementById('viewer-archive-santri');
-      const next = sel.selectedIndex + delta;
-      if (next >= 0 && next < sel.options.length) {
-        sel.selectedIndex = next;
+      const select = document.getElementById('viewer-archive-santri');
+      const next = select.selectedIndex + delta;
+      if (next >= 0 && next < select.options.length) {
+        select.selectedIndex = next;
         renderOpenedArchiveRapor();
       }
     }
 
-    function buildArchivedRaporSheetHTML(arc, student) {
-      const s = arc.settings || appState.settings;
-      const checkedIds = (arc.levelSubjects && arc.levelSubjects[student.kelas]) || [];
-      const activeSubs = (arc.subjects || []).filter(sub => checkedIds.includes(sub.id));
-      const classStudents = (arc.students || []).filter(st => st.kelas === student.kelas);
-      const programs = arc.programs || [];
+    function switchArchiveViewerMode(mode) {
+      archiveViewerMode = mode;
+      const raporPane = document.getElementById('viewer-archive-rapor-pane');
+      const legerPane = document.getElementById('viewer-archive-leger-pane');
+      const btnRapor = document.getElementById('viewer-mode-btn-rapor');
+      const btnLeger = document.getElementById('viewer-mode-btn-leger');
 
-      const classAvgs = {};
-      activeSubs.forEach(sub => {
-        let sum = 0, count = 0;
-        classStudents.forEach(st => {
-          const val = parseFloat(st.scores[sub.id]);
-          if (!isNaN(val)) { sum += val; count++; }
-        });
-        classAvgs[sub.id] = count > 0 ? (sum / count) : null;
-      });
-
-      let total = 0, count = 0, sumClassAvg = 0, countClassAvg = 0;
-      activeSubs.forEach(sub => {
-        const val = parseFloat(student.scores[sub.id]);
-        if (!isNaN(val)) { total += val; count++; }
-        if (classAvgs[sub.id] !== null && classAvgs[sub.id] !== undefined) {
-          sumClassAvg += classAvgs[sub.id];
-          countClassAvg++;
-        }
-      });
-
-      const average = count > 0 ? (total / count) : 0;
-      const overallPred = count > 0 ? getPredicateFromNumeric(average, 75) : { letter: '-', label: 'Belum Dinilai' };
-      const avgFinalDisplay = count > 0 ? `${average.toFixed(1)} (${overallPred.letter} - ${overallPred.label})` : '-';
-      const avgOfClassAvgs = countClassAvg > 0 ? (sumClassAvg / countClassAvg).toFixed(1) : '-';
-
-      const subjectRowsHtml = activeSubs.length > 0
-        ? activeSubs.map((sub, i) => {
-            const rawVal = student.scores[sub.id];
-            const hasVal = rawVal !== undefined && rawVal !== null && rawVal !== '';
-            const subPred = getPredicateFromNumeric(rawVal, sub.kkm);
-            const prestasiDisplay = hasVal ? `${rawVal} (${subPred.letter} - ${subPred.label})` : '-';
-            const avgKelas = (classAvgs[sub.id] !== null && classAvgs[sub.id] !== undefined) ? classAvgs[sub.id].toFixed(1) : '-';
-            return `
-              <tr>
-                <td style="text-align: center; width: 32px;">${i + 1}</td>
-                <td style="padding-left: 8px;">${sub.name}</td>
-                <td style="text-align: center; width: 55px;">${sub.kkm}</td>
-                <td style="text-align: center; width: 95px;">${avgKelas}</td>
-                <td style="text-align: center; width: 155px; font-weight: bold;">${prestasiDisplay}</td>
-              </tr>
-            `;
-          }).join('')
-        : `<tr><td colspan="5" style="text-align: center; padding: 10px;">Tidak ada mata pelajaran aktif pada arsip tingkat ini</td></tr>`;
-
-      const programRowsHtml = programs.map((prog, i) => {
-        const pGrade = (student.programGrades && student.programGrades[prog.id]) || '';
-        const pPred = getPredicateFromLetter(pGrade);
-        const gradeDisplay = pGrade ? `${pPred.letter} (${pPred.label})` : 'A/B';
-        const pDesc = (student.programDescriptions && student.programDescriptions[prog.id]) || generateProgramDescription(student, prog);
-        return `
-          <tr>
-            <td style="text-align: center; width: 32px;">${i + 1}</td>
-            <td style="padding-left: 8px; width: 175px;">${prog.name}</td>
-            <td style="text-align: center; width: 105px; font-weight: bold;">${gradeDisplay}</td>
-            <td style="padding: 5px 8px; line-height: 1.35;">${pDesc}</td>
-          </tr>
-        `;
-      }).join('');
-
-      let musyrifName = (student.musyrif || '').trim();
-      if (!musyrifName) {
-        const assignedMusyrif = (arc.users || []).find(
-          u => u.role === 'musyrif' && Array.isArray(u.assignedLevels) && u.assignedLevels.includes(student.kelas)
-        );
-        musyrifName = assignedMusyrif ? assignedMusyrif.name : '........................';
+      if (mode === 'rapor') {
+        raporPane.classList.remove('hidden');
+        legerPane.classList.add('hidden');
+        btnRapor.className = 'px-3 py-1.5 rounded-lg bg-[#0b2545] text-white transition';
+        btnLeger.className = 'px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition';
+        renderOpenedArchiveRapor();
+      } else {
+        raporPane.classList.add('hidden');
+        legerPane.classList.remove('hidden');
+        btnLeger.className = 'px-3 py-1.5 rounded-lg bg-[#0b2545] text-white transition';
+        btnRapor.className = 'px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition';
+        renderOpenedArchiveLeger();
       }
+    }
 
-      return `
-        <div class="rapor-sheet" id="archived-rapor-sheet-el">
-          ${buildKopHeaderBlockHTML(s)}
-
-          <table style="width: 100%; font-size: 10.8pt; margin-bottom: 10px; border: none; color: #000;">
-            <tr>
-              <td style="width: 13%; padding: 2px 0;">Nama</td>
-              <td style="width: 2%; padding: 2px 0;">:</td>
-              <td style="width: 45%; padding: 2px 0; font-weight: bold;">${student.nama}</td>
-              <td style="width: 17%; padding: 2px 0;">Semester</td>
-              <td style="width: 2%; padding: 2px 0;">:</td>
-              <td style="width: 21%; padding: 2px 0;">${arc.semester}</td>
-            </tr>
-            <tr>
-              <td style="padding: 2px 0;">Tingkat</td>
-              <td style="padding: 2px 0;">:</td>
-              <td style="padding: 2px 0;">${student.kelas}</td>
-              <td style="padding: 2px 0;">Tahun Ajaran</td>
-              <td style="padding: 2px 0;">:</td>
-              <td style="padding: 2px 0;">${arc.tahunAjaran}</td>
-            </tr>
-          </table>
-
-          <div style="font-weight: bold; font-size: 10.8pt; margin-bottom: 5px; padding-left: 14px; color: #000;">
-            I. &nbsp;&nbsp;&nbsp; PENILAIAN INTRAKURIKULER
-          </div>
-
-          <table class="rapor-table" style="margin-bottom: 12px;">
-            <thead>
-              <tr>
-                <th rowspan="2" style="width: 32px;">No</th>
-                <th rowspan="2">Mata Pelajaran</th>
-                <th colspan="3">Nilai</th>
-              </tr>
-              <tr>
-                <th style="width: 55px;">KKM</th>
-                <th style="width: 95px;">Rata-rata kelas</th>
-                <th style="width: 155px;">Prestasi / Mutu</th>
-              </tr>
-              <tr>
-                <th>A</th>
-                <th style="text-align: left; padding-left: 8px;">Program Pembelajaran Pesantren</th>
-                <th></th>
-                <th></th>
-                <th></th>
-              </tr>
-            </thead>
-            <tbody>
-              ${subjectRowsHtml}
-              <tr>
-                <td colspan="3" style="text-align: center; font-weight: bold;">Jumlah</td>
-                <td style="text-align: center;">-</td>
-                <td style="text-align: center; font-weight: bold;">${count > 0 ? total : '-'}</td>
-              </tr>
-              <tr>
-                <td colspan="3" style="text-align: center; font-weight: bold;">Rata-rata</td>
-                <td style="text-align: center;">${avgOfClassAvgs}</td>
-                <td style="text-align: center; font-weight: bold;">${avgFinalDisplay}</td>
-              </tr>
-            </tbody>
-          </table>
-
-          <div style="font-weight: bold; font-size: 10.8pt; margin-bottom: 5px; padding-left: 14px; color: #000;">
-            ${s.judulBagian2}
-          </div>
-
-          <table class="rapor-table" style="margin-bottom: 14px;">
-            <thead>
-              <tr>
-                <th style="width: 32px;">No</th>
-                <th style="width: 175px;">Program</th>
-                <th style="width: 105px;">Nilai / Mutu</th>
-                <th>Keterangan</th>
-              </tr>
-            </thead>
-            <tbody>
-              ${programRowsHtml}
-            </tbody>
-          </table>
-
-          <table class="rapor-table" style="margin-bottom: 16px;">
-            <thead>
-              <tr>
-                <th style="text-align: center; padding: 4px;">Catatan untuk wali santri</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td style="padding: 8px 10px; font-style: italic; line-height: 1.42; text-align: justify;">
-                  ${student.customCatatan || generateCatatanWali(student)}
-                </td>
-              </tr>
-            </tbody>
-          </table>
-
-          <div style="text-align: right; font-weight: bold; font-size: 10.8pt; margin-bottom: 5px; padding-right: 12px; color: #000;">
-            ${s.tanggalCetak}
-          </div>
-
-          <table style="width: 100%; font-size: 10.8pt; text-align: center; border: none; font-weight: bold; color: #000;">
-            <tr>
-              <td style="width: 30%;">Orang tua/Wali</td>
-              <td style="width: 40%;">Mudir Ma'had Al Firdaus</td>
-              <td style="width: 30%;">Musyrif/ah</td>
-            </tr>
-            <tr>
-              <td style="height: 62px;"></td>
-              <td style="height: 62px;"></td>
-              <td style="height: 62px;"></td>
-            </tr>
-            <tr>
-              <td>( ........................... )</td>
-              <td style="text-decoration: underline;">( ${s.mudir} )</td>
-              <td>( ${musyrifName} )</td>
-            </tr>
-          </table>
-        </div>
-      `;
+    function buildRaporSheetFromCustomContext(student, ctxState) {
+      const savedState = appState;
+      appState = ctxState;
+      const html = buildRaporSheetHTML(student);
+      appState = savedState;
+      return html;
     }
 
     function renderOpenedArchiveRapor() {
-      const arc = (appState.archives || []).find(a => a.id === currentlyOpenedArchiveId);
+      const arc = appState.archives.find(a => a.id === currentlyOpenedArchiveId);
       const pane = document.getElementById('viewer-archive-rapor-pane');
-      if (!arc || !pane) return;
+      if (!arc) return;
 
       const studentId = document.getElementById('viewer-archive-santri').value;
       const student = (arc.students || []).find(s => s.id === studentId);
       if (!student) {
-        pane.innerHTML = `<div class="bg-white p-8 rounded-2xl text-slate-500 font-semibold">Tidak ada data santri pada tingkat ini di dalam arsip.</div>`;
+        pane.innerHTML = `<div class="bg-white p-8 rounded-2xl text-slate-500 font-semibold">Tidak ada data santri arsip pada tingkat ini.</div>`;
         return;
       }
-      pane.innerHTML = buildArchivedRaporSheetHTML(arc, student);
+      pane.innerHTML = buildRaporSheetFromCustomContext(student, arc);
     }
 
     function renderOpenedArchiveLeger() {
-      const arc = (appState.archives || []).find(a => a.id === currentlyOpenedArchiveId);
+      const arc = appState.archives.find(a => a.id === currentlyOpenedArchiveId);
       const table = document.getElementById('viewer-archive-leger-table');
-      if (!arc || !table) return;
+      if (!arc) return;
 
       const kelas = document.getElementById('viewer-archive-kelas').value;
       const checkedIds = (arc.levelSubjects && arc.levelSubjects[kelas]) || [];
-      const activeSubs = (arc.subjects || []).filter(sub => checkedIds.includes(sub.id));
+      const activeSubs = (arc.subjects || []).filter(s => checkedIds.includes(s.id));
       const students = (arc.students || []).filter(s => s.kelas === kelas);
+      const pageMeta = paginateItems(students, 'archiveLeger');
 
       let html = `
         <thead class="bg-[#0b2545] text-white text-xs uppercase">
@@ -4841,78 +4589,85 @@ service cloud.firestore {
             <th class="px-3 py-3 text-center w-10">No</th>
             <th class="px-3 py-3 min-w-[180px]">Nama Santri</th>
             ${activeSubs.map(sub => `<th class="px-2 py-2.5 text-center">${sub.name}</th>`).join('')}
+            ${(arc.programs || []).map(p => `<th class="px-2 py-2.5 text-center bg-[#065f46]">${p.name}</th>`).join('')}
             <th class="px-3 py-2.5 text-center bg-[#134074]">Rata-Rata</th>
-            <th class="px-3 py-2.5 min-w-[240px] bg-[#134074]">Catatan Arsip</th>
           </tr>
         </thead>
         <tbody class="divide-y divide-slate-200">
       `;
 
-      if (students.length === 0) {
-        html += `<tr><td colspan="${activeSubs.length + 4}" class="p-6 text-center text-slate-500">Tidak ada data santri pada tingkat ini.</td></tr>`;
+      if (pageMeta.slice.length === 0) {
+        html += `<tr><td colspan="${activeSubs.length + (arc.programs || []).length + 3}" class="p-6 text-center text-slate-500">Tidak ada data santri pada tingkat ini.</td></tr>`;
       } else {
-        students.forEach((std, idx) => {
+        pageMeta.slice.forEach((std, idx) => {
+          const rowNumber = pageMeta.startIndex + idx + 1;
           let total = 0, count = 0;
-          activeSubs.forEach(sub => {
-            const v = parseFloat(std.scores[sub.id]);
+          activeSubs.forEach(s => {
+            const v = parseFloat(std.scores[s.id]);
             if (!isNaN(v)) { total += v; count++; }
           });
           const avg = count > 0 ? (total / count).toFixed(1) : '-';
+
           html += `
             <tr class="hover:bg-slate-50">
-              <td class="px-3 py-2.5 text-center text-slate-500">${idx + 1}</td>
-              <td class="px-3 py-2.5 font-bold text-slate-800">${std.nama}</td>
+              <td class="px-3 py-2 text-center text-slate-500">${rowNumber}</td>
+              <td class="px-3 py-2 font-bold text-slate-800">${std.nama}</td>
               ${activeSubs.map(sub => {
-                const val = std.scores[sub.id] !== undefined ? std.scores[sub.id] : '-';
-                return `<td class="px-2 py-2.5 text-center font-bold">${val}</td>`;
+                const val = std.scores[sub.id];
+                const pred = getPredicateFromNumeric(val, sub.kkm);
+                return `<td class="px-2 py-2 text-center">${val !== undefined ? `<strong>${val}</strong> <span class="text-[11px] text-slate-500">(${pred.letter})</span>` : '-'}</td>`;
               }).join('')}
-              <td class="px-3 py-2.5 text-center font-extrabold text-[#0b2545] bg-sky-50/50">${avg}</td>
-              <td class="px-3 py-2.5 text-xs text-slate-600">${std.customCatatan || '-'}</td>
+              ${(arc.programs || []).map(prog => {
+                const g = (std.programGrades && std.programGrades[prog.id]) || '-';
+                return `<td class="px-2 py-2 text-center font-bold text-[#065f46]">${g}</td>`;
+              }).join('')}
+              <td class="px-3 py-2 text-center font-extrabold text-[#0b2545]">${avg}</td>
             </tr>
           `;
         });
       }
+
       html += `</tbody>`;
       table.innerHTML = html;
+      renderPaginationBar('viewer-archive-leger-pagination', 'archiveLeger', pageMeta);
     }
 
     async function downloadOpenedArchiveSinglePDF() {
-      const arc = (appState.archives || []).find(a => a.id === currentlyOpenedArchiveId);
+      const arc = appState.archives.find(a => a.id === currentlyOpenedArchiveId);
       if (!arc) return;
+      if (archiveViewerMode !== 'rapor') switchArchiveViewerMode('rapor');
+
       const studentId = document.getElementById('viewer-archive-santri').value;
       const student = (arc.students || []).find(s => s.id === studentId);
       if (!student) return;
 
-      switchArchiveViewerMode('rapor');
-      renderOpenedArchiveRapor();
-
       const html2pdfLib = await ensureHtml2Pdf();
-      const element = document.getElementById('archived-rapor-sheet-el');
-      showToast('Menyiapkan PDF Arsip Rapor...', 'info');
+      const element = document.querySelector('#viewer-archive-rapor-pane .rapor-sheet');
+      showToast('Menyiapkan PDF Rapor Arsip...', 'info');
 
       const opt = {
         margin: 0,
-        filename: `Arsip_Rapor_${arc.tahunAjaran}_${student.nama.replace(/\s+/g, '_')}.pdf`,
+        filename: `Arsip_Rapor_${arc.tahunAjaran}_${arc.semester}_${student.nama.replace(/\s+/g, '_')}.pdf`,
         image: { type: 'jpeg', quality: 0.98 },
         html2canvas: { scale: 2, useCORS: true },
         jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
       };
 
       html2pdfLib().set(opt).from(element).save().then(() => {
-        showToast('PDF Arsip Rapor berhasil diunduh!');
+        showToast('PDF Rapor Arsip berhasil diunduh!');
       });
     }
 
     async function exportOpenedArchiveExcel() {
-      const arc = (appState.archives || []).find(a => a.id === currentlyOpenedArchiveId);
+      const arc = appState.archives.find(a => a.id === currentlyOpenedArchiveId);
       if (!arc) return;
       const kelas = document.getElementById('viewer-archive-kelas').value;
       const checkedIds = (arc.levelSubjects && arc.levelSubjects[kelas]) || [];
-      const activeSubs = (arc.subjects || []).filter(sub => checkedIds.includes(sub.id));
+      const activeSubs = (arc.subjects || []).filter(s => checkedIds.includes(s.id));
       const students = (arc.students || []).filter(s => s.kelas === kelas);
 
       if (students.length === 0) {
-        showToast('Tidak ada data santri untuk diekspor.', 'warning');
+        showToast('Tidak ada data santri arsip pada tingkat ini.', 'warning');
         return;
       }
 
@@ -4921,6 +4676,8 @@ service cloud.firestore {
         let total = 0, count = 0;
         const rowObj = {
           'No': idx + 1,
+          'Tahun Pelajaran': arc.tahunAjaran,
+          'Semester': arc.semester,
           'NIS': std.nis || '-',
           'Nama Santri': std.nama,
           'Tingkat': std.kelas
@@ -4928,35 +4685,274 @@ service cloud.firestore {
         activeSubs.forEach(sub => {
           const val = std.scores[sub.id];
           const pred = getPredicateFromNumeric(val, sub.kkm);
-          if (val !== undefined && val !== '') { total += parseFloat(val); count++; }
+          if (val !== undefined && val !== '') {
+            total += parseFloat(val);
+            count++;
+          }
           rowObj[`${sub.name} (Angka)`] = val !== undefined ? val : '';
           rowObj[`${sub.name} (Mutu)`] = val !== undefined ? `${pred.letter} (${pred.label})` : '-';
         });
         const avg = count > 0 ? total / count : 0;
         rowObj['Rata-Rata'] = count > 0 ? Number(avg.toFixed(2)) : 0;
-        rowObj['Catatan Arsip'] = std.customCatatan || '-';
         return rowObj;
       });
 
       const wb = XLSXLib.utils.book_new();
       const ws = XLSXLib.utils.json_to_sheet(rows);
       XLSXLib.utils.book_append_sheet(wb, ws, `Arsip_${kelas.replace(/[\\/?*[\]]/g, '')}`);
-      XLSXLib.writeFile(wb, `Arsip_Leger_AlFirdaus_${arc.tahunAjaran}_${kelas.replace(/\s+/g, '_')}.xlsx`);
-      showToast('File Excel Arsip berhasil diunduh!');
+      XLSXLib.writeFile(wb, `Arsip_Leger_${arc.tahunAjaran}_${arc.semester}_${kelas.replace(/\s+/g, '_')}.xlsx`);
+      showToast('Excel Leger Arsip berhasil diunduh!');
     }
 
     // =========================================================================
-    // 20. SINKRONISASI MANUAL CADANGAN JSON & RESET
+    // 19. PENGATURAN MASTER: UKURAN LOGO, KOP SURAT (B / I / U / FONT SIZE)
+    // =========================================================================
+    const KOP_FIELD_META = [
+      { key: 'arabHeader', label: 'Baris 1: Kaligrafi Arab Lembaga', isArabic: true },
+      { key: 'subHeaderPondok', label: 'Baris 2: Sub-Judul Lembaga (PONDOK PESANTREN)', isArabic: false },
+      { key: 'namaPondok', label: 'Baris 3: Nama Pondok Pesantren', isArabic: false },
+      { key: 'motto', label: 'Baris 4: Motto Pesantren', isArabic: false },
+      { key: 'alamat', label: 'Baris 5: Alamat Lengkap Lembaga', isArabic: false }
+    ];
+
+    function updateKopLogoSize(rawSize) {
+      const val = Math.max(45, Math.min(130, parseInt(rawSize, 10) || DEFAULT_LOGO_SIZE));
+      appState.settings.logoSize = val;
+      const slider = document.getElementById('kop-logo-size-slider');
+      const numInput = document.getElementById('kop-logo-size-number');
+      if (slider) slider.value = val;
+      if (numInput) numInput.value = val;
+      liveUpdateKopPreview();
+    }
+
+    function stepLogoSize(delta) {
+      const current = parseInt(appState.settings.logoSize, 10) || DEFAULT_LOGO_SIZE;
+      updateKopLogoSize(current + delta);
+    }
+
+    function resetLogoSize() {
+      updateKopLogoSize(DEFAULT_LOGO_SIZE);
+      showToast('Ukuran logo rapor dikembalikan ke ukuran standar (76px).', 'info');
+    }
+
+    function renderKopTypographyControls() {
+      const container = document.getElementById('kop-typography-controls');
+      if (!container) return;
+      ensureKopFormatDefaults(appState.settings);
+      const s = appState.settings;
+
+      // Sinkronkan kontrol ukuran logo
+      const logoVal = parseInt(s.logoSize, 10) || DEFAULT_LOGO_SIZE;
+      const slider = document.getElementById('kop-logo-size-slider');
+      const numInput = document.getElementById('kop-logo-size-number');
+      if (slider) slider.value = logoVal;
+      if (numInput) numInput.value = logoVal;
+
+      container.innerHTML = KOP_FIELD_META.map(item => {
+        const fmt = s.kopFormat[item.key];
+        const textVal = s[item.key] || '';
+        return `
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label class="text-xs font-extrabold text-slate-700">${item.label}</label>
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="toggleKopFormatStyle('${item.key}', 'bold')" title="Tebal (Bold)"
+                  class="w-7 h-7 rounded-lg text-xs font-extrabold border transition flex items-center justify-center ${fmt.bold ? 'bg-[#0b2545] text-amber-300 border-[#0b2545]' : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-100'}">
+                  B
+                </button>
+                <button type="button" onclick="toggleKopFormatStyle('${item.key}', 'italic')" title="Miring (Italic)"
+                  class="w-7 h-7 rounded-lg text-xs italic font-serif font-bold border transition flex items-center justify-center ${fmt.italic ? 'bg-[#0b2545] text-amber-300 border-[#0b2545]' : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-100'}">
+                  I
+                </button>
+                <button type="button" onclick="toggleKopFormatStyle('${item.key}', 'underline')" title="Garis Bawah (Underline)"
+                  class="w-7 h-7 rounded-lg text-xs underline font-bold border transition flex items-center justify-center ${fmt.underline ? 'bg-[#0b2545] text-amber-300 border-[#0b2545]' : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-100'}">
+                  U
+                </button>
+                <div class="flex items-center gap-1 bg-white border border-slate-300 rounded-lg px-2 py-0.5 ml-1">
+                  <span class="text-[10px] font-bold text-slate-400">Size</span>
+                  <input type="number" step="0.5" min="7" max="32" value="${fmt.size}"
+                    onchange="updateKopFontSize('${item.key}', this.value)"
+                    class="w-12 text-center text-xs font-extrabold text-[#0b2545] outline-none">
+                  <span class="text-[10px] text-slate-400">pt</span>
+                </div>
+              </div>
+            </div>
+            <input type="text" id="set-kop-${item.key}"
+              ${item.isArabic ? 'dir="rtl" lang="ar"' : ''}
+              value="${textVal.replace(/"/g, '&quot;')}"
+              oninput="onKopTextInput('${item.key}', this.value)"
+              class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-sm ${item.isArabic ? 'font-arab text-right text-lg' : ''}" />
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleKopFormatStyle(fieldKey, styleProp) {
+      ensureKopFormatDefaults(appState.settings);
+      appState.settings.kopFormat[fieldKey][styleProp] = !appState.settings.kopFormat[fieldKey][styleProp];
+      renderKopTypographyControls();
+      liveUpdateKopPreview();
+    }
+
+    function updateKopFontSize(fieldKey, rawVal) {
+      ensureKopFormatDefaults(appState.settings);
+      const parsed = parseFloat(rawVal);
+      if (!isNaN(parsed)) {
+        appState.settings.kopFormat[fieldKey].size = Math.max(7, Math.min(36, parsed));
+      }
+      liveUpdateKopPreview();
+    }
+
+    function onKopTextInput(fieldKey, val) {
+      appState.settings[fieldKey] = val;
+      if (fieldKey === 'arabHeader') {
+        const loginArabEl = document.getElementById('login-arab-title');
+        if (loginArabEl) loginArabEl.textContent = val;
+      }
+      liveUpdateKopPreview();
+    }
+
+    function liveUpdateKopPreview() {
+      const previewEl = document.getElementById('live-kop-preview-wrapper');
+      if (!previewEl) return;
+      previewEl.innerHTML = buildKopHeaderBlockHTML(appState.settings);
+    }
+
+    function renderSettingsTab() {
+      const s = appState.settings;
+      ensureKopFormatDefaults(s);
+
+      renderKopTypographyControls();
+      liveUpdateKopPreview();
+
+      document.getElementById('set-semester').value = s.semester;
+      document.getElementById('set-tahun').value = s.tahunAjaran;
+      document.getElementById('set-tanggal').value = s.tanggalCetak;
+      document.getElementById('set-mudir').value = s.mudir;
+      document.getElementById('set-judul-bagian2').value = s.judulBagian2;
+
+      const selectedLevel = document.getElementById('settings-curriculum-level').value;
+      const checkedIds = (appState.levelSubjects && appState.levelSubjects[selectedLevel]) || [];
+      const subChecklist = document.getElementById('settings-subject-checklist');
+
+      subChecklist.innerHTML = appState.subjects.map(sub => {
+        const isChecked = checkedIds.includes(sub.id);
+        return `
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border ${isChecked ? 'bg-sky-50/70 border-sky-300' : 'bg-slate-50 border-slate-200'}">
+            <label class="flex items-center gap-2.5 flex-1 cursor-pointer min-w-0">
+              <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleSubjectFromSettings('${selectedLevel}', '${sub.id}', this.checked)" class="w-4 h-4 rounded text-[#134074] shrink-0">
+              <input type="text" value="${sub.name}" onchange="updateSubjectMaster('${sub.id}', 'name', this.value)" class="w-full bg-white border border-slate-300 rounded-lg px-2 py-1 text-xs font-bold">
+            </label>
+            <div class="flex items-center gap-1 shrink-0">
+              <span class="text-[10px] font-bold text-slate-400">KKM:</span>
+              <input type="number" value="${sub.kkm}" onchange="updateSubjectMaster('${sub.id}', 'kkm', this.value)" class="w-12 bg-white border border-slate-300 rounded-lg px-1.5 py-1 text-center text-xs font-bold">
+              <button onclick="deleteSubjectMaster('${sub.id}')" class="p-1 text-rose-500 hover:bg-rose-100 rounded-lg" title="Hapus Mapel">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const progList = document.getElementById('settings-program-list');
+      progList.innerHTML = appState.programs.map(prog => `
+        <div class="flex items-center gap-2 bg-slate-50 p-2 rounded-xl border border-slate-200">
+          <input type="text" value="${prog.name}" onchange="updateProgramMaster('${prog.id}', this.value)" class="flex-1 bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-sm font-semibold">
+          <button onclick="deleteProgramMaster('${prog.id}')" class="p-1.5 text-rose-500 hover:bg-rose-100 rounded-lg">
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+          </button>
+        </div>
+      `).join('');
+
+      refreshIcons();
+    }
+
+    function saveKopSettings() {
+      KOP_FIELD_META.forEach(item => {
+        const inp = document.getElementById(`set-kop-${item.key}`);
+        if (inp) appState.settings[item.key] = inp.value.trim();
+      });
+      appState.settings.semester = document.getElementById('set-semester').value.trim();
+      appState.settings.tahunAjaran = document.getElementById('set-tahun').value.trim();
+      appState.settings.tanggalCetak = document.getElementById('set-tanggal').value.trim();
+      appState.settings.mudir = document.getElementById('set-mudir').value.trim();
+      appState.settings.judulBagian2 = document.getElementById('set-judul-bagian2').value.trim();
+
+      const loginArabEl = document.getElementById('login-arab-title');
+      if (loginArabEl) loginArabEl.textContent = appState.settings.arabHeader;
+
+      saveState('full_sync');
+      updateHeaderInfo();
+      liveUpdateKopPreview();
+      showToast('Identitas Kop, Ukuran Logo & Pengaturan Rapor berhasil disimpan!');
+    }
+
+    function toggleSubjectFromSettings(kelas, subId, isChecked) {
+      toggleSubjectForLevel(kelas, subId, isChecked);
+      renderSettingsTab();
+    }
+
+    function updateSubjectMaster(subId, field, value) {
+      const sub = appState.subjects.find(s => s.id === subId);
+      if (!sub) return;
+      sub[field] = field === 'kkm' ? (parseInt(value, 10) || 75) : value.trim();
+      saveState('full_sync');
+      showToast('Data mata pelajaran diperbarui.');
+    }
+
+    function addNewCustomSubject() {
+      const newSub = { id: 'sub_' + Date.now(), name: 'Mata Pelajaran Baru', kkm: 75 };
+      appState.subjects.push(newSub);
+      const selectedLevel = document.getElementById('settings-curriculum-level').value;
+      if (!appState.levelSubjects[selectedLevel]) appState.levelSubjects[selectedLevel] = [];
+      appState.levelSubjects[selectedLevel].push(newSub.id);
+      saveState('full_sync');
+      renderSettingsTab();
+      showToast('Mata pelajaran baru ditambahkan & dicentang.');
+    }
+
+    function deleteSubjectMaster(subId) {
+      appState.subjects = appState.subjects.filter(s => s.id !== subId);
+      Object.keys(appState.levelSubjects).forEach(lvl => {
+        appState.levelSubjects[lvl] = appState.levelSubjects[lvl].filter(id => id !== subId);
+      });
+      saveState('full_sync');
+      renderSettingsTab();
+      showToast('Mata pelajaran dihapus.', 'info');
+    }
+
+    function updateProgramMaster(progId, value) {
+      const p = appState.programs.find(pr => pr.id === progId);
+      if (!p) return;
+      p.name = value.trim();
+      saveState('full_sync');
+      showToast('Nama program kepesantrenan diperbarui.');
+    }
+
+    function addNewProgram() {
+      appState.programs.push({ id: 'prog_' + Date.now(), name: 'Program Baru' });
+      saveState('full_sync');
+      renderSettingsTab();
+    }
+
+    function deleteProgramMaster(progId) {
+      appState.programs = appState.programs.filter(p => p.id !== progId);
+      saveState('full_sync');
+      renderSettingsTab();
+    }
+
+    // =========================================================================
+    // 20. CADANGAN JSON & RESET DATA
     // =========================================================================
     function exportSyncJSON() {
       const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `Cadangan_ERapor_AlFirdaus_${appState.settings.tahunAjaran}.json`;
+      a.download = `Cadangan_ERapor_AlFirdaus_${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast('File cadangan data JSON berhasil diunduh!');
+      showToast('File cadangan JSON berhasil diunduh!');
     }
 
     function importAndMergeJSON(event) {
@@ -4966,18 +4962,34 @@ service cloud.firestore {
       reader.onload = function (e) {
         try {
           const incoming = JSON.parse(e.target.result);
-          if (!incoming.students || !incoming.settings) throw new Error('Format tidak valid');
+          if (!incoming || !Array.isArray(incoming.students)) {
+            showToast('Format file cadangan JSON tidak valid.', 'error');
+            return;
+          }
+          let mergedCount = 0;
           incoming.students.forEach(incStd => {
-            const idx = appState.students.findIndex(s => s.id === incStd.id || (s.nis && s.nis === incStd.nis));
-            if (idx >= 0) appState.students[idx] = incStd;
-            else appState.students.push(incStd);
+            const idx = appState.students.findIndex(s => s.id === incStd.id || s.nama.toLowerCase() === incStd.nama.toLowerCase());
+            if (idx === -1) {
+              appState.students.push(incStd);
+              mergedCount++;
+            } else if ((incStd.updatedAt || 0) >= (appState.students[idx].updatedAt || 0)) {
+              appState.students[idx] = incStd;
+              mergedCount++;
+            }
           });
+          if (Array.isArray(incoming.archives)) {
+            incoming.archives.forEach(incArc => {
+              if (!appState.archives.some(a => a.id === incArc.id)) {
+                appState.archives.push(incArc);
+              }
+            });
+          }
           saveState('full_sync');
           renderGradeGrid();
-          renderSantriTable();
-          showToast('Data berhasil digabungkan ke sistem!');
+          renderArchiveTab();
+          showToast(`Berhasil menggabungkan ${mergedCount} data santri!`);
         } catch (err) {
-          showToast('File JSON tidak valid.', 'error');
+          showToast('Gagal membaca file JSON.', 'error');
         }
         event.target.value = '';
       };
@@ -4985,23 +4997,25 @@ service cloud.firestore {
     }
 
     function resetToDemoData() {
-      if (!isCurrentUserAdmin()) return;
+      if (!isCurrentUserAdmin()) {
+        showToast('Hanya Admin Utama yang dapat mereset aplikasi.', 'warning');
+        return;
+      }
       localStorage.removeItem(STORAGE_KEY);
       localStorage.removeItem(PENDING_QUEUE_KEY);
-      appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
       pendingMutations = [];
+      appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
       saveState('full_sync');
       closeModal('modal-sync');
       populateClassFilters();
-      renderQuickLevelChecklist();
-      renderGradeGrid();
-      showToast('Aplikasi dikembalikan ke contoh data awal.', 'info');
+      switchTab('input-nilai');
+      showToast('Aplikasi telah direset ke data contoh awal.', 'info');
     }
 
     // =========================================================================
-    // BOOTSTRAP
+    // BOOTSTRAP APLIKASI SAAT DOM SIAP
     // =========================================================================
-    document.addEventListener('DOMContentLoaded', initApp);
+    window.addEventListener('DOMContentLoaded', initApp);
   </script>
 </body>
 </html>

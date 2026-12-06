@@ -276,7 +276,7 @@
             />
           </div>
           <div>
-            <div id="login-arab-title" dir="rtl" lang="ar" class="font-arab text-2xl sm:text-[26px] font-bold text-[#065f46] leading-tight text-right">المعهد الإسلامي الفردوس</div>
+            <div id="login-arab-title" dir="rtl" lang="ar" class="font-arab text-2xl sm:text-[26px] font-bold text-[#065f46] leading-tight text-right">?????? ???????? ???????</div>
             <h1 class="text-base sm:text-lg font-extrabold text-[#0b2545] tracking-tight leading-snug">PONDOK PESANTREN AL FIRDAUS</h1>
             <p class="text-xs text-slate-500 font-medium">Portal E-Rapor Digital • Kemiling Bandar Lampung</p>
           </div>
@@ -338,6 +338,9 @@
     <header class="no-print islamic-header-banner text-white shadow-lg sticky top-0 z-30 border-b-2 border-amber-400">
       <div class="max-w-7xl mx-auto px-3 sm:px-4 py-2.5 sm:py-3 flex flex-wrap items-center justify-between gap-2.5">
         <div class="flex items-center gap-2.5 sm:gap-3">
+          <button type="button" id="mobile-hamburger-btn" onclick="toggleMobileSidebar()" aria-label="Buka/Tutup Menu Navigasi" title="Menu Navigasi" class="lg:hidden p-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/25 text-amber-300 transition shrink-0">
+            <i data-lucide="menu" id="mobile-hamburger-icon" class="w-5 h-5"></i>
+          </button>
           <div class="w-10 h-10 sm:w-11 sm:h-11 bg-white rounded-full p-1 flex items-center justify-center shrink-0 shadow-md ring-2 ring-amber-400 overflow-hidden">
             <img
               src="https://lh3.googleusercontent.com/d/1rvowKkR7zfzgOp_cJos0WD9zrreAcc6F"
@@ -397,8 +400,8 @@
         </div>
       </div>
 
-      <!-- NAVIGATION TABS -->
-      <nav class="bg-[#081b33]/95 border-t border-white/10 overflow-x-auto no-scrollbar">
+      <!-- NAVIGATION TABS (DESKTOP ONLY) -->
+      <nav class="hidden lg:block bg-[#081b33]/95 border-t border-white/10 overflow-x-auto no-scrollbar">
         <div class="max-w-7xl mx-auto px-3 sm:px-4 flex space-x-1">
           <button onclick="switchTab('input-nilai')" data-tab="input-nilai" id="nav-tab-input" class="nav-tab active-tab flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-amber-400 text-amber-300 whitespace-nowrap transition">
             <i data-lucide="edit-3" class="w-4 h-4"></i> Input Nilai
@@ -425,6 +428,72 @@
         </div>
       </nav>
     </header>
+
+    <!-- MOBILE LEFT SIDEBAR & BACKDROP (< lg) -->
+    <div id="mobile-sidebar-backdrop" onclick="closeMobileSidebar()" class="no-print lg:hidden hidden fixed inset-0 z-40 bg-slate-950/60 backdrop-blur-xs transition-opacity duration-300"></div>
+
+    <aside id="mobile-left-sidebar" class="no-print lg:hidden fixed top-0 left-0 bottom-0 z-50 w-0 overflow-hidden bg-[#081b33] text-white shadow-2xl border-r-2 border-amber-400 transition-all duration-300 ease-in-out flex flex-col">
+      <div class="w-72 flex flex-col h-full">
+        <!-- Header Sidebar Mobile -->
+        <div class="islamic-header-banner px-4 py-3.5 flex items-center justify-between border-b border-amber-400/50 shrink-0">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 bg-white rounded-full p-0.5 flex items-center justify-center shrink-0 shadow ring-2 ring-amber-400 overflow-hidden">
+              <img src="https://lh3.googleusercontent.com/d/1rvowKkR7zfzgOp_cJos0WD9zrreAcc6F" alt="Logo Al Firdaus" class="w-full h-full object-contain rounded-full" onerror="handleLogoImageError(this)" />
+            </div>
+            <div>
+              <div class="font-extrabold text-sm text-white leading-tight">Menu E-Rapor</div>
+              <div class="text-[10px] text-amber-300 font-medium">Al Firdaus Kemiling</div>
+            </div>
+          </div>
+          <button type="button" onclick="toggleMobileSidebar()" title="Ciutkan Menu" class="p-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-amber-300 transition">
+            <i data-lucide="menu" class="w-5 h-5"></i>
+          </button>
+        </div>
+
+        <!-- Daftar Menu Navigasi Mobile -->
+        <div class="flex-1 overflow-y-auto py-3 px-2.5 space-y-1">
+          <button onclick="switchTab('input-nilai')" data-tab="input-nilai" id="mobile-nav-tab-input" class="mobile-nav-tab w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold bg-amber-400/20 text-amber-300 border border-amber-400/40 text-left transition">
+            <i data-lucide="edit-3" class="w-4 h-4 shrink-0"></i>
+            <span>Input Nilai</span>
+          </button>
+          <button onclick="switchTab('monitoring-rapor')" data-tab="monitoring-rapor" id="mobile-nav-tab-monitoring" class="mobile-nav-tab w-full flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-sky-100 hover:bg-white/10 hover:text-white border border-transparent text-left transition">
+            <span class="flex items-center gap-3">
+              <i data-lucide="clipboard-check" class="w-4 h-4 shrink-0"></i>
+              <span>Monitoring Rapor</span>
+            </span>
+            <span id="mobile-nav-badge-incomplete" class="hidden text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-amber-400 text-slate-950">0</span>
+          </button>
+          <button onclick="switchTab('pratinjau-rapor')" data-tab="pratinjau-rapor" id="mobile-nav-tab-pratinjau" class="mobile-nav-tab w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-sky-100 hover:bg-white/10 hover:text-white border border-transparent text-left transition">
+            <i data-lucide="printer" class="w-4 h-4 shrink-0"></i>
+            <span>Pratinjau & Cetak Rapor</span>
+          </button>
+          <button onclick="switchTab('data-santri')" data-tab="data-santri" id="mobile-nav-tab-santri" class="mobile-nav-tab w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-sky-100 hover:bg-white/10 hover:text-white border border-transparent text-left transition">
+            <i data-lucide="users" class="w-4 h-4 shrink-0"></i>
+            <span>Data Santri</span>
+          </button>
+          <button onclick="switchTab('arsip-rapor')" data-tab="arsip-rapor" id="mobile-nav-tab-arsip" class="mobile-nav-tab w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-sky-100 hover:bg-white/10 hover:text-white border border-transparent text-left transition">
+            <i data-lucide="archive" class="w-4 h-4 shrink-0"></i>
+            <span>Arsip Rapor</span>
+          </button>
+          <button onclick="switchTab('akun-musyrif')" data-tab="akun-musyrif" id="mobile-nav-tab-musyrif" class="mobile-nav-tab w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-sky-100 hover:bg-white/10 hover:text-white border border-transparent text-left transition">
+            <i data-lucide="shield-check" class="w-4 h-4 shrink-0"></i>
+            <span>Akun Pengguna</span>
+          </button>
+          <button onclick="switchTab('pengaturan-master')" data-tab="pengaturan-master" id="mobile-nav-tab-pengaturan" class="mobile-nav-tab w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-sky-100 hover:bg-white/10 hover:text-white border border-transparent text-left transition">
+            <i data-lucide="settings" class="w-4 h-4 shrink-0"></i>
+            <span>Kurikulum & Kop</span>
+          </button>
+        </div>
+
+        <!-- Footer Sidebar Mobile -->
+        <div class="p-3 border-t border-white/10 text-[11px] text-sky-200/80 flex items-center justify-between shrink-0">
+          <span>Ketuk tombol garis 3 untuk menciutkan</span>
+          <button type="button" onclick="closeMobileSidebar()" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-amber-300 font-bold">
+            Tutup
+          </button>
+        </div>
+      </div>
+    </aside>
 
     <!-- CONTENT AREA -->
     <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-4 py-4 sm:py-6">
@@ -1680,7 +1749,7 @@ service cloud.firestore {
     const STORAGE_KEY = 'erapor_alfirdaus_kemiling_v3';
     const PENDING_QUEUE_KEY = 'erapor_alfirdaus_pending_mutations_v1';
     const SESSION_KEY = 'erapor_alfirdaus_session_v3';
-    const DEFAULT_ARAB_HEADER = 'المعهد الإسلامي الفردوس';
+    const DEFAULT_ARAB_HEADER = '?????? ???????? ???????';
     const DEFAULT_LOGO_SIZE = 76;
 
     const JENJANG_TINGKAT = [
@@ -2545,18 +2614,22 @@ service cloud.firestore {
 
     function updateIncompleteNavBadge() {
       const badge = document.getElementById('nav-badge-incomplete');
-      if (!badge || !appState) return;
+      const mobileBadge = document.getElementById('mobile-nav-badge-incomplete');
+      if (!appState) return;
       let incompleteCount = 0;
       appState.students.forEach(s => {
         const st = getStudentCompletionStatus(s);
         if (st.status !== 'COMPLETE') incompleteCount++;
       });
-      if (incompleteCount > 0) {
-        badge.textContent = incompleteCount;
-        badge.classList.remove('hidden');
-      } else {
-        badge.classList.add('hidden');
-      }
+      [badge, mobileBadge].forEach(b => {
+        if (!b) return;
+        if (incompleteCount > 0) {
+          b.textContent = incompleteCount;
+          b.classList.remove('hidden');
+        } else {
+          b.classList.add('hidden');
+        }
+      });
     }
 
     function enterAppShell() {
@@ -2587,6 +2660,11 @@ service cloud.firestore {
       const tabSantri = document.getElementById('nav-tab-santri');
       const tabMusyrif = document.getElementById('nav-tab-musyrif');
       const tabPengaturan = document.getElementById('nav-tab-pengaturan');
+      const mTabInput = document.getElementById('mobile-nav-tab-input');
+      const mTabMonitoring = document.getElementById('mobile-nav-tab-monitoring');
+      const mTabSantri = document.getElementById('mobile-nav-tab-santri');
+      const mTabMusyrif = document.getElementById('mobile-nav-tab-musyrif');
+      const mTabPengaturan = document.getElementById('mobile-nav-tab-pengaturan');
       const adminResetZone = document.getElementById('admin-reset-zone');
       const btnEditRaporPreview = document.getElementById('btn-edit-single-rapor-preview');
       const btnCreateArchive = document.getElementById('btn-create-archive-now');
@@ -2597,6 +2675,11 @@ service cloud.firestore {
         tabSantri.classList.remove('hidden');
         tabMusyrif.classList.remove('hidden');
         tabPengaturan.classList.remove('hidden');
+        mTabInput?.classList.remove('hidden');
+        mTabMonitoring?.classList.remove('hidden');
+        mTabSantri?.classList.remove('hidden');
+        mTabMusyrif?.classList.remove('hidden');
+        mTabPengaturan?.classList.remove('hidden');
         adminResetZone.classList.remove('hidden');
         btnEditRaporPreview.classList.remove('hidden');
         btnCreateArchive.classList.remove('hidden');
@@ -2606,6 +2689,11 @@ service cloud.firestore {
         tabSantri.classList.add('hidden');
         tabMusyrif.classList.add('hidden');
         tabPengaturan.classList.add('hidden');
+        mTabInput?.classList.add('hidden');
+        mTabMonitoring?.classList.remove('hidden');
+        mTabSantri?.classList.add('hidden');
+        mTabMusyrif?.classList.add('hidden');
+        mTabPengaturan?.classList.add('hidden');
         adminResetZone.classList.add('hidden');
         btnEditRaporPreview.classList.add('hidden');
         btnCreateArchive.classList.add('hidden');
@@ -2615,6 +2703,11 @@ service cloud.firestore {
         tabSantri.classList.remove('hidden');
         tabMusyrif.classList.add('hidden');
         tabPengaturan.classList.add('hidden');
+        mTabInput?.classList.remove('hidden');
+        mTabMonitoring?.classList.add('hidden');
+        mTabSantri?.classList.remove('hidden');
+        mTabMusyrif?.classList.add('hidden');
+        mTabPengaturan?.classList.add('hidden');
         adminResetZone.classList.add('hidden');
         btnEditRaporPreview.classList.remove('hidden');
         btnCreateArchive.classList.remove('hidden');
@@ -2633,6 +2726,7 @@ service cloud.firestore {
     }
 
     function logoutUser() {
+      closeMobileSidebar();
       currentUserId = null;
       sessionStorage.removeItem(SESSION_KEY);
       document.getElementById('login-username').value = '';
@@ -2649,8 +2743,41 @@ service cloud.firestore {
     }
 
     // =========================================================================
-    // 11. NAVIGASI TAB & MODAL HELPER
+    // 11. NAVIGASI TAB, MOBILE HAMBURGER SIDEBAR & MODAL HELPER
     // =========================================================================
+    let isMobileSidebarExpanded = false;
+
+    function toggleMobileSidebar() {
+      const sidebar = document.getElementById('mobile-left-sidebar');
+      const backdrop = document.getElementById('mobile-sidebar-backdrop');
+      if (!sidebar || !backdrop) return;
+
+      isMobileSidebarExpanded = !isMobileSidebarExpanded;
+      if (isMobileSidebarExpanded) {
+        sidebar.classList.remove('w-0');
+        sidebar.classList.add('w-72');
+        backdrop.classList.remove('hidden');
+      } else {
+        sidebar.classList.remove('w-72');
+        sidebar.classList.add('w-0');
+        backdrop.classList.add('hidden');
+      }
+      refreshIcons(sidebar);
+    }
+
+    function closeMobileSidebar() {
+      const sidebar = document.getElementById('mobile-left-sidebar');
+      const backdrop = document.getElementById('mobile-sidebar-backdrop');
+      isMobileSidebarExpanded = false;
+      if (sidebar) {
+        sidebar.classList.remove('w-72');
+        sidebar.classList.add('w-0');
+      }
+      if (backdrop) {
+        backdrop.classList.add('hidden');
+      }
+    }
+
     function switchTab(tabId) {
       if (isCurrentUserAdmin2() && ['input-nilai', 'data-santri', 'akun-musyrif', 'pengaturan-master'].includes(tabId)) {
         showToast('Akses dibatasi untuk peran Admin 2 (Monitoring & Kontrol).', 'warning');
@@ -2674,6 +2801,18 @@ service cloud.firestore {
           btn.classList.add('border-transparent', 'text-sky-100');
         }
       });
+
+      document.querySelectorAll('.mobile-nav-tab').forEach(btn => {
+        if (btn.dataset.tab === tabId) {
+          btn.classList.add('bg-amber-400/20', 'text-amber-300', 'border-amber-400/40');
+          btn.classList.remove('text-sky-100', 'border-transparent');
+        } else {
+          btn.classList.remove('bg-amber-400/20', 'text-amber-300', 'border-amber-400/40');
+          btn.classList.add('text-sky-100', 'border-transparent');
+        }
+      });
+
+      closeMobileSidebar();
 
       if (tabId === 'input-nilai') {
         renderMusyrifRemindersBanner();

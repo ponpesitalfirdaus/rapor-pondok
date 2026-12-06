@@ -6,8 +6,8 @@
   <title>E-Rapor Pondok Pesantren Al Firdaus Kemiling Bandar Lampung</title>
 
   <!-- Favicon Resmi Pondok Pesantren Al Firdaus dari Google Drive -->
-  <link id="app-favicon" rel="icon" type="image/png" href="https://drive.google.com/thumbnail?id=1z1BQqdI4lb4OpzbOfntyCjeFA3PacErW&sz=w256" />
-  <link rel="apple-touch-icon" href="https://drive.google.com/thumbnail?id=1z1BQqdI4lb4OpzbOfntyCjeFA3PacErW&sz=w512" />
+  <link id="app-favicon" rel="icon" type="image/png" href="https://lh3.googleusercontent.com/d/1rvowKkR7zfzgOp_cJos0WD9zrreAcc6F" />
+  <link rel="apple-touch-icon" href="https://lh3.googleusercontent.com/d/1rvowKkR7zfzgOp_cJos0WD9zrreAcc6F" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -150,7 +150,7 @@
       <div class="islamic-header-banner text-white p-7 text-center relative border-b-4 border-amber-400">
         <div class="w-24 h-24 mx-auto mb-3 bg-white rounded-full p-1.5 shadow-xl ring-4 ring-amber-400/50 flex items-center justify-center overflow-hidden">
           <img
-            src="https://drive.google.com/thumbnail?id=1z1BQqdI4lb4OpzbOfntyCjeFA3PacErW&sz=w500"
+            src="https://lh3.googleusercontent.com/d/1rvowKkR7zfzgOp_cJos0WD9zrreAcc6F"
             alt="Logo Pondok Pesantren Al Firdaus"
             class="w-full h-full object-contain rounded-full"
             onerror="handleLogoImageError(this)"
@@ -213,7 +213,7 @@
         <div class="flex items-center gap-3">
           <div class="w-11 h-11 bg-white rounded-full p-1 flex items-center justify-center shrink-0 shadow-md ring-2 ring-amber-400 overflow-hidden">
             <img
-              src="https://drive.google.com/thumbnail?id=1z1BQqdI4lb4OpzbOfntyCjeFA3PacErW&sz=w256"
+              src="https://lh3.googleusercontent.com/d/1rvowKkR7zfzgOp_cJos0WD9zrreAcc6F"
               alt="Logo Al Firdaus"
               class="w-full h-full object-contain rounded-full"
               onerror="handleLogoImageError(this)"
@@ -264,6 +264,9 @@
           </button>
           <button onclick="switchTab('data-santri')" data-tab="data-santri" class="nav-tab flex items-center gap-2 px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-sky-100 hover:text-white whitespace-nowrap transition">
             <i data-lucide="users" class="w-4 h-4"></i> Data Santri
+          </button>
+          <button onclick="switchTab('arsip-rapor')" data-tab="arsip-rapor" class="nav-tab flex items-center gap-2 px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-sky-100 hover:text-white whitespace-nowrap transition">
+            <i data-lucide="archive" class="w-4 h-4"></i> Arsip Rapor
           </button>
           <button onclick="switchTab('akun-musyrif')" data-tab="akun-musyrif" id="nav-tab-musyrif" class="nav-tab flex items-center gap-2 px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-sky-100 hover:text-white whitespace-nowrap transition">
             <i data-lucide="shield-check" class="w-4 h-4"></i> Akun Musyrif/ah
@@ -402,53 +405,59 @@
       </section>
 
       <!-- ============================================================== -->
-      <!-- TAB 3: DATA SANTRI                                             -->
+      <!-- TAB BARU: ARSIP NILAI & RAPOR PER TAHUN PELAJARAN              -->
       <!-- ============================================================== -->
-      <section id="tab-data-santri" class="tab-section hidden space-y-5">
-        <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200/90 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div class="flex flex-wrap items-center gap-3">
-            <select id="santri-filter-kelas" onchange="renderSantriTable()" class="bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold outline-none">
-              <option value="ALL">Semua Tingkat Binaan</option>
-            </select>
-            <div class="relative min-w-[220px]">
-              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
-              <input type="text" id="santri-search-box" oninput="renderSantriTable()" placeholder="Cari nama / NIS santri..." class="w-full bg-slate-50 border border-slate-300 rounded-xl pl-9 pr-3 py-2 text-sm outline-none">
+      <section id="tab-arsip-rapor" class="tab-section hidden space-y-5">
+        <!-- Header & Action Bar Arsip -->
+        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200/90 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="w-8 h-8 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center border border-amber-300">
+                <i data-lucide="archive" class="w-4 h-4"></i>
+              </span>
+              <h2 class="text-lg font-extrabold text-[#0b2545]">Arsip Nilai & E-Rapor Per Tahun Pelajaran</h2>
             </div>
+            <p class="text-xs text-slate-500 max-w-2xl">
+              Simpan potret permanen seluruh nilai, deskripsi, kurikulum, dan format rapor pada akhir semester/tahun pelajaran. Data arsip tersimpan aman dan dapat dibuka kembali, dicetak ulang menjadi PDF, atau diunduh ke Excel kapan saja.
+            </p>
           </div>
 
           <div class="flex flex-wrap items-center gap-2">
-            <label class="cursor-pointer flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 px-3.5 py-2 rounded-xl text-sm font-semibold transition">
-              <i data-lucide="upload" class="w-4 h-4"></i> Impor Excel/CSV
-              <input type="file" accept=".xlsx,.xls,.csv" onchange="importSantriFromExcel(event)" class="hidden">
+            <label class="cursor-pointer flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-800 px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition">
+              <i data-lucide="folder-up" class="w-4 h-4 text-[#134074]"></i> Impor File Arsip (.json)
+              <input type="file" accept=".json" onchange="importArchiveJSON(event)" class="hidden">
             </label>
-            <button onclick="downloadTemplateSantriExcel()" class="flex items-center gap-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 px-3 py-2 rounded-xl text-xs font-semibold transition" title="Unduh Template Excel Impor Santri">
-              <i data-lucide="download" class="w-3.5 h-3.5"></i> Template
-            </button>
-            <button onclick="openSantriModal()" class="flex items-center gap-1.5 bg-[#134074] hover:bg-[#0b2545] text-white px-4 py-2 rounded-xl text-sm font-bold shadow-sm transition">
-              <i data-lucide="plus" class="w-4 h-4 text-amber-300"></i> Tambah Santri
+            <button onclick="openCreateArchiveModal()" class="flex items-center gap-2 bg-gradient-to-r from-[#0b2545] via-[#134074] to-[#065f46] hover:opacity-95 text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold shadow-md transition border border-amber-400/40">
+              <i data-lucide="archive-restore" class="w-4 h-4 text-amber-300"></i> Arsipkan Periode Aktif Sekarang
             </button>
           </div>
         </div>
 
-        <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden">
-          <div class="overflow-x-auto">
-            <table class="w-full text-sm text-left">
-              <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 uppercase text-xs">
-                <tr>
-                  <th class="px-4 py-3 w-12">No</th>
-                  <th class="px-4 py-3">NIS</th>
-                  <th class="px-4 py-3">Nama Lengkap Santri</th>
-                  <th class="px-4 py-3">Tingkat</th>
-                  <th class="px-4 py-3">Musyrif / Musyrifah</th>
-                  <th class="px-4 py-3 text-center">Rata-rata & Mutu</th>
-                  <th class="px-4 py-3 text-right">Aksi</th>
-                </tr>
-              </thead>
-              <tbody id="santri-table-body" class="divide-y divide-slate-100">
-                <!-- Diisi via JS -->
-              </tbody>
-            </table>
+        <!-- Filter Arsip Berdasarkan Tahun Pelajaran & Pencarian -->
+        <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200/90 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex flex-wrap items-center gap-3">
+            <div>
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Filter Tahun Pelajaran</label>
+              <select id="archive-filter-tahun" onchange="renderArchiveList()" class="bg-sky-50 border border-sky-300 text-[#0b2545] rounded-xl px-3.5 py-2 text-sm font-bold outline-none">
+                <option value="ALL">Semua Tahun Pelajaran</option>
+              </select>
+            </div>
+            <div class="min-w-[230px]">
+              <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1">Cari Catatan / Semester Arsip</label>
+              <div class="relative">
+                <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
+                <input type="text" id="archive-search-input" oninput="renderArchiveList()" placeholder="Cari tahun, semester, atau nama santri..." class="w-full bg-slate-50 border border-slate-300 rounded-xl pl-9 pr-3 py-2 text-sm outline-none">
+              </div>
+            </div>
           </div>
+          <div class="text-xs text-slate-500 font-semibold" id="archive-total-counter">
+            Total 0 Arsip Tersimpan
+          </div>
+        </div>
+
+        <!-- Daftar Kartu Arsip Tahun Pelajaran -->
+        <div id="archive-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Dirender dinamis via JS -->
         </div>
       </section>
 
@@ -605,6 +614,142 @@
   <!-- ==================================================================== -->
   <!-- MODALS                                                               -->
   <!-- ==================================================================== -->
+
+  <!-- MODAL BUAT ARSIP BARU DARI PERIODE AKTIF -->
+  <div id="modal-create-archive" class="no-print hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-xl max-w-lg w-full p-6 space-y-4 border border-slate-200">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div class="flex items-center gap-2">
+          <span class="w-8 h-8 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center">
+            <i data-lucide="archive" class="w-4 h-4"></i>
+          </span>
+          <h3 class="font-extrabold text-lg text-[#0b2545]">Arsipkan Periode Aktif</h3>
+        </div>
+        <button onclick="closeModal('modal-create-archive')" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+
+      <div class="bg-sky-50 border border-sky-200 rounded-xl p-3.5 text-xs text-[#0b2545] space-y-1">
+        <div class="font-bold">Ringkasan Data yang Akan Diarsipkan:</div>
+        <div id="archive-modal-summary-text">Memuat ringkasan...</div>
+      </div>
+
+      <div class="space-y-3 text-sm">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Tahun Pelajaran *</label>
+            <input type="text" id="archive-form-tahun" class="w-full border border-slate-300 rounded-xl px-3 py-2 font-bold" placeholder="Contoh: 2026-2027">
+          </div>
+          <div>
+            <label class="block font-bold text-slate-700 mb-1">Semester *</label>
+            <input type="text" id="archive-form-semester" class="w-full border border-slate-300 rounded-xl px-3 py-2 font-bold" placeholder="Contoh: Ganjil">
+          </div>
+        </div>
+        <div>
+          <label class="block font-bold text-slate-700 mb-1">Judul / Catatan Keterangan Arsip</label>
+          <input type="text" id="archive-form-note" class="w-full border border-slate-300 rounded-xl px-3 py-2" placeholder="Contoh: Arsip Final Pembagian Rapor Semester Ganjil 2026/2027">
+        </div>
+
+        <div id="archive-reset-option-box" class="bg-amber-50 border border-amber-200 rounded-xl p-3 space-y-2">
+          <label class="flex items-start gap-2.5 cursor-pointer">
+            <input type="checkbox" id="archive-form-clear-scores" class="mt-0.5 rounded text-amber-600">
+            <div class="text-xs">
+              <span class="font-bold text-amber-950 block">Kosongkan nilai & siapkan periode semester baru setelah diarsipkan</span>
+              <span class="text-amber-800">Daftar santri, akun musyrif, dan pengaturan mapel tetap dipertahankan, sementara kolom nilai angka & predikat program dikosongkan untuk semester berikutnya.</span>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+        <button onclick="closeModal('modal-create-archive')" class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100">Batal</button>
+        <button onclick="confirmCreateArchive()" class="px-4 py-2 rounded-xl text-sm font-bold bg-[#065f46] hover:bg-[#047857] text-white flex items-center gap-1.5">
+          <i data-lucide="check-circle-2" class="w-4 h-4"></i> Simpan ke Arsip
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PENINJAU ARSIP LENGKAP (READ-ONLY INSPECTOR + RAPOR A4 + EXCEL/PDF) -->
+  <div id="modal-archive-viewer" class="no-print hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-xs flex items-center justify-center p-2 sm:p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-7xl w-full h-[94vh] flex flex-col overflow-hidden border border-slate-300">
+      <!-- Header Modal Viewer Arsip -->
+      <div class="islamic-header-banner text-white px-5 py-3.5 flex flex-wrap items-center justify-between gap-3 border-b-2 border-amber-400 shrink-0">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-amber-400/20 border border-amber-300/40 flex items-center justify-center text-amber-300">
+            <i data-lucide="folder-open" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <h3 class="font-extrabold text-sm sm:text-base text-white" id="viewer-archive-title">Arsip Tahun Pelajaran 2026-2027</h3>
+              <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-amber-400 text-slate-950">Mode Arsip Permanen</span>
+            </div>
+            <p class="text-xs text-sky-100" id="viewer-archive-subtitle">Diarsipkan pada ...</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button onclick="exportOpenedArchiveExcel()" class="bg-[#065f46] hover:bg-[#047857] text-white text-xs font-bold px-3 py-2 rounded-xl flex items-center gap-1.5 border border-emerald-400/30">
+            <i data-lucide="file-spreadsheet" class="w-3.5 h-3.5"></i> Excel Arsip
+          </button>
+          <button onclick="downloadOpenedArchiveSinglePDF()" class="bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold px-3 py-2 rounded-xl flex items-center gap-1.5">
+            <i data-lucide="file-down" class="w-3.5 h-3.5"></i> PDF Rapor Santri
+          </button>
+          <button onclick="closeModal('modal-archive-viewer')" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white">
+            <i data-lucide="x" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter Bar di Dalam Viewer Arsip -->
+      <div class="bg-slate-100 px-5 py-3 border-b border-slate-200 flex flex-wrap items-center justify-between gap-3 shrink-0">
+        <div class="flex flex-wrap items-center gap-3">
+          <div>
+            <label class="block text-[10px] font-bold uppercase text-slate-500">Tingkat Arsip</label>
+            <select id="viewer-archive-kelas" onchange="onViewerArchiveLevelChange()" class="bg-white border border-slate-300 rounded-xl px-3 py-1.5 text-xs sm:text-sm font-bold text-[#0b2545] outline-none">
+            </select>
+          </div>
+          <div class="min-w-[220px]">
+            <label class="block text-[10px] font-bold uppercase text-slate-500">Pilih Santri</label>
+            <select id="viewer-archive-santri" onchange="renderOpenedArchiveRapor()" class="w-full bg-white border border-sky-300 rounded-xl px-3 py-1.5 text-xs sm:text-sm font-bold text-[#0b2545] outline-none">
+            </select>
+          </div>
+          <div class="flex items-center gap-1 pt-3.5">
+            <button onclick="navigateViewerArchiveSantri(-1)" class="p-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-50" title="Santri Sebelumnya">
+              <i data-lucide="chevron-left" class="w-4 h-4"></i>
+            </button>
+            <button onclick="navigateViewerArchiveSantri(1)" class="p-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-50" title="Santri Berikutnya">
+              <i data-lucide="chevron-right" class="w-4 h-4"></i>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <div class="inline-flex rounded-xl bg-white p-1 border border-slate-300 text-xs font-bold">
+            <button id="viewer-mode-btn-rapor" onclick="switchArchiveViewerMode('rapor')" class="px-3 py-1.5 rounded-lg bg-[#0b2545] text-white transition">
+              Lembar Rapor A4
+            </button>
+            <button id="viewer-mode-btn-leger" onclick="switchArchiveViewerMode('leger')" class="px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition">
+              Tabel Leger Nilai
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Body Konten Viewer Arsip -->
+      <div class="flex-1 overflow-auto bg-slate-200/80 p-4 sm:p-6">
+        <div id="viewer-archive-rapor-pane" class="flex justify-center">
+          <!-- Rapor A4 arsip dirender di sini -->
+        </div>
+        <div id="viewer-archive-leger-pane" class="hidden bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs sm:text-sm text-left border-collapse" id="viewer-archive-leger-table">
+              <!-- Tabel leger arsip dirender di sini -->
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- MODAL TAMBAH / EDIT SANTRI -->
   <div id="modal-santri" class="no-print hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
@@ -846,9 +991,9 @@
     // =========================================================================
     // 1. LOGO GOOGLE DRIVE DENGAN FALLBACK OTOMATIS
     // =========================================================================
-    const GDRIVE_FILE_ID = '1z1BQqdI4lb4OpzbOfntyCjeFA3PacErW';
-    const LOGO_PRIMARY_URL = `https://drive.google.com/thumbnail?id=${GDRIVE_FILE_ID}&sz=w1000`;
-    const LOGO_SECONDARY_URL = `https://lh3.googleusercontent.com/d/${GDRIVE_FILE_ID}`;
+    const GDRIVE_FILE_ID = '1rvowKkR7zfzgOp_cJos0WD9zrreAcc6F';
+    const LOGO_PRIMARY_URL = `https://lh3.googleusercontent.com/d/${GDRIVE_FILE_ID}`;
+    const LOGO_SECONDARY_URL = `https://drive.google.com/thumbnail?id=${GDRIVE_FILE_ID}&sz=w1000`;
     const LOGO_SVG_DATA_URI = "data:image/svg+xml;utf8," + encodeURIComponent(
       `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
         <circle cx="60" cy="60" r="56" fill="#facc15" stroke="#15803d" stroke-width="4"/>
@@ -860,34 +1005,23 @@
     );
 
     function handleLogoImageError(imgEl) {
-      if (!imgEl.dataset.triedFallback1) {
-        imgEl.dataset.triedFallback1 = 'true';
+      if (!imgEl.dataset.fallbackStage) {
+        imgEl.dataset.fallbackStage = '1';
         imgEl.src = LOGO_SECONDARY_URL;
-      } else {
-        imgEl.onerror = null;
+      } else if (imgEl.dataset.fallbackStage === '1') {
+        imgEl.dataset.fallbackStage = '2';
         imgEl.src = LOGO_SVG_DATA_URI;
       }
     }
 
     // =========================================================================
-    // 2. DEFAULT STATE & CATALOG PESANTREN AL FIRDAUS
+    // 2. KONFIGURASI AWAL & DEFAULT STATE
     // =========================================================================
-    const STORAGE_KEY = 'erapor_alfirdaus_kemiling_v4';
-    const SESSION_KEY = 'erapor_alfirdaus_session_v4';
-    const FIREBASE_URL_KEY = 'erapor_alfirdaus_fb_url';
+    const STORAGE_KEY = 'erapor_alfirdaus_kemiling_v3';
+    const SESSION_KEY = 'erapor_alfirdaus_session_v3';
+    const FIREBASE_URL_KEY = 'erapor_alfirdaus_firebase_url';
 
-    const OFFICIAL_SUBJECT_CATALOG = [
-      'Aqidatul Awwam',
-      'Hadits Arba’in',
-      'Fiqih',
-      'Nahwu Sharaf',
-      'Akhlak Lil Banin',
-      'Tajwid',
-      'Mahfudzat',
-      'Muhadatsah'
-    ];
-
-    const OFFICIAL_LEVELS = [
+    const JENJANG_TINGKAT_LIST = [
       '1 (Satu)',
       '2 (Dua)',
       '3 (Tiga)',
@@ -901,13 +1035,23 @@
         arabHeader: 'المعهد الفردوس كيميلينج بندار لمفونج',
         namaPondok: 'PONDOK PESANTREN AL FIRDAUS KEMILING BANDAR LAMPUNG',
         motto: 'Beriman, cerdas, berakhlakul karimah',
-        alamat: 'Jl.Cempaka 165 Kemiling Permai Kecamatan Kemiling Bandar Lampung Kode Pos 35158',
+        alamat: 'Jl. Cempaka 165 Kemiling Permai Kecamatan Kemiling Bandar Lampung Kode Pos 35158',
         semester: 'Ganjil',
         tahunAjaran: '2026-2027',
         tanggalCetak: 'Bandar Lampung, 11 Desember 2026',
         mudir: 'Amiruddin Mushlih, S.Ag., M.Pd.I.',
-        judulBagian2: 'II. PENILAIAN INTRAKURIKULER'
+        judulBagian2: 'II. PENILAIAN PROGRAM KEPESANTRENAN'
       },
+      users: [
+        {
+          id: 'admin_1',
+          role: 'admin',
+          name: 'Administrator Ma\'had',
+          username: 'admin',
+          password: 'password123',
+          assignedLevels: JENJANG_TINGKAT_LIST
+        }
+      ],
       subjects: [
         { id: 'sub_1', name: 'Aqidatul Awwam', kkm: 75 },
         { id: 'sub_2', name: 'Hadits Arba’in', kkm: 75 },
@@ -930,26 +1074,28 @@
         { id: 'prog_1', name: 'Muhadloroh' },
         { id: 'prog_2', name: 'Majlis Pagi & Petang' }
       ],
-      users: [
-        {
-          id: 'usr_admin',
-          username: 'admin',
-          password: 'admin123',
-          name: 'Administrator Ma’had',
-          role: 'admin',
-          assignedLevels: []
-        }
-      ],
       students: [
         {
           id: 'std_1',
           nis: '20260601',
-          nama: 'Ahmad Zaki Al-Mubarok',
+          nama: 'Muhammad Fatih Al-Ayyubi',
           kelas: '6 (Enam)',
-          wali: 'Bapak H. Sulaiman',
-          musyrif: '',
-          scores: { sub_1: 92, sub_2: 88, sub_3: 90, sub_4: 85, sub_5: 94, sub_6: 89, sub_7: 87, sub_8: 91 },
-          programGrades: { prog_1: 'A', prog_2: 'A' },
+          wali: 'Bapak Hendra Wijaya',
+          musyrif: 'Ust. Ahmad Fauzi, S.Pd.',
+          scores: {
+            sub_1: 92,
+            sub_2: 88,
+            sub_3: 90,
+            sub_4: 85,
+            sub_5: 94,
+            sub_6: 91,
+            sub_7: 89,
+            sub_8: 87
+          },
+          programGrades: {
+            prog_1: 'A',
+            prog_2: 'A'
+          },
           programDescriptions: {},
           customCatatan: '',
           isManualCatatan: false,
@@ -958,94 +1104,39 @@
         {
           id: 'std_2',
           nis: '20260602',
-          nama: 'Aisyah Humaira Azzahra',
+          nama: 'Ahmad Zaki Mubarok',
           kelas: '6 (Enam)',
-          wali: 'Bapak Dr. Rahmat Hidayat',
-          musyrif: '',
-          scores: { sub_1: 95, sub_2: 91, sub_3: 93, sub_4: 89, sub_5: 96, sub_6: 92, sub_7: 90, sub_8: 94 },
-          programGrades: { prog_1: 'A', prog_2: 'A' },
-          programDescriptions: {},
-          customCatatan: '',
-          isManualCatatan: false,
-          updatedAt: Date.now()
-        },
-        {
-          id: 'std_3',
-          nis: '20260501',
-          nama: 'Muhammad Rayyan Pratama',
-          kelas: '5 (Lima)',
-          wali: 'Bapak Budi Santoso',
-          musyrif: '',
-          scores: { sub_1: 84, sub_2: 80, sub_3: 82, sub_4: 78, sub_5: 86, sub_6: 83, sub_7: 81, sub_8: 85 },
-          programGrades: { prog_1: 'B', prog_2: 'A' },
-          programDescriptions: {},
-          customCatatan: '',
-          isManualCatatan: false,
-          updatedAt: Date.now()
-        },
-        {
-          id: 'std_4',
-          nis: '20260401',
-          nama: 'Nabila Khairunnisa',
-          kelas: '4 (Empat)',
-          wali: 'Bapak Irwan Setiawan',
-          musyrif: '',
-          scores: { sub_1: 88, sub_2: 82, sub_3: 85, sub_4: 73, sub_5: 89, sub_6: 86, sub_7: 84 },
-          programGrades: { prog_1: 'B', prog_2: 'B' },
-          programDescriptions: {},
-          customCatatan: '',
-          isManualCatatan: false,
-          updatedAt: Date.now()
-        },
-        {
-          id: 'std_5',
-          nis: '20260301',
-          nama: 'Zaid Bin Haritsah',
-          kelas: '3 (Tiga)',
-          wali: 'Bapak Haritsah',
-          musyrif: '',
-          scores: { sub_1: 86, sub_2: 84, sub_3: 85, sub_5: 88, sub_6: 87, sub_7: 83 },
-          programGrades: { prog_1: 'A', prog_2: 'B' },
-          programDescriptions: {},
-          customCatatan: '',
-          isManualCatatan: false,
-          updatedAt: Date.now()
-        },
-        {
-          id: 'std_6',
-          nis: '20260201',
-          nama: 'Fatimah Az-Zahra',
-          kelas: '2 (Dua)',
-          wali: 'Bapak Abdullah',
-          musyrif: '',
-          scores: { sub_1: 90, sub_3: 89, sub_5: 92, sub_6: 90, sub_7: 88 },
-          programGrades: { prog_1: 'A', prog_2: 'A' },
-          programDescriptions: {},
-          customCatatan: '',
-          isManualCatatan: false,
-          updatedAt: Date.now()
-        },
-        {
-          id: 'std_7',
-          nis: '20260101',
-          nama: 'Umar Al-Faruq',
-          kelas: '1 (Satu)',
-          wali: 'Bapak Khattab',
-          musyrif: '',
-          scores: { sub_1: 85, sub_5: 88, sub_6: 86, sub_7: 81 },
-          programGrades: { prog_1: 'B', prog_2: 'A' },
+          wali: 'Bapak Sulaiman',
+          musyrif: 'Ust. Ahmad Fauzi, S.Pd.',
+          scores: {
+            sub_1: 84,
+            sub_2: 80,
+            sub_3: 82,
+            sub_4: 78,
+            sub_5: 86,
+            sub_6: 85,
+            sub_7: 81,
+            sub_8: 79
+          },
+          programGrades: {
+            prog_1: 'B',
+            prog_2: 'A'
+          },
           programDescriptions: {},
           customCatatan: '',
           isManualCatatan: false,
           updatedAt: Date.now()
         }
-      ]
+      ],
+      archives: []
     };
 
     let appState = null;
     let currentUserId = null;
     let firebasePollTimer = null;
     let firebaseDbUrl = localStorage.getItem(FIREBASE_URL_KEY) || '';
+    let currentlyOpenedArchiveId = null;
+    let archiveViewerMode = 'rapor';
 
     // =========================================================================
     // 3. HELPER PREDIKAT & MUTU HURUF (SANGAT BAIK, BAIK, CUKUP, PERLU BIMBINGAN)
@@ -1056,89 +1147,126 @@
         return { letter: '-', label: 'Belum Dinilai', badgeClass: 'bg-slate-100 text-slate-500 border-slate-200' };
       }
       if (val >= 90) {
-        return { letter: 'A', label: 'Sangat Baik', badgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-300' };
-      }
-      if (val >= 80) {
-        return { letter: 'B', label: 'Baik', badgeClass: 'bg-sky-100 text-sky-800 border-sky-300' };
+        return { letter: 'A', label: 'Sangat Baik', badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200' };
       }
       if (val >= kkm) {
-        return { letter: 'C', label: 'Cukup', badgeClass: 'bg-amber-100 text-amber-800 border-amber-300' };
+        return { letter: 'B', label: 'Baik', badgeClass: 'bg-sky-50 text-sky-700 border-sky-200' };
       }
-      return { letter: 'D', label: 'Perlu Bimbingan', badgeClass: 'bg-rose-100 text-rose-800 border-rose-300' };
+      if (val >= 60) {
+        return { letter: 'C', label: 'Cukup', badgeClass: 'bg-amber-50 text-amber-700 border-amber-200' };
+      }
+      return { letter: 'D', label: 'Perlu Bimbingan', badgeClass: 'bg-rose-50 text-rose-700 border-rose-200' };
     }
 
-    function getPredicateFromLetter(letterCode) {
-      const code = (letterCode || '').toUpperCase().trim();
-      if (code === 'A') return { letter: 'A', label: 'Sangat Baik', badgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-300' };
-      if (code === 'B') return { letter: 'B', label: 'Baik', badgeClass: 'bg-sky-100 text-sky-800 border-sky-300' };
-      if (code === 'C') return { letter: 'C', label: 'Cukup', badgeClass: 'bg-amber-100 text-amber-800 border-amber-300' };
-      if (code === 'D') return { letter: 'D', label: 'Perlu Bimbingan', badgeClass: 'bg-rose-100 text-rose-800 border-rose-300' };
-      return { letter: '-', label: 'Belum Dinilai', badgeClass: 'bg-slate-100 text-slate-500 border-slate-200' };
+    function getPredicateFromLetter(letter) {
+      const clean = (letter || '').toUpperCase().trim();
+      if (clean === 'A') return { letter: 'A', label: 'Sangat Baik' };
+      if (clean === 'B') return { letter: 'B', label: 'Baik' };
+      if (clean === 'C') return { letter: 'C', label: 'Cukup' };
+      if (clean === 'D') return { letter: 'D', label: 'Perlu Bimbingan' };
+      return { letter: '-', label: 'Baik' };
     }
 
     // =========================================================================
-    // 4. INITIALIZATION & STORAGE ENGINE
+    // 4. GENERATOR DESKRIPSI OTOMATIS (KUALITAS & KUANTITAS)
+    // =========================================================================
+    function generateProgramDescription(student, prog) {
+      const grade = (student.programGrades && student.programGrades[prog.id]) || 'B';
+      const pred = getPredicateFromLetter(grade);
+      const firstName = student.nama.split(' ').slice(0, 2).join(' ');
+      return `Alhamdulillah Ananda ${firstName} menunjukkan capaian ${pred.label} (${pred.letter}) dan keaktifan dalam program ${prog.name}.`;
+    }
+
+    function generateCatatanWali(student) {
+      const checkedIds = (appState.levelSubjects && appState.levelSubjects[student.kelas]) || [];
+      const activeSubs = appState.subjects.filter(s => checkedIds.includes(s.id));
+      const firstName = student.nama.split(' ').slice(0, 2).join(' ');
+
+      let total = 0;
+      let count = 0;
+      let passedCount = 0;
+      let bestSub = null;
+      let bestScore = -1;
+
+      activeSubs.forEach(sub => {
+        const val = parseFloat(student.scores[sub.id]);
+        if (!isNaN(val)) {
+          total += val;
+          count++;
+          if (val >= sub.kkm) passedCount++;
+          if (val > bestScore) {
+            bestScore = val;
+            bestSub = sub.name;
+          }
+        }
+      });
+
+      if (count === 0) {
+        return `Alhamdulillah Ananda ${firstName} telah mengikuti kegiatan belajar mengajar di Pondok Pesantren Al Firdaus dengan baik. Mohon doa dan dukungan orang tua/wali santri agar senantiasa istiqomah dalam menuntut ilmu dan beribadah.`;
+      }
+
+      const avg = total / count;
+      const overallPred = getPredicateFromNumeric(avg, 75);
+      const highlightText = bestSub ? `, dengan pencapaian kualitas tertinggi pada mata pelajaran ${bestSub} (${bestScore})` : '';
+
+      return `Alhamdulillah Ananda ${firstName} telah menjalani proses KBM pada Semester ${appState.settings.semester} dengan capaian kualitatif ${overallPred.label} (rata-rata ${avg.toFixed(1)}) serta ketuntasan kuantitatif ${passedCount} dari ${count} mata pelajaran melampaui KKM${highlightText}. Mohon kerjasama Bapak/Ibu wali santri untuk senantiasa memotivasi dan membimbing Ananda agar semakin istiqomah dalam melaksanakan ibadah serta muroja'ah ilmu.`;
+    }
+
+    // =========================================================================
+    // 5. INISIALISASI, PENYIMPANAN & MANAJEMEN SESI LOGIN
     // =========================================================================
     function initApp() {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-        try {
-          appState = JSON.parse(saved);
-        } catch (e) {
-          appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
-        }
-      } else {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        appState = raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(DEFAULT_STATE));
+      } catch (e) {
         appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
       }
 
-      if (!appState.levelSubjects) {
-        appState.levelSubjects = JSON.parse(JSON.stringify(DEFAULT_STATE.levelSubjects));
-      }
-      OFFICIAL_LEVELS.forEach(lvl => {
-        if (!Array.isArray(appState.levelSubjects[lvl])) {
-          appState.levelSubjects[lvl] = appState.subjects.map(s => s.id);
-        }
-      });
       if (!Array.isArray(appState.users) || appState.users.length === 0) {
         appState.users = JSON.parse(JSON.stringify(DEFAULT_STATE.users));
+      }
+      if (!Array.isArray(appState.archives)) {
+        appState.archives = [];
       }
 
       // Generate deskripsi awal jika kosong
       appState.students.forEach(std => {
-        if (!std.programDescriptions) std.programDescriptions = {};
         appState.programs.forEach(prog => {
+          if (!std.programDescriptions) std.programDescriptions = {};
           if (!std.programDescriptions[prog.id]) {
             std.programDescriptions[prog.id] = generateProgramDescription(std, prog);
           }
         });
         if (!std.customCatatan) {
           std.customCatatan = generateCatatanWali(std);
-          std.isManualCatatan = false;
         }
       });
 
-      saveState(false);
-      updateHeaderInfo();
+      const savedSession = sessionStorage.getItem(SESSION_KEY);
+      if (savedSession && appState.users.some(u => u.id === savedSession)) {
+        currentUserId = savedSession;
+        enterAppShell();
+      } else {
+        document.getElementById('login-modal').classList.remove('hidden');
+        document.getElementById('app-shell').classList.add('hidden');
+      }
 
       if (firebaseDbUrl) {
         document.getElementById('firebase-db-url-input').value = firebaseDbUrl;
         startFirebaseSync(firebaseDbUrl);
       }
 
-      const savedSessionUserId = sessionStorage.getItem(SESSION_KEY);
-      if (savedSessionUserId && appState.users.some(u => u.id === savedSessionUserId)) {
-        completeUserLogin(savedSessionUserId, false);
-      } else {
-        document.getElementById('login-modal').classList.remove('hidden');
-        document.getElementById('app-shell').classList.add('hidden');
-      }
-
       lucide.createIcons();
     }
 
-    function saveState(pushCloud = true) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
-      if (pushCloud && firebaseDbUrl) {
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {
+        console.warn('Gagal menyimpan ke localStorage:', e);
+      }
+      if (firebaseDbUrl) {
         pushStateToFirebase();
       }
     }
@@ -1148,293 +1276,135 @@
       const toast = document.createElement('div');
       const colors = {
         success: 'bg-[#065f46] text-white border-emerald-400',
-        info: 'bg-[#0b2545] text-white border-sky-400',
+        error: 'bg-rose-700 text-white border-rose-400',
         warning: 'bg-amber-600 text-white border-amber-300',
-        error: 'bg-rose-700 text-white border-rose-400'
+        info: 'bg-[#134074] text-white border-sky-400'
       };
-      toast.className = `${colors[type] || colors.info} border px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all duration-300`;
-      toast.innerHTML = `<span>${message}</span>`;
+      toast.className = `${colors[type] || colors.success} border px-4 py-3 rounded-xl shadow-lg text-xs sm:text-sm font-semibold flex items-center gap-2 transition-all duration-300`;
+      toast.innerHTML = `<i data-lucide="info" class="w-4 h-4 shrink-0"></i><span>${message}</span>`;
       container.appendChild(toast);
+      lucide.createIcons();
       setTimeout(() => {
         toast.style.opacity = '0';
         setTimeout(() => toast.remove(), 300);
       }, 3200);
     }
 
-    // =========================================================================
-    // 5. STATISTIK KUALITAS/KUANTITAS & GENERATOR DESKRIPSI OTOMATIS
-    // =========================================================================
-    function getActiveSubjectsForLevel(kelasName) {
-      const checkedIds = appState.levelSubjects[kelasName] || [];
-      return appState.subjects.filter(sub => checkedIds.includes(sub.id));
-    }
-
-    function getClassAverages(kelasName) {
-      const classStudents = appState.students.filter(s => s.kelas === kelasName);
-      const activeSubs = getActiveSubjectsForLevel(kelasName);
-      const averages = {};
-      activeSubs.forEach(sub => {
-        let sum = 0;
-        let count = 0;
-        classStudents.forEach(std => {
-          const val = parseFloat(std.scores[sub.id]);
-          if (!isNaN(val)) {
-            sum += val;
-            count++;
-          }
-        });
-        averages[sub.id] = count > 0 ? (sum / count) : null;
-      });
-      return averages;
-    }
-
-    function getStudentStats(student) {
-      const activeSubs = getActiveSubjectsForLevel(student.kelas);
-      let total = 0;
-      let count = 0;
-      let tuntasCount = 0;
-      let highestSub = null;
-      let highestScore = -1;
-      let lowestSub = null;
-      let lowestScore = 101;
-      let belowKkmList = [];
-
-      activeSubs.forEach(sub => {
-        const val = parseFloat(student.scores[sub.id]);
-        const kkm = parseFloat(sub.kkm) || 75;
-        if (!isNaN(val)) {
-          total += val;
-          count++;
-          if (val >= kkm) {
-            tuntasCount++;
-          } else {
-            belowKkmList.push(`${sub.name} (${val})`);
-          }
-          if (val > highestScore) {
-            highestScore = val;
-            highestSub = sub.name;
-          }
-          if (val < lowestScore) {
-            lowestScore = val;
-            lowestSub = sub.name;
-          }
-        }
-      });
-
-      const average = count > 0 ? (total / count) : 0;
-      const overallPredicate = count > 0
-        ? getPredicateFromNumeric(average, 75)
-        : { letter: '-', label: 'Belum Dinilai', badgeClass: 'bg-slate-100 text-slate-500 border-slate-200' };
-
-      const highestPredicate = highestScore >= 0 ? getPredicateFromNumeric(highestScore, 75) : null;
-
-      return {
-        total,
-        count,
-        totalSubjects: activeSubs.length,
-        tuntasCount,
-        average,
-        overallPredicate,
-        highestSub,
-        highestScore,
-        highestPredicate,
-        lowestSub,
-        lowestScore,
-        belowKkmList
-      };
-    }
-
-    // Deskripsi Otomatis Bagian II (Program Muhadloroh, Majlis Pagi & Petang, dll.) berdasarkan Mutu Huruf
-    function generateProgramDescription(student, program) {
-      const grade = (student.programGrades[program.id] || '').toUpperCase().trim();
-      const namaPendek = student.nama.split(' ').slice(0, 2).join(' ');
-      const progLabel = program.name;
-
-      if (!grade) {
-        return `Alhamdulillah Ananda ${namaPendek} mengikuti kegiatan program ${progLabel} dengan tertib.`;
-      }
-      if (grade === 'A') {
-        return `Alhamdulillah Ananda ${namaPendek} menunjukkan capaian Sangat Baik (A) dengan keaktifan, kelancaran, dan kedisiplinan yang menonjol dalam program ${progLabel}.`;
-      }
-      if (grade === 'B') {
-        return `Alhamdulillah Ananda ${namaPendek} menunjukkan capaian Baik (B) serta konsisten mengikuti seluruh rangkaian program ${progLabel}.`;
-      }
-      if (grade === 'C') {
-        return `Alhamdulillah Ananda ${namaPendek} menunjukkan capaian Cukup (C) dalam program ${progLabel} dan perlu terus ditingkatkan keberanian serta kedisiplinannya.`;
-      }
-      return `Ananda ${namaPendek} mendapatkan predikat Perlu Bimbingan (D) dalam program ${progLabel} sehingga memerlukan motivasi dan pendampingan lebih lanjut.`;
-    }
-
-    // Deskripsi Otomatis Kesimpulan Kualitas & Kuantitas (Catatan untuk Wali Santri)
-    function generateCatatanWali(student) {
-      const stats = getStudentStats(student);
-      const namaPendek = student.nama.split(' ').slice(0, 2).join(' ');
-      const semText = appState.settings.semester.toLowerCase() === 'ganjil' ? '1 (Ganjil)' : '2 (Genap)';
-
-      const mutuLabel = stats.count > 0 ? stats.overallPredicate.label : 'Baik';
-      const mutuLetter = stats.count > 0 ? stats.overallPredicate.letter : '-';
-
-      let ringkasanKuantitasKualitas = '';
-      if (stats.count > 0) {
-        const avgFormatted = stats.average.toFixed(1).replace('.', ',');
-        ringkasanKuantitasKualitas = ` dengan predikat mutu ${mutuLabel} (${mutuLetter}) — meraih jumlah nilai ${stats.total} dan rata-rata ${avgFormatted}, serta tuntas KKM pada ${stats.tuntasCount} dari ${stats.count} mata pelajaran`;
-
-        if (stats.highestSub && stats.highestPredicate) {
-          ringkasanKuantitasKualitas += `. Kualitas capaian paling menonjol terlihat pada bidang ${stats.highestSub} (${stats.highestScore} / ${stats.highestPredicate.label})`;
-        }
-        if (stats.belowKkmList.length > 0) {
-          ringkasanKuantitasKualitas += `, sementara penguatan dan muraja'ah lebih lanjut diperlukan pada mata pelajaran ${stats.belowKkmList.join(', ')}`;
-        }
-      }
-
-      // Ringkasan Predikat Program Kepesantrenan
-      const programSummaryParts = [];
-      appState.programs.forEach(prog => {
-        const g = (student.programGrades[prog.id] || '').toUpperCase().trim();
-        if (g) {
-          const predObj = getPredicateFromLetter(g);
-          programSummaryParts.push(`${prog.name}: ${predObj.label} (${predObj.letter})`);
-        }
-      });
-
-      let infoProgram = '';
-      if (programSummaryParts.length > 0) {
-        infoProgram = `. Pada pembinaan karakter kepesantrenan, Ananda memperoleh predikat ${programSummaryParts.join(' dan ')}`;
-      }
-
-      return `Alhamdulillah Ananda ${namaPendek} telah menjalani proses KBM di semester ${semText}${ringkasanKuantitasKualitas}${infoProgram}. Mohon kerjasamanya bapak/ibu wali santri untuk senantiasa memotivasi dan membimbing ananda agar semakin istiqomah dalam melaksanakan ibadah.`;
-    }
-
-    // =========================================================================
-    // 6. SISTEM AUTHENTICATION (LOGIN USERNAME & PASSWORD + HAK AKSES)
-    // =========================================================================
     function getCurrentUser() {
       return appState.users.find(u => u.id === currentUserId) || appState.users[0];
     }
 
     function isCurrentUserAdmin() {
-      const user = getCurrentUser();
-      return user && user.role === 'admin';
+      const u = getCurrentUser();
+      return u && u.role === 'admin';
     }
 
     function getAccessibleLevelsForCurrentUser() {
-      const user = getCurrentUser();
-      if (!user || user.role === 'admin' || !user.assignedLevels || user.assignedLevels.length === 0) {
-        return [...OFFICIAL_LEVELS];
-      }
-      return OFFICIAL_LEVELS.filter(lvl => user.assignedLevels.includes(lvl));
+      const u = getCurrentUser();
+      if (!u || u.role === 'admin') return JENJANG_TINGKAT_LIST;
+      return Array.isArray(u.assignedLevels) && u.assignedLevels.length > 0
+        ? u.assignedLevels
+        : JENJANG_TINGKAT_LIST;
+    }
+
+    function fillDemoAdminLogin() {
+      const admin = appState.users.find(u => u.role === 'admin') || appState.users[0];
+      document.getElementById('login-username').value = admin.username;
+      document.getElementById('login-password').value = admin.password;
+      showToast('Akun Admin diisikan otomatis. Klik Masuk!', 'info');
     }
 
     function togglePasswordVisibility() {
-      const input = document.getElementById('login-password');
+      const passInput = document.getElementById('login-password');
       const icon = document.getElementById('login-eye-icon');
-      if (input.type === 'password') {
-        input.type = 'text';
+      if (passInput.type === 'password') {
+        passInput.type = 'text';
         icon.setAttribute('data-lucide', 'eye-off');
       } else {
-        input.type = 'password';
+        passInput.type = 'password';
         icon.setAttribute('data-lucide', 'eye');
       }
       lucide.createIcons();
     }
 
-    function fillDemoAdminLogin() {
-      const adminUser = appState.users.find(u => u.role === 'admin') || appState.users[0];
-      document.getElementById('login-username').value = adminUser.username;
-      document.getElementById('login-password').value = adminUser.password;
-      document.getElementById('login-error-box').classList.add('hidden');
-    }
-
     function handleLoginSubmit(event) {
       event.preventDefault();
       const uname = document.getElementById('login-username').value.trim();
-      const pass = document.getElementById('login-password').value;
+      const pwd = document.getElementById('login-password').value;
       const errBox = document.getElementById('login-error-box');
-      const errText = document.getElementById('login-error-text');
 
-      const matched = appState.users.find(
-        u => u.username.toLowerCase() === uname.toLowerCase() && u.password === pass
-      );
-
+      const matched = appState.users.find(u => u.username === uname && u.password === pwd);
       if (!matched) {
-        errText.textContent = 'Username atau password tidak sesuai. Periksa kembali akun Anda.';
         errBox.classList.remove('hidden');
+        document.getElementById('login-error-text').textContent = 'Username atau kata sandi tidak cocok.';
         return;
       }
 
       errBox.classList.add('hidden');
-      completeUserLogin(matched.id, true);
-    }
-
-    function completeUserLogin(userId, showWelcomeToast = true) {
-      currentUserId = userId;
-      sessionStorage.setItem(SESSION_KEY, userId);
-      const user = getCurrentUser();
-
-      document.getElementById('active-user-name').textContent = user.name;
-      document.getElementById('active-user-avatar').textContent = user.name.charAt(0).toUpperCase();
-
-      const tabMusyrif = document.getElementById('nav-tab-musyrif');
-      const resetZone = document.getElementById('admin-reset-zone');
-
-      if (user.role === 'admin') {
-        document.getElementById('active-user-role').textContent = 'Admin Utama (Kontrol Penuh)';
-        tabMusyrif.classList.remove('hidden');
-        if (resetZone) resetZone.classList.remove('hidden');
-      } else {
-        const binaan = (user.assignedLevels && user.assignedLevels.length > 0)
-          ? `Musyrif/ah Tingkat ${user.assignedLevels.join(', ')}`
-          : 'Musyrif / Musyrifah';
-        document.getElementById('active-user-role').textContent = binaan;
-        tabMusyrif.classList.add('hidden');
-        if (resetZone) resetZone.classList.hidden = true;
-        if (resetZone) resetZone.classList.add('hidden');
-      }
-
-      document.getElementById('login-modal').classList.add('hidden');
-      document.getElementById('app-shell').classList.remove('hidden');
-
-      populateClassFilters();
-      switchTab('input-nilai');
-
-      if (showWelcomeToast) {
-        showToast(`Assalamu'alaikum, ${user.name}!`);
-      }
-      lucide.createIcons();
+      currentUserId = matched.id;
+      sessionStorage.setItem(SESSION_KEY, currentUserId);
+      enterAppShell();
+      showToast(`Ahlan wa Sahlan, ${matched.name}!`);
     }
 
     function logoutUser() {
       currentUserId = null;
       sessionStorage.removeItem(SESSION_KEY);
-      document.getElementById('login-username').value = '';
-      document.getElementById('login-password').value = '';
-      document.getElementById('login-error-box').classList.add('hidden');
       document.getElementById('app-shell').classList.add('hidden');
       document.getElementById('login-modal').classList.remove('hidden');
-      lucide.createIcons();
+      document.getElementById('login-password').value = '';
     }
 
-    // =========================================================================
-    // 7. NAVIGATION & UI HELPERS
-    // =========================================================================
-    function switchTab(tabId) {
-      if (tabId === 'akun-musyrif' && !isCurrentUserAdmin()) {
-        showToast('Menu Akun Musyrif/ah hanya dapat diakses oleh Admin.', 'warning');
-        return;
+    function enterAppShell() {
+      const user = getCurrentUser();
+      document.getElementById('login-modal').classList.add('hidden');
+      document.getElementById('app-shell').classList.remove('hidden');
+
+      document.getElementById('active-user-name').textContent = user.name;
+      document.getElementById('active-user-role').textContent = user.role === 'admin' ? 'Admin Utama' : 'Musyrif / Musyrifah';
+      document.getElementById('active-user-avatar').textContent = user.name.charAt(0).toUpperCase();
+
+      const tabMusyrif = document.getElementById('nav-tab-musyrif');
+      const tabPengaturan = document.getElementById('nav-tab-pengaturan');
+      const adminResetZone = document.getElementById('admin-reset-zone');
+
+      if (user.role === 'admin') {
+        tabMusyrif.classList.remove('hidden');
+        tabPengaturan.classList.remove('hidden');
+        adminResetZone.classList.remove('hidden');
+      } else {
+        tabMusyrif.classList.add('hidden');
+        tabPengaturan.classList.add('hidden');
+        adminResetZone.classList.add('hidden');
       }
 
-      document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
-      document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+      updateHeaderInfo();
+      populateClassFilters();
+      renderQuickLevelChecklist();
+      renderGradeGrid();
+      switchTab('input-nilai');
+    }
 
+    function updateHeaderInfo() {
+      document.getElementById('header-semester-info').textContent =
+        `Semester ${appState.settings.semester} • TA ${appState.settings.tahunAjaran}`;
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-section').forEach(el => el.classList.add('hidden'));
       document.querySelectorAll('.nav-tab').forEach(btn => {
-        if (btn.dataset.tab === tabId) {
-          btn.classList.add('border-amber-400', 'text-amber-300');
-          btn.classList.remove('border-transparent', 'text-sky-100');
-        } else {
-          btn.classList.remove('border-amber-400', 'text-amber-300');
-          btn.classList.add('border-transparent', 'text-sky-100');
-        }
+        btn.classList.remove('active-tab', 'border-amber-400', 'text-amber-300');
+        btn.classList.add('border-transparent', 'text-sky-100');
       });
+
+      const targetSection = document.getElementById(`tab-${tabId}`);
+      if (targetSection) targetSection.classList.remove('hidden');
+
+      const activeBtn = document.querySelector(`.nav-tab[data-tab="${tabId}"]`);
+      if (activeBtn) {
+        activeBtn.classList.add('active-tab', 'border-amber-400', 'text-amber-300');
+        activeBtn.classList.remove('border-transparent', 'text-sky-100');
+      }
 
       if (tabId === 'input-nilai') {
         renderQuickLevelChecklist();
@@ -1445,6 +1415,7 @@
         renderRaporPreview();
       }
       if (tabId === 'data-santri') renderSantriTable();
+      if (tabId === 'arsip-rapor') renderArchiveTab();
       if (tabId === 'akun-musyrif') renderMusyrifTable();
       if (tabId === 'pengaturan-master') renderSettingsTab();
       lucide.createIcons();
@@ -1459,104 +1430,28 @@
       document.getElementById(id).classList.add('hidden');
     }
 
-    function normalizeOfficialLevel(rawLevel) {
-      if (!rawLevel) return '6 (Enam)';
-      const str = String(rawLevel).trim();
-      if (OFFICIAL_LEVELS.includes(str)) return str;
-      const numMatch = str.match(/[1-6]/);
-      if (numMatch) {
-        return OFFICIAL_LEVELS[parseInt(numMatch[0], 10) - 1];
-      }
-      return str;
-    }
-
+    // =========================================================================
+    // 6. FILTER TINGKAT & CHECKLIST MATA PELAJARAN PER TINGKAT
+    // =========================================================================
     function populateClassFilters() {
-      const classes = getAccessibleLevelsForCurrentUser();
-      const inputFilter = document.getElementById('filter-kelas-input');
-      const previewFilter = document.getElementById('preview-kelas-select');
-      const santriFilter = document.getElementById('santri-filter-kelas');
+      const levels = getAccessibleLevelsForCurrentUser();
+      const inputSelect = document.getElementById('filter-kelas-input');
+      const previewSelect = document.getElementById('preview-kelas-select');
+      const formSantriSelect = document.getElementById('form-santri-kelas');
 
-      const prevInputVal = inputFilter.value;
-      const prevPreviewVal = previewFilter.value;
+      const optionsHtml = levels.map(lvl => `<option value="${lvl}">Tingkat ${lvl}</option>`).join('');
+      const prevInput = inputSelect.value;
+      const prevPreview = previewSelect.value;
 
-      inputFilter.innerHTML = classes.map(c => `<option value="${c}">Tingkat ${c}</option>`).join('');
-      previewFilter.innerHTML = classes.map(c => `<option value="${c}">Tingkat ${c}</option>`).join('');
-      santriFilter.innerHTML = `<option value="ALL">Semua Tingkat Binaan</option>` +
-        classes.map(c => `<option value="${c}">Tingkat ${c}</option>`).join('');
+      inputSelect.innerHTML = optionsHtml;
+      previewSelect.innerHTML = optionsHtml;
+      if (formSantriSelect) {
+        formSantriSelect.innerHTML = JENJANG_TINGKAT_LIST.map(lvl => `<option value="${lvl}">${lvl}</option>`).join('');
+      }
 
-      const defaultLvl = classes.includes('6 (Enam)') ? '6 (Enam)' : classes[0];
-      inputFilter.value = classes.includes(prevInputVal) ? prevInputVal : defaultLvl;
-      previewFilter.value = classes.includes(prevPreviewVal) ? prevPreviewVal : defaultLvl;
-    }
-
-    function updateHeaderInfo() {
-      document.getElementById('header-semester-info').textContent =
-        `Semester ${appState.settings.semester} • TA ${appState.settings.tahunAjaran}`;
-    }
-
-    // =========================================================================
-    // 8. TAB 1: CHECKLIST MAPEL, KARTU STATISTIK & SPREADSHEET INPUT NILAI
-    // =========================================================================
-    function renderLevelSummaryCards(kelas) {
-      const students = appState.students.filter(s => s.kelas === kelas);
-      const activeSubs = getActiveSubjectsForLevel(kelas);
-      let sumAvg = 0;
-      let countAvg = 0;
-      let countSangatBaik = 0;
-
-      students.forEach(s => {
-        const st = getStudentStats(s);
-        if (st.count > 0) {
-          sumAvg += st.average;
-          countAvg++;
-          if (st.overallPredicate.letter === 'A') countSangatBaik++;
-        }
-      });
-
-      const classMean = countAvg > 0 ? (sumAvg / countAvg).toFixed(1) : '-';
-      const classPred = countAvg > 0 ? getPredicateFromNumeric(parseFloat(classMean), 75) : { letter: '-', label: 'Belum Ada Nilai' };
-
-      document.getElementById('level-summary-cards').innerHTML = `
-        <div class="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-xs flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-sky-100 text-[#134074] flex items-center justify-center shrink-0">
-            <i data-lucide="users" class="w-5 h-5"></i>
-          </div>
-          <div>
-            <div class="text-[11px] font-bold uppercase text-slate-400">Santri Tingkat ${kelas.split(' ')[0]}</div>
-            <div class="text-lg font-extrabold text-slate-800">${students.length} <span class="text-xs font-medium text-slate-500">Santri</span></div>
-          </div>
-        </div>
-
-        <div class="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-xs flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-emerald-100 text-[#065f46] flex items-center justify-center shrink-0">
-            <i data-lucide="book-open-check" class="w-5 h-5"></i>
-          </div>
-          <div>
-            <div class="text-[11px] font-bold uppercase text-slate-400">Mapel Aktif</div>
-            <div class="text-lg font-extrabold text-slate-800">${activeSubs.length} <span class="text-xs font-medium text-slate-500">Mata Pelajaran</span></div>
-          </div>
-        </div>
-
-        <div class="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-xs flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
-            <i data-lucide="bar-chart-3" class="w-5 h-5"></i>
-          </div>
-          <div>
-            <div class="text-[11px] font-bold uppercase text-slate-400">Rata-rata Tingkat</div>
-            <div class="text-lg font-extrabold text-slate-800">${classMean} <span class="text-xs font-semibold text-amber-700">(${classPred.label})</span></div>
-          </div>
-        </div>
-
-        <div class="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-xs flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0">
-            <i data-lucide="award" class="w-5 h-5"></i>
-          </div>
-          <div>
-            <div class="text-[11px] font-bold uppercase text-slate-400">Predikat Sangat Baik (A)</div>
-            <div class="text-lg font-extrabold text-slate-800">${countSangatBaik} <span class="text-xs font-medium text-slate-500">Santri</span></div>
-          </div>
-        </div>
-      `;
+      const defaultLvl = levels.includes('6 (Enam)') ? '6 (Enam)' : levels[0];
+      inputSelect.value = levels.includes(prevInput) ? prevInput : defaultLvl;
+      previewSelect.value = levels.includes(prevPreview) ? prevPreview : defaultLvl;
     }
 
     function onInputLevelChange() {
@@ -1565,207 +1460,211 @@
     }
 
     function renderQuickLevelChecklist() {
-      const kelas = document.getElementById('filter-kelas-input').value || getAccessibleLevelsForCurrentUser()[0];
-      document.getElementById('checklist-banner-level').textContent = `Tingkat ${kelas}`;
-      const checkedIds = appState.levelSubjects[kelas] || [];
+      const level = document.getElementById('filter-kelas-input').value;
+      document.getElementById('checklist-banner-level').textContent = `Tingkat ${level}`;
       const container = document.getElementById('quick-level-subject-checklist');
+      const checkedIds = (appState.levelSubjects && appState.levelSubjects[level]) || [];
 
       container.innerHTML = appState.subjects.map(sub => {
         const isChecked = checkedIds.includes(sub.id);
         return `
-          <label class="cursor-pointer flex items-center gap-2.5 p-2.5 rounded-xl border transition select-none ${isChecked ? 'bg-sky-50/90 border-sky-400 text-[#0b2545] font-bold shadow-2xs' : 'bg-slate-50 border-slate-200 text-slate-500 hover:bg-slate-100'}">
-            <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleSubjectForLevel('${kelas}', '${sub.id}', this.checked)" class="w-4 h-4 rounded text-sky-700 focus:ring-sky-600">
-            <span class="text-xs sm:text-sm truncate">${sub.name}</span>
+          <label class="flex items-center gap-2 p-2.5 rounded-xl border cursor-pointer transition text-xs font-bold ${isChecked ? 'bg-sky-50 border-sky-400 text-[#0b2545]' : 'bg-slate-50 border-slate-200 text-slate-500 hover:bg-slate-100'}">
+            <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleSubjectForLevel('${level}', '${sub.id}', this.checked)" class="rounded text-sky-700 w-4 h-4">
+            <span class="truncate">${sub.name}</span>
           </label>
         `;
       }).join('');
     }
 
-    function toggleSubjectForLevel(kelas, subjectId, isChecked) {
-      if (!Array.isArray(appState.levelSubjects[kelas])) {
-        appState.levelSubjects[kelas] = [];
-      }
-      if (isChecked) {
-        if (!appState.levelSubjects[kelas].includes(subjectId)) {
-          appState.levelSubjects[kelas].push(subjectId);
+    function toggleSubjectForLevel(level, subId, checked) {
+      if (!appState.levelSubjects[level]) appState.levelSubjects[level] = [];
+      if (checked) {
+        if (!appState.levelSubjects[level].includes(subId)) {
+          appState.levelSubjects[level].push(subId);
         }
       } else {
-        appState.levelSubjects[kelas] = appState.levelSubjects[kelas].filter(id => id !== subjectId);
+        appState.levelSubjects[level] = appState.levelSubjects[level].filter(id => id !== subId);
       }
-
-      appState.students.filter(s => s.kelas === kelas).forEach(std => {
-        if (!std.isManualCatatan) {
-          std.customCatatan = generateCatatanWali(std);
-        }
-      });
-
       saveState();
       renderQuickLevelChecklist();
       renderGradeGrid();
-      if (document.getElementById('settings-curriculum-level').value === kelas) {
-        renderSettingsTab();
-      }
     }
 
     function toggleAllSubjectsForCurrentLevel(selectAll) {
-      const kelas = document.getElementById('filter-kelas-input').value;
-      appState.levelSubjects[kelas] = selectAll ? appState.subjects.map(s => s.id) : [];
-
-      appState.students.filter(s => s.kelas === kelas).forEach(std => {
-        if (!std.isManualCatatan) {
-          std.customCatatan = generateCatatanWali(std);
-        }
-      });
-
+      const level = document.getElementById('filter-kelas-input').value;
+      appState.levelSubjects[level] = selectAll ? appState.subjects.map(s => s.id) : [];
       saveState();
       renderQuickLevelChecklist();
       renderGradeGrid();
-      showToast(selectAll ? `Semua mapel diaktifkan untuk Tingkat ${kelas}` : `Checklist mapel Tingkat ${kelas} dikosongkan`, 'info');
     }
 
+    // =========================================================================
+    // 7. TABEL INPUT NILAI SPREADSHEET & STATISTIK
+    // =========================================================================
     function renderGradeGrid() {
-      const kelas = document.getElementById('filter-kelas-input').value || getAccessibleLevelsForCurrentUser()[0];
-      const query = document.getElementById('search-santri-input').value.toLowerCase();
+      const level = document.getElementById('filter-kelas-input').value;
+      const query = document.getElementById('search-santri-input').value.toLowerCase().trim();
+      const checkedIds = (appState.levelSubjects && appState.levelSubjects[level]) || [];
+      const activeSubs = appState.subjects.filter(s => checkedIds.includes(s.id));
 
-      renderLevelSummaryCards(kelas);
-
-      const visibleSubjects = getActiveSubjectsForLevel(kelas);
-      const visiblePrograms = appState.programs;
-
-      const students = appState.students.filter(s =>
-        s.kelas === kelas && s.nama.toLowerCase().includes(query)
+      const allStudentsInLevel = appState.students.filter(s => s.kelas === level);
+      const filteredStudents = allStudentsInLevel.filter(s =>
+        s.nama.toLowerCase().includes(query) || (s.nis && s.nis.toLowerCase().includes(query))
       );
 
-      const classAvgs = getClassAverages(kelas);
-      const table = document.getElementById('grade-grid-table');
+      // Update Summary Cards
+      let sumAvg = 0, countGraded = 0, totalTuntas = 0, totalChecks = 0;
+      allStudentsInLevel.forEach(std => {
+        let sSum = 0, sCount = 0;
+        activeSubs.forEach(sub => {
+          const val = parseFloat(std.scores[sub.id]);
+          if (!isNaN(val)) {
+            sSum += val;
+            sCount++;
+            totalChecks++;
+            if (val >= sub.kkm) totalTuntas++;
+          }
+        });
+        if (sCount > 0) {
+          sumAvg += (sSum / sCount);
+          countGraded++;
+        }
+      });
 
-      if (visibleSubjects.length === 0) {
-        table.innerHTML = `
-          <tr>
-            <td class="p-10 text-center space-y-2">
-              <div class="text-slate-700 font-bold text-base">Belum ada Mata Pelajaran yang dicentang untuk Tingkat ${kelas}</div>
-              <p class="text-xs text-slate-500 max-w-md mx-auto">Silakan centang (checklist) mata pelajaran pada kotak <strong>Checklist Mata Pelajaran Aktif</strong> di atas agar kolom pengisian nilai langsung muncul.</p>
-            </td>
-          </tr>`;
-        lucide.createIcons();
-        return;
-      }
+      const levelAvg = countGraded > 0 ? (sumAvg / countGraded).toFixed(1) : '-';
+      const tuntasPct = totalChecks > 0 ? Math.round((totalTuntas / totalChecks) * 100) : 0;
 
-      let theadHtml = `
-        <thead class="bg-slate-100 border-b border-slate-300 text-xs uppercase text-slate-700">
-          <tr>
-            <th class="px-3 py-3 border-r border-slate-200 text-center w-10 sticky left-0 bg-slate-100 z-10">No</th>
-            <th class="px-3 py-3 border-r border-slate-200 min-w-[195px] sticky left-10 bg-slate-100 z-10">Nama Santri</th>
+      document.getElementById('level-summary-cards').innerHTML = `
+        <div class="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-2xs flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-sky-100 text-[#134074] flex items-center justify-center shrink-0"><i data-lucide="users" class="w-5 h-5"></i></div>
+          <div>
+            <div class="text-[11px] font-bold uppercase text-slate-400">Santri Tingkat ${level}</div>
+            <div class="text-lg font-extrabold text-slate-800">${allStudentsInLevel.length} Santri</div>
+          </div>
+        </div>
+        <div class="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-2xs flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0"><i data-lucide="book-open" class="w-5 h-5"></i></div>
+          <div>
+            <div class="text-[11px] font-bold uppercase text-slate-400">Mapel Aktif</div>
+            <div class="text-lg font-extrabold text-emerald-800">${activeSubs.length} Pelajaran</div>
+          </div>
+        </div>
+        <div class="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-2xs flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center shrink-0"><i data-lucide="trending-up" class="w-5 h-5"></i></div>
+          <div>
+            <div class="text-[11px] font-bold uppercase text-slate-400">Rata-Rata Tingkat</div>
+            <div class="text-lg font-extrabold text-amber-800">${levelAvg}</div>
+          </div>
+        </div>
+        <div class="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-2xs flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0"><i data-lucide="check-circle" class="w-5 h-5"></i></div>
+          <div>
+            <div class="text-[11px] font-bold uppercase text-slate-400">Ketuntasan KKM</div>
+            <div class="text-lg font-extrabold text-indigo-800">${tuntasPct}%</div>
+          </div>
+        </div>
       `;
 
-      visibleSubjects.forEach(sub => {
-        const avgText = classAvgs[sub.id] !== null && classAvgs[sub.id] !== undefined ? classAvgs[sub.id].toFixed(1) : '-';
-        theadHtml += `
-          <th class="px-2 py-2 border-r border-slate-200 text-center min-w-[115px]">
-            <div class="font-extrabold text-[#0b2545]">${sub.name}</div>
-            <div class="text-[10px] font-medium text-slate-500 mt-0.5">KKM: ${sub.kkm} | Rata²: <span class="font-bold text-sky-700" id="grid-avg-${sub.id}">${avgText}</span></div>
-          </th>
-        `;
-      });
-
-      visiblePrograms.forEach(prog => {
-        theadHtml += `
-          <th class="px-2 py-2 border-r border-slate-200 text-center min-w-[140px] bg-amber-50/80">
-            <div class="font-extrabold text-amber-900">${prog.name}</div>
-            <div class="text-[10px] font-medium text-amber-700 mt-0.5">Predikat & Mutu Huruf</div>
-          </th>
-        `;
-      });
-
-      theadHtml += `
-            <th class="px-3 py-2 border-r border-slate-200 text-center bg-sky-50 text-[#0b2545] min-w-[78px]">Jumlah</th>
-            <th class="px-3 py-2 border-r border-slate-200 text-center bg-sky-50 text-[#0b2545] min-w-[115px]">Rata² & Mutu</th>
-            <th class="px-3 py-2 text-left min-w-[310px]">Deskripsi Kesimpulan Otomatis (Bisa Edit Manual)</th>
+      const table = document.getElementById('grade-grid-table');
+      let html = `
+        <thead class="bg-[#0b2545] text-white text-xs uppercase">
+          <tr>
+            <th class="px-3 py-3.5 text-center w-10">No</th>
+            <th class="px-3 py-3.5 min-w-[190px] sticky left-0 bg-[#0b2545] z-10">Nama Santri</th>
+            ${activeSubs.map(sub => `
+              <th class="px-2.5 py-3 text-center min-w-[115px]">
+                <div class="font-bold leading-tight">${sub.name}</div>
+                <div class="text-[10px] text-amber-300 font-normal mt-0.5">KKM: ${sub.kkm}</div>
+              </th>
+            `).join('')}
+            ${appState.programs.map(prog => `
+              <th class="px-2.5 py-3 text-center min-w-[110px] bg-[#065f46]">
+                <div class="font-bold leading-tight">${prog.name}</div>
+                <div class="text-[10px] text-emerald-200 font-normal mt-0.5">Predikat</div>
+              </th>
+            `).join('')}
+            <th class="px-3 py-3.5 text-center min-w-[115px] bg-[#134074]">Rata-Rata & Mutu</th>
+            <th class="px-3 py-3.5 min-w-[270px]">Kesimpulan Deskripsi Otomatis</th>
+            <th class="px-3 py-3.5 text-center w-24">Aksi</th>
           </tr>
         </thead>
+        <tbody class="divide-y divide-slate-200">
       `;
 
-      let tbodyHtml = `<tbody class="divide-y divide-slate-200">`;
-
-      if (students.length === 0) {
-        tbodyHtml += `<tr><td colspan="20" class="p-8 text-center text-slate-500">Belum ada data santri pada Tingkat ${kelas}. Silakan tambahkan santri di menu <strong>Data Santri</strong>.</td></tr>`;
+      if (filteredStudents.length === 0) {
+        html += `
+          <tr>
+            <td colspan="${activeSubs.length + appState.programs.length + 5}" class="p-10 text-center text-slate-500">
+              Tidak ada data santri pada Tingkat ${level}. Tambahkan santri melalui tab <strong>Data Santri</strong>.
+            </td>
+          </tr>
+        `;
       } else {
-        students.forEach((std, idx) => {
-          const stats = getStudentStats(std);
-          const pred = stats.overallPredicate;
+        filteredStudents.forEach((std, idx) => {
+          let total = 0, count = 0;
+          activeSubs.forEach(sub => {
+            const v = parseFloat(std.scores[sub.id]);
+            if (!isNaN(v)) { total += v; count++; }
+          });
+          const avg = count > 0 ? (total / count) : 0;
+          const overallPred = count > 0 ? getPredicateFromNumeric(avg, 75) : { letter: '-', label: 'Kosong', badgeClass: 'bg-slate-100 text-slate-500 border-slate-200' };
 
-          tbodyHtml += `
-            <tr class="hover:bg-slate-50/90 transition">
-              <td class="px-3 py-2.5 border-r border-slate-200 text-center font-semibold text-slate-500 sticky left-0 bg-white">${idx + 1}</td>
-              <td class="px-3 py-2.5 border-r border-slate-200 font-bold text-slate-800 sticky left-10 bg-white">
+          html += `
+            <tr class="hover:bg-sky-50/40 transition">
+              <td class="px-3 py-2.5 text-center text-slate-500 font-medium">${idx + 1}</td>
+              <td class="px-3 py-2.5 font-bold text-slate-800 sticky left-0 bg-white z-10 border-r border-slate-100">
                 <div>${std.nama}</div>
-                <button onclick="jumpToStudentRapor('${std.id}')" class="text-[11px] text-[#134074] hover:underline font-semibold flex items-center gap-1 mt-0.5">
-                  <i data-lucide="eye" class="w-3 h-3"></i> Pratinjau Rapor
-                </button>
+                <div class="text-[10px] text-slate-400 font-normal">NIS: ${std.nis || '-'}</div>
               </td>
-          `;
-
-          visibleSubjects.forEach((sub, sIdx) => {
-            const val = std.scores[sub.id] !== undefined && std.scores[sub.id] !== null ? std.scores[sub.id] : '';
-            const subPred = getPredicateFromNumeric(val, sub.kkm);
-            const isBelowKkm = val !== '' && parseFloat(val) < parseFloat(sub.kkm);
-
-            tbodyHtml += `
-              <td class="p-1.5 border-r border-slate-200 text-center">
-                <input
-                  type="number"
-                  min="0"
-                  max="100"
-                  value="${val}"
-                  data-row="${idx}"
-                  data-col="${sIdx}"
-                  oninput="handleScoreChange('${std.id}', '${sub.id}', this.value, this)"
-                  onkeydown="handleGridKeyNav(event, ${idx}, ${sIdx})"
-                  placeholder="-"
-                  class="grade-cell-input w-full text-center font-extrabold rounded-lg py-1 px-2 border ${isBelowKkm ? 'border-rose-400 bg-rose-50 text-rose-700' : 'border-slate-200 bg-slate-50 focus:bg-white text-slate-800'} focus:ring-2 focus:ring-sky-600 outline-none"
-                >
-                <div id="cell-subpred-${std.id}-${sub.id}" class="mt-1 text-[10px] font-bold px-1.5 py-0.5 rounded border inline-block ${subPred.badgeClass}">
-                  ${val !== '' ? `${subPred.letter} • ${subPred.label}` : '-'}
-                </div>
-              </td>
-            `;
-          });
-
-          visiblePrograms.forEach(prog => {
-            const pGrade = std.programGrades[prog.id] || '';
-            tbodyHtml += `
-              <td class="p-1.5 border-r border-slate-200 text-center bg-amber-50/25">
-                <select
-                  onchange="handleProgramGradeChange('${std.id}', '${prog.id}', this.value)"
-                  class="w-full text-center text-xs font-bold rounded-lg py-1.5 px-1.5 border border-amber-300 bg-white text-amber-950 focus:ring-2 focus:ring-amber-500 outline-none"
-                >
-                  <option value="" ${pGrade === '' ? 'selected' : ''}>- Pilih -</option>
-                  <option value="A" ${pGrade === 'A' ? 'selected' : ''}>A (Sangat Baik)</option>
-                  <option value="B" ${pGrade === 'B' ? 'selected' : ''}>B (Baik)</option>
-                  <option value="C" ${pGrade === 'C' ? 'selected' : ''}>C (Cukup)</option>
-                  <option value="D" ${pGrade === 'D' ? 'selected' : ''}>D (Perlu Bimbingan)</option>
-                </select>
-              </td>
-            `;
-          });
-
-          tbodyHtml += `
-              <td class="px-3 py-2 border-r border-slate-200 text-center font-extrabold text-slate-800 bg-sky-50/40" id="cell-total-${std.id}">
-                ${stats.count > 0 ? stats.total : '-'}
-              </td>
-              <td class="px-2 py-2 border-r border-slate-200 text-center bg-sky-50/40" id="cell-avg-wrap-${std.id}">
-                <div class="font-extrabold text-[#0b2545]">${stats.count > 0 ? stats.average.toFixed(1) : '-'}</div>
-                <span class="mt-0.5 inline-block text-[10px] font-bold px-2 py-0.5 rounded-full border ${pred.badgeClass}">
-                  ${stats.count > 0 ? `${pred.letter} (${pred.label})` : '-'}
+              ${activeSubs.map(sub => {
+                const val = std.scores[sub.id] !== undefined ? std.scores[sub.id] : '';
+                const pred = getPredicateFromNumeric(val, sub.kkm);
+                return `
+                  <td class="px-2 py-2 text-center">
+                    <div class="flex flex-col items-center gap-1">
+                      <input type="number" min="0" max="100" value="${val}"
+                        onchange="updateStudentScore('${std.id}', '${sub.id}', this.value)"
+                        placeholder="-"
+                        class="grade-cell-input w-16 text-center font-bold text-sm border border-slate-300 rounded-lg py-1 focus:ring-2 focus:ring-sky-600 focus:border-sky-600 outline-none">
+                      <span id="badge-${std.id}-${sub.id}" class="text-[10px] font-bold px-1.5 py-0.2 rounded border ${pred.badgeClass}">
+                        ${val !== '' ? `${pred.letter} • ${pred.label}` : '-'}
+                      </span>
+                    </div>
+                  </td>
+                `;
+              }).join('')}
+              ${appState.programs.map(prog => {
+                const pVal = (std.programGrades && std.programGrades[prog.id]) || '';
+                return `
+                  <td class="px-2 py-2 text-center bg-emerald-50/30">
+                    <select onchange="updateStudentProgramGrade('${std.id}', '${prog.id}', this.value)"
+                      class="w-24 text-xs font-bold border border-emerald-300 bg-white rounded-lg px-1.5 py-1.5 text-emerald-900 outline-none">
+                      <option value="" ${pVal === '' ? 'selected' : ''}>- Pilih -</option>
+                      <option value="A" ${pVal === 'A' ? 'selected' : ''}>A (Sangat Baik)</option>
+                      <option value="B" ${pVal === 'B' ? 'selected' : ''}>B (Baik)</option>
+                      <option value="C" ${pVal === 'C' ? 'selected' : ''}>C (Cukup)</option>
+                      <option value="D" ${pVal === 'D' ? 'selected' : ''}>D (Bimbingan)</option>
+                    </select>
+                  </td>
+                `;
+              }).join('')}
+              <td class="px-3 py-2.5 text-center bg-sky-50/40" id="avg-cell-${std.id}">
+                <div class="font-extrabold text-sm text-[#0b2545]">${count > 0 ? avg.toFixed(1) : '-'}</div>
+                <span class="inline-block mt-0.5 text-[10px] font-bold px-2 py-0.5 rounded-full border ${overallPred.badgeClass}">
+                  ${count > 0 ? `${overallPred.letter} (${overallPred.label})` : 'Belum Ada'}
                 </span>
               </td>
-              <td class="px-3 py-2 text-xs text-slate-600 leading-snug">
-                <div id="cell-desc-${std.id}" class="line-clamp-2">${std.customCatatan || generateCatatanWali(std)}</div>
-                <div class="flex items-center gap-2 mt-1">
-                  <button onclick="openEditSingleRaporModal('${std.id}')" class="text-[11px] text-[#134074] hover:underline font-bold flex items-center gap-1">
-                    <i data-lucide="edit-2" class="w-3 h-3"></i> Edit Manual Deskripsi
+              <td class="px-3 py-2.5 text-xs text-slate-600 leading-relaxed" id="catatan-cell-${std.id}">
+                <div class="line-clamp-3">${std.customCatatan || '-'}</div>
+              </td>
+              <td class="px-3 py-2.5 text-center">
+                <div class="flex items-center justify-center gap-1">
+                  <button onclick="openEditSingleRaporModalById('${std.id}')" title="Edit Deskripsi Manual" class="p-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300">
+                    <i data-lucide="edit-2" class="w-3.5 h-3.5"></i>
                   </button>
-                  ${std.isManualCatatan ? '<span class="text-[10px] bg-amber-100 text-amber-800 px-1.5 py-0.2 rounded font-semibold">Manual</span>' : ''}
+                  <button onclick="jumpToStudentRapor('${std.id}')" title="Lihat Rapor A4" class="p-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-[#134074] border border-sky-300">
+                    <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                  </button>
                 </div>
               </td>
             </tr>
@@ -1773,150 +1672,181 @@
         });
       }
 
-      tbodyHtml += `</tbody>`;
-      table.innerHTML = theadHtml + tbodyHtml;
+      html += `</tbody>`;
+      table.innerHTML = html;
       lucide.createIcons();
     }
 
-    function handleGridKeyNav(e, row, col) {
-      if (e.key === 'Enter' || e.key === 'ArrowDown') {
-        e.preventDefault();
-        const next = document.querySelector(`.grade-cell-input[data-row="${row + 1}"][data-col="${col}"]`);
-        if (next) { next.focus(); next.select(); }
-      } else if (e.key === 'ArrowUp') {
-        e.preventDefault();
-        const prev = document.querySelector(`.grade-cell-input[data-row="${row - 1}"][data-col="${col}"]`);
-        if (prev) { prev.focus(); prev.select(); }
-      }
-    }
+    function updateStudentScore(studentId, subId, rawValue) {
+      const std = appState.students.find(s => s.id === studentId);
+      if (!std) return;
 
-    function handleScoreChange(studentId, subjectId, rawValue, inputEl) {
-      const student = appState.students.find(s => s.id === studentId);
-      const subject = appState.subjects.find(sub => sub.id === subjectId);
-      if (!student || !subject) return;
-
-      if (rawValue === '') {
-        delete student.scores[subjectId];
+      if (rawValue === '' || rawValue === null) {
+        delete std.scores[subId];
       } else {
         let num = parseFloat(rawValue);
-        if (num > 100) { num = 100; inputEl.value = 100; }
-        if (num < 0) { num = 0; inputEl.value = 0; }
-        student.scores[subjectId] = num;
+        if (isNaN(num)) return;
+        num = Math.max(0, Math.min(100, num));
+        std.scores[subId] = num;
       }
 
-      const curUser = getCurrentUser();
-      if (curUser && curUser.role === 'musyrif' && !student.musyrif) {
-        student.musyrif = curUser.name;
+      if (!std.isManualCatatan) {
+        std.customCatatan = generateCatatanWali(std);
       }
-
-      const subPred = getPredicateFromNumeric(rawValue, subject.kkm);
-      const isBelow = rawValue !== '' && parseFloat(rawValue) < parseFloat(subject.kkm);
-      inputEl.className = `grade-cell-input w-full text-center font-extrabold rounded-lg py-1 px-2 border ${isBelow ? 'border-rose-400 bg-rose-50 text-rose-700' : 'border-slate-200 bg-slate-50 focus:bg-white text-slate-800'} focus:ring-2 focus:ring-sky-600 outline-none`;
-
-      const subPredBadge = document.getElementById(`cell-subpred-${student.id}-${subject.id}`);
-      if (subPredBadge) {
-        subPredBadge.className = `mt-1 text-[10px] font-bold px-1.5 py-0.5 rounded border inline-block ${subPred.badgeClass}`;
-        subPredBadge.textContent = rawValue !== '' ? `${subPred.letter} • ${subPred.label}` : '-';
-      }
-
-      // Generate otomatis catatan wali santri kecuali jika pengguna sudah mengunci editan manual
-      if (!student.isManualCatatan) {
-        student.customCatatan = generateCatatanWali(student);
-      }
-      student.updatedAt = Date.now();
+      std.updatedAt = Date.now();
       saveState();
-
-      const stats = getStudentStats(student);
-      const pred = stats.overallPredicate;
-      const totalEl = document.getElementById(`cell-total-${student.id}`);
-      const avgWrapEl = document.getElementById(`cell-avg-wrap-${student.id}`);
-      const descEl = document.getElementById(`cell-desc-${student.id}`);
-
-      if (totalEl) totalEl.textContent = stats.count > 0 ? stats.total : '-';
-      if (avgWrapEl) {
-        avgWrapEl.innerHTML = `
-          <div class="font-extrabold text-[#0b2545]">${stats.count > 0 ? stats.average.toFixed(1) : '-'}</div>
-          <span class="mt-0.5 inline-block text-[10px] font-bold px-2 py-0.5 rounded-full border ${pred.badgeClass}">
-            ${stats.count > 0 ? `${pred.letter} (${pred.label})` : '-'}
-          </span>
-        `;
-      }
-      if (descEl) descEl.textContent = student.customCatatan;
-
-      const classAvgs = getClassAverages(student.kelas);
-      const headerAvgEl = document.getElementById(`grid-avg-${subjectId}`);
-      if (headerAvgEl) {
-        headerAvgEl.textContent = (classAvgs[subjectId] !== null && classAvgs[subjectId] !== undefined) ? classAvgs[subjectId].toFixed(1) : '-';
-      }
-      renderLevelSummaryCards(student.kelas);
+      renderGradeGrid();
     }
 
-    function handleProgramGradeChange(studentId, programId, gradeVal) {
-      const student = appState.students.find(s => s.id === studentId);
-      const program = appState.programs.find(p => p.id === programId);
-      if (!student || !program) return;
+    function updateStudentProgramGrade(studentId, progId, letterGrade) {
+      const std = appState.students.find(s => s.id === studentId);
+      const prog = appState.programs.find(p => p.id === progId);
+      if (!std || !prog) return;
 
-      const curUser = getCurrentUser();
-      if (curUser && curUser.role === 'musyrif' && !student.musyrif) {
-        student.musyrif = curUser.name;
-      }
+      if (!std.programGrades) std.programGrades = {};
+      if (!std.programDescriptions) std.programDescriptions = {};
 
-      student.programGrades[programId] = gradeVal;
-      student.programDescriptions[programId] = generateProgramDescription(student, program);
-      if (!student.isManualCatatan) {
-        student.customCatatan = generateCatatanWali(student);
-      }
-      student.updatedAt = Date.now();
+      std.programGrades[progId] = letterGrade;
+      std.programDescriptions[progId] = generateProgramDescription(std, prog);
+      std.updatedAt = Date.now();
       saveState();
-
-      const descEl = document.getElementById(`cell-desc-${student.id}`);
-      if (descEl) descEl.textContent = student.customCatatan;
-      const predObj = getPredicateFromLetter(gradeVal);
-      showToast(`Predikat ${program.name}: ${predObj.label} (${predObj.letter}) & deskripsi diperbarui!`);
+      showToast(`Predikat ${prog.name} diperbarui otomatis.`);
     }
 
     function regenerateAllDescriptionsForClass() {
-      const kelas = document.getElementById('filter-kelas-input').value;
-      appState.students.filter(s => s.kelas === kelas).forEach(std => {
+      const level = document.getElementById('filter-kelas-input').value;
+      const students = appState.students.filter(s => s.kelas === level);
+      students.forEach(std => {
+        std.isManualCatatan = false;
+        std.customCatatan = generateCatatanWali(std);
         appState.programs.forEach(prog => {
+          if (!std.programDescriptions) std.programDescriptions = {};
           std.programDescriptions[prog.id] = generateProgramDescription(std, prog);
         });
-        std.customCatatan = generateCatatanWali(std);
-        std.isManualCatatan = false;
-        std.updatedAt = Date.now();
       });
       saveState();
       renderGradeGrid();
-      showToast(`Seluruh deskripsi program & kesimpulan Tingkat ${kelas} berhasil digenerate ulang otomatis!`);
+      showToast(`Seluruh deskripsi Tingkat ${level} berhasil di-generate ulang!`);
     }
 
     function jumpToStudentRapor(studentId) {
-      const student = appState.students.find(s => s.id === studentId);
-      if (!student) return;
+      const std = appState.students.find(s => s.id === studentId);
+      if (!std) return;
       switchTab('pratinjau-rapor');
-      document.getElementById('preview-kelas-select').value = student.kelas;
+      document.getElementById('preview-kelas-select').value = std.kelas;
       populatePreviewSantriSelect();
-      document.getElementById('preview-santri-select').value = student.id;
+      document.getElementById('preview-santri-select').value = std.id;
       renderRaporPreview();
     }
 
     // =========================================================================
-    // 9. TAB 2: PRATINJAU RAPOR A4 & EKSPOR PDF
+    // 8. MODAL EDIT DESKRIPSI MANUAL PER SANTRI
+    // =========================================================================
+    let editingDetailStudentId = null;
+
+    function openEditSingleRaporModal() {
+      const studentId = document.getElementById('preview-santri-select').value;
+      if (studentId) openEditSingleRaporModalById(studentId);
+    }
+
+    function openEditSingleRaporModalById(studentId) {
+      const std = appState.students.find(s => s.id === studentId);
+      if (!std) return;
+      editingDetailStudentId = studentId;
+
+      document.getElementById('edit-detail-santri-name').textContent = `Edit Deskripsi Rapor — ${std.nama}`;
+      const checkedIds = (appState.levelSubjects && appState.levelSubjects[std.kelas]) || [];
+      const activeSubs = appState.subjects.filter(s => checkedIds.includes(s.id));
+
+      document.getElementById('edit-detail-subject-badges').innerHTML = activeSubs.map(sub => {
+        const val = std.scores[sub.id];
+        const pred = getPredicateFromNumeric(val, sub.kkm);
+        return `<span class="text-xs font-bold px-2.5 py-1 rounded-lg border ${pred.badgeClass}">${sub.name}: ${val !== undefined ? `${val} (${pred.letter} - ${pred.label})` : 'Kosong'}</span>`;
+      }).join('');
+
+      document.getElementById('edit-detail-programs-container').innerHTML = appState.programs.map(prog => {
+        const pGrade = (std.programGrades && std.programGrades[prog.id]) || 'B';
+        const pDesc = (std.programDescriptions && std.programDescriptions[prog.id]) || generateProgramDescription(std, prog);
+        return `
+          <div class="bg-slate-50 p-3 rounded-xl border border-slate-200 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <label class="font-bold text-slate-700">${prog.name} (Predikat: ${pGrade})</label>
+            </div>
+            <textarea id="edit-prog-desc-${prog.id}" rows="2" class="w-full border border-slate-300 rounded-lg p-2 text-xs bg-white">${pDesc}</textarea>
+          </div>
+        `;
+      }).join('');
+
+      const catatanEl = document.getElementById('edit-detail-catatan');
+      catatanEl.value = std.customCatatan || generateCatatanWali(std);
+      catatanEl.dataset.isManual = std.isManualCatatan ? 'true' : 'false';
+      updateEditModalModeBadge(std.isManualCatatan);
+
+      openModal('modal-edit-rapor-detail');
+    }
+
+    function updateEditModalModeBadge(isManual) {
+      const badge = document.getElementById('edit-detail-mode-badge');
+      if (isManual) {
+        badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800';
+        badge.textContent = 'Diedit Manual';
+      } else {
+        badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
+        badge.textContent = 'Otomatis';
+      }
+    }
+
+    function markManualEditInModal() {
+      const catatanEl = document.getElementById('edit-detail-catatan');
+      catatanEl.dataset.isManual = 'true';
+      updateEditModalModeBadge(true);
+    }
+
+    function regenerateSingleSantriDescriptionInModal() {
+      const std = appState.students.find(s => s.id === editingDetailStudentId);
+      if (!std) return;
+      const catatanEl = document.getElementById('edit-detail-catatan');
+      catatanEl.value = generateCatatanWali(std);
+      catatanEl.dataset.isManual = 'false';
+      updateEditModalModeBadge(false);
+
+      appState.programs.forEach(prog => {
+        const el = document.getElementById(`edit-prog-desc-${prog.id}`);
+        if (el) el.value = generateProgramDescription(std, prog);
+      });
+      showToast('Deskripsi otomatis berhasil disusun ulang!');
+    }
+
+    function saveSingleRaporDetailModal() {
+      const std = appState.students.find(s => s.id === editingDetailStudentId);
+      if (!std) return;
+
+      if (!std.programDescriptions) std.programDescriptions = {};
+      appState.programs.forEach(prog => {
+        const el = document.getElementById(`edit-prog-desc-${prog.id}`);
+        if (el) std.programDescriptions[prog.id] = el.value.trim();
+      });
+
+      const catatanEl = document.getElementById('edit-detail-catatan');
+      std.customCatatan = catatanEl.value.trim();
+      std.isManualCatatan = catatanEl.dataset.isManual === 'true';
+      std.updatedAt = Date.now();
+
+      saveState();
+      closeModal('modal-edit-rapor-detail');
+      renderGradeGrid();
+      renderRaporPreview();
+      showToast('Deskripsi & catatan rapor berhasil disimpan!');
+    }
+
+    // =========================================================================
+    // 9. PRATINJAU RAPOR A4, EKSPOR PDF & EXCEL
     // =========================================================================
     function populatePreviewSantriSelect() {
-      const kelas = document.getElementById('preview-kelas-select').value || getAccessibleLevelsForCurrentUser()[0];
-      const students = appState.students.filter(s => s.kelas === kelas);
+      const level = document.getElementById('preview-kelas-select').value;
+      const students = appState.students.filter(s => s.kelas === level);
       const select = document.getElementById('preview-santri-select');
-      const currentVal = select.value;
-
-      select.innerHTML = students.map((s, idx) =>
-        `<option value="${s.id}">${idx + 1}. ${s.nama}</option>`
-      ).join('');
-
-      if (students.some(s => s.id === currentVal)) {
-        select.value = currentVal;
-      }
-      renderRaporPreview();
+      select.innerHTML = students.map((s, i) => `<option value="${s.id}">${i + 1}. ${s.nama}</option>`).join('');
     }
 
     function navigatePreviewSantri(delta) {
@@ -1928,31 +1858,832 @@
       }
     }
 
-    function resolveMusyrifSignatureName(student) {
-      if (student.musyrif && student.musyrif.trim() !== '') {
-        return student.musyrif.trim();
+    function renderRaporPreview() {
+      const container = document.getElementById('rapor-preview-container');
+      const studentId = document.getElementById('preview-santri-select').value;
+      const student = appState.students.find(s => s.id === studentId);
+
+      if (!student) {
+        container.innerHTML = `<div class="bg-white p-10 rounded-2xl text-slate-500 font-semibold">Belum ada data santri pada tingkat ini.</div>`;
+        return;
       }
-      const assignedMusyrif = appState.users.find(
-        u => u.role === 'musyrif' && Array.isArray(u.assignedLevels) && u.assignedLevels.includes(student.kelas)
-      );
-      if (assignedMusyrif) return assignedMusyrif.name;
-      return '........................';
+
+      const fakeCurrentSnapshot = {
+        tahunAjaran: appState.settings.tahunAjaran,
+        semester: appState.settings.semester,
+        snapshot: {
+          settings: appState.settings,
+          subjects: appState.subjects,
+          levelSubjects: appState.levelSubjects,
+          programs: appState.programs,
+          users: appState.users,
+          students: appState.students
+        }
+      };
+
+      container.innerHTML = buildArchivedRaporSheetHTML(fakeCurrentSnapshot, student);
     }
 
-    function buildRaporSheetHTML(student) {
-      const s = appState.settings;
-      const activeSubs = getActiveSubjectsForLevel(student.kelas);
-      const classAvgs = getClassAverages(student.kelas);
-      const stats = getStudentStats(student);
+    function downloadSinglePDF() {
+      const studentId = document.getElementById('preview-santri-select').value;
+      const student = appState.students.find(s => s.id === studentId);
+      if (!student) return;
 
-      let sumClassAvg = 0;
-      let countClassAvg = 0;
+      const element = document.querySelector('#rapor-preview-container .rapor-sheet');
+      showToast('Menyiapkan file PDF Rapor A4...', 'info');
+
+      const opt = {
+        margin: 0,
+        filename: `Rapor_${student.nama.replace(/\s+/g, '_')}_${appState.settings.semester}.pdf`,
+        image: { type: 'jpeg', quality: 0.98 },
+        html2canvas: { scale: 2, useCORS: true },
+        jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+      };
+
+      html2pdf().set(opt).from(element).save().then(() => {
+        showToast('PDF Rapor berhasil diunduh!');
+      });
+    }
+
+    function printAllClassRapor() {
+      const level = document.getElementById('preview-kelas-select').value;
+      const students = appState.students.filter(s => s.kelas === level);
+      if (students.length === 0) {
+        showToast('Tidak ada santri pada tingkat ini.', 'warning');
+        return;
+      }
+
+      const container = document.getElementById('rapor-preview-container');
+      const fakeCurrentSnapshot = {
+        tahunAjaran: appState.settings.tahunAjaran,
+        semester: appState.settings.semester,
+        snapshot: {
+          settings: appState.settings,
+          subjects: appState.subjects,
+          levelSubjects: appState.levelSubjects,
+          programs: appState.programs,
+          users: appState.users,
+          students: appState.students
+        }
+      };
+
+      container.innerHTML = students.map(std => buildArchivedRaporSheetHTML(fakeCurrentSnapshot, std)).join('');
+      setTimeout(() => {
+        window.print();
+        renderRaporPreview();
+      }, 300);
+    }
+
+    function exportLegerExcel() {
+      const level = document.getElementById('filter-kelas-input').value;
+      const checkedIds = (appState.levelSubjects && appState.levelSubjects[level]) || [];
+      const activeSubs = appState.subjects.filter(s => checkedIds.includes(s.id));
+      const students = appState.students.filter(s => s.kelas === level);
+
+      if (students.length === 0) {
+        showToast('Tidak ada data santri untuk diekspor.', 'warning');
+        return;
+      }
+
+      const rows = students.map((std, idx) => {
+        let total = 0, count = 0;
+        const row = {
+          'No': idx + 1,
+          'NIS': std.nis || '-',
+          'Nama Santri': std.nama,
+          'Tingkat': std.kelas
+        };
+        activeSubs.forEach(sub => {
+          const val = std.scores[sub.id];
+          const pred = getPredicateFromNumeric(val, sub.kkm);
+          if (val !== undefined && val !== '') {
+            total += parseFloat(val);
+            count++;
+          }
+          row[`${sub.name} (Nilai)`] = val !== undefined ? val : '';
+          row[`${sub.name} (Mutu)`] = val !== undefined ? `${pred.letter} (${pred.label})` : '-';
+        });
+        const avg = count > 0 ? total / count : 0;
+        const overallPred = count > 0 ? getPredicateFromNumeric(avg, 75) : { letter: '-', label: '-' };
+        row['Jumlah'] = count > 0 ? total : 0;
+        row['Rata-Rata'] = count > 0 ? Number(avg.toFixed(2)) : 0;
+        row['Predikat Akhir'] = count > 0 ? `${overallPred.letter} (${overallPred.label})` : '-';
+        row['Catatan Wali Santri'] = std.customCatatan || '-';
+        return row;
+      });
+
+      const wb = XLSX.utils.book_new();
+      const ws = XLSX.utils.json_to_sheet(rows);
+      XLSX.utils.book_append_sheet(wb, ws, `Leger_${level.replace(/[\\/?*[\]]/g, '')}`);
+      XLSX.writeFile(wb, `Leger_Nilai_AlFirdaus_${level.replace(/\s+/g, '_')}_${appState.settings.tahunAjaran}.xlsx`);
+      showToast('File Excel (.xlsx) berhasil diunduh!');
+    }
+
+    // =========================================================================
+    // 10. DATA SANTRI (CRUD)
+    // =========================================================================
+    function renderSantriTable() {
+      const container = document.getElementById('tab-data-santri');
+      const accessibleLevels = getAccessibleLevelsForCurrentUser();
+      const visibleStudents = appState.students.filter(s => accessibleLevels.includes(s.kelas));
+
+      container.innerHTML = `
+        <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200/90 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-lg font-extrabold text-[#0b2545] flex items-center gap-2">
+              <i data-lucide="users" class="w-5 h-5 text-[#134074]"></i> Database Santri Pondok Pesantren Al Firdaus
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">Kelola biodata santri, tingkat binaan, dan nama Musyrif/Musyrifah yang tercetak pada lembar rapor.</p>
+          </div>
+          <button onclick="openSantriModal()" class="bg-[#134074] hover:bg-[#0b2545] text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl flex items-center gap-1.5 shadow-sm transition">
+            <i data-lucide="user-plus" class="w-4 h-4 text-amber-300"></i> Tambah Santri Baru
+          </button>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left">
+              <thead class="bg-slate-50 border-b border-slate-200 text-slate-600 uppercase text-xs">
+                <tr>
+                  <th class="px-4 py-3 w-12">No</th>
+                  <th class="px-4 py-3">NIS</th>
+                  <th class="px-4 py-3">Nama Santri</th>
+                  <th class="px-4 py-3">Tingkat</th>
+                  <th class="px-4 py-3">Orang Tua / Wali</th>
+                  <th class="px-4 py-3">Musyrif / Musyrifah</th>
+                  <th class="px-4 py-3 text-right">Aksi</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-100">
+                ${visibleStudents.length === 0
+                  ? `<tr><td colspan="7" class="p-8 text-center text-slate-500">Belum ada data santri.</td></tr>`
+                  : visibleStudents.map((s, i) => `
+                    <tr class="hover:bg-slate-50">
+                      <td class="px-4 py-3 text-slate-500">${i + 1}</td>
+                      <td class="px-4 py-3 font-mono text-xs">${s.nis || '-'}</td>
+                      <td class="px-4 py-3 font-bold text-slate-800">${s.nama}</td>
+                      <td class="px-4 py-3"><span class="px-2.5 py-0.5 rounded-full bg-sky-50 text-[#134074] border border-sky-200 text-xs font-bold">${s.kelas}</span></td>
+                      <td class="px-4 py-3 text-slate-600">${s.wali || '-'}</td>
+                      <td class="px-4 py-3 text-slate-600">${s.musyrif || '-'}</td>
+                      <td class="px-4 py-3 text-right space-x-1">
+                        <button onclick="openSantriModal('${s.id}')" class="p-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200" title="Edit">
+                          <i data-lucide="edit-2" class="w-3.5 h-3.5"></i>
+                        </button>
+                        <button onclick="deleteSantri('${s.id}')" class="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200" title="Hapus">
+                          <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                        </button>
+                      </td>
+                    </tr>
+                  `).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+      lucide.createIcons();
+    }
+
+    function openSantriModal(studentId = null) {
+      populateClassFilters();
+      const std = studentId ? appState.students.find(s => s.id === studentId) : null;
+      document.getElementById('modal-santri-title').textContent = std ? 'Edit Data Santri' : 'Tambah Data Santri';
+      document.getElementById('form-santri-id').value = std ? std.id : '';
+      document.getElementById('form-santri-nis').value = std ? (std.nis || '') : '';
+      document.getElementById('form-santri-nama').value = std ? std.nama : '';
+      document.getElementById('form-santri-kelas').value = std ? std.kelas : document.getElementById('filter-kelas-input').value;
+      document.getElementById('form-santri-wali').value = std ? (std.wali || '') : '';
+      document.getElementById('form-santri-musyrif').value = std ? (std.musyrif || '') : '';
+      openModal('modal-santri');
+    }
+
+    function saveSantriForm() {
+      const id = document.getElementById('form-santri-id').value;
+      const nis = document.getElementById('form-santri-nis').value.trim();
+      const nama = document.getElementById('form-santri-nama').value.trim();
+      const kelas = document.getElementById('form-santri-kelas').value;
+      const wali = document.getElementById('form-santri-wali').value.trim();
+      const musyrif = document.getElementById('form-santri-musyrif').value.trim();
+
+      if (!nama) {
+        showToast('Nama lengkap santri wajib diisi!', 'warning');
+        return;
+      }
+
+      if (id) {
+        const std = appState.students.find(s => s.id === id);
+        if (std) {
+          std.nis = nis;
+          std.nama = nama;
+          std.kelas = kelas;
+          std.wali = wali;
+          std.musyrif = musyrif;
+          if (!std.isManualCatatan) std.customCatatan = generateCatatanWali(std);
+        }
+      } else {
+        const newStd = {
+          id: 'std_' + Date.now(),
+          nis,
+          nama,
+          kelas,
+          wali,
+          musyrif,
+          scores: {},
+          programGrades: {},
+          programDescriptions: {},
+          customCatatan: '',
+          isManualCatatan: false,
+          updatedAt: Date.now()
+        };
+        newStd.customCatatan = generateCatatanWali(newStd);
+        appState.students.push(newStd);
+      }
+
+      saveState();
+      closeModal('modal-santri');
+      renderSantriTable();
+      renderGradeGrid();
+      showToast('Data santri berhasil disimpan!');
+    }
+
+    function deleteSantri(studentId) {
+      appState.students = appState.students.filter(s => s.id !== studentId);
+      saveState();
+      renderSantriTable();
+      renderGradeGrid();
+      showToast('Data santri dihapus.', 'info');
+    }
+
+    // =========================================================================
+    // 11. MANAJEMEN AKUN MUSYRIF / MUSYRIFAH (ADMIN)
+    // =========================================================================
+    function renderMusyrifTable() {
+      const tbody = document.getElementById('musyrif-table-body');
+      const musyrifList = appState.users.filter(u => u.role === 'musyrif');
+
+      if (musyrifList.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="6" class="p-10 text-center space-y-2">
+              <div class="text-slate-700 font-bold">Belum ada akun Musyrif / Musyrifah yang dibuat</div>
+              <p class="text-xs text-slate-500">Klik tombol <strong>"Buat Akun Musyrif/ah Baru"</strong> di pojok kanan atas untuk membuatkan akun login & tingkat binaan untuk para Musyrif/Musyrifah.</p>
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = musyrifList.map((u, idx) => `
+        <tr class="hover:bg-slate-50">
+          <td class="px-4 py-3 text-slate-500">${idx + 1}</td>
+          <td class="px-4 py-3 font-bold text-slate-800">${u.name}</td>
+          <td class="px-4 py-3 font-mono text-xs text-sky-800">${u.username}</td>
+          <td class="px-4 py-3 font-mono text-xs text-slate-600">${u.password}</td>
+          <td class="px-4 py-3">
+            <div class="flex flex-wrap gap-1">
+              ${(u.assignedLevels || []).map(lvl => `<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-sky-50 text-[#134074] border border-sky-200">${lvl}</span>`).join('')}
+            </div>
+          </td>
+          <td class="px-4 py-3 text-right space-x-1">
+            <button onclick="openMusyrifModal('${u.id}')" class="p-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200">
+              <i data-lucide="edit-2" class="w-3.5 h-3.5"></i>
+            </button>
+            <button onclick="deleteMusyrifUser('${u.id}')" class="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            </button>
+          </td>
+        </tr>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function openMusyrifModal(userId = null) {
+      const user = userId ? appState.users.find(u => u.id === userId) : null;
+      document.getElementById('modal-musyrif-title').textContent = user ? 'Edit Akun Musyrif / Musyrifah' : 'Buat Akun Musyrif / Musyrifah';
+      document.getElementById('form-musyrif-id').value = user ? user.id : '';
+      document.getElementById('form-musyrif-nama').value = user ? user.name : '';
+      document.getElementById('form-musyrif-username').value = user ? user.username : '';
+      document.getElementById('form-musyrif-password').value = user ? user.password : '';
+
+      const assigned = user ? (user.assignedLevels || []) : [];
+      const isAll = assigned.length === JENJANG_TINGKAT_LIST.length;
+      document.getElementById('form-musyrif-all-levels').checked = isAll;
+
+      document.getElementById('musyrif-levels-checkboxes').innerHTML = JENJANG_TINGKAT_LIST.map(lvl => `
+        <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+          <input type="checkbox" class="musyrif-level-cb rounded text-sky-600" value="${lvl}" ${assigned.includes(lvl) ? 'checked' : ''}>
+          <span>Tingkat ${lvl}</span>
+        </label>
+      `).join('');
+
+      openModal('modal-musyrif');
+    }
+
+    function toggleMusyrifLevelCheckboxes() {
+      const checkAll = document.getElementById('form-musyrif-all-levels').checked;
+      document.querySelectorAll('.musyrif-level-cb').forEach(cb => cb.checked = checkAll);
+    }
+
+    function saveMusyrifForm() {
+      const id = document.getElementById('form-musyrif-id').value;
+      const name = document.getElementById('form-musyrif-nama').value.trim();
+      const username = document.getElementById('form-musyrif-username').value.trim();
+      const password = document.getElementById('form-musyrif-password').value.trim();
+      const assignedLevels = Array.from(document.querySelectorAll('.musyrif-level-cb:checked')).map(cb => cb.value);
+
+      if (!name || !username || !password) {
+        showToast('Nama, Username, dan Password wajib diisi!', 'warning');
+        return;
+      }
+
+      if (assignedLevels.length === 0) {
+        showToast('Pilih minimal satu tingkat binaan.', 'warning');
+        return;
+      }
+
+      const duplicate = appState.users.find(u => u.username === username && u.id !== id);
+      if (duplicate) {
+        showToast('Username sudah digunakan akun lain!', 'error');
+        return;
+      }
+
+      if (id) {
+        const user = appState.users.find(u => u.id === id);
+        if (user) {
+          user.name = name;
+          user.username = username;
+          user.password = password;
+          user.assignedLevels = assignedLevels;
+        }
+      } else {
+        appState.users.push({
+          id: 'musyrif_' + Date.now(),
+          role: 'musyrif',
+          name,
+          username,
+          password,
+          assignedLevels
+        });
+      }
+
+      saveState();
+      closeModal('modal-musyrif');
+      renderMusyrifTable();
+      showToast('Akun Musyrif/ah berhasil disimpan!');
+    }
+
+    function deleteMusyrifUser(userId) {
+      appState.users = appState.users.filter(u => u.id !== userId);
+      saveState();
+      renderMusyrifTable();
+      showToast('Akun Musyrif/ah berhasil dihapus.', 'info');
+    }
+
+    function openChangeAdminPasswordModal() {
+      const admin = appState.users.find(u => u.role === 'admin');
+      if (!admin) return;
+      document.getElementById('admin-edit-nama').value = admin.name;
+      document.getElementById('admin-edit-user').value = admin.username;
+      document.getElementById('admin-edit-pass').value = admin.password;
+      openModal('modal-admin-pass');
+    }
+
+    function saveAdminCredentials() {
+      const admin = appState.users.find(u => u.role === 'admin');
+      if (!admin) return;
+      const nama = document.getElementById('admin-edit-nama').value.trim();
+      const user = document.getElementById('admin-edit-user').value.trim();
+      const pass = document.getElementById('admin-edit-pass').value.trim();
+
+      if (!user || !pass) {
+        showToast('Username dan password Admin tidak boleh kosong!', 'warning');
+        return;
+      }
+
+      admin.name = nama || 'Administrator Ma\'had';
+      admin.username = user;
+      admin.password = pass;
+      saveState();
+      closeModal('modal-admin-pass');
+      if (currentUserId === admin.id) {
+        document.getElementById('active-user-name').textContent = admin.name;
+      }
+      showToast('Kredensial Admin berhasil diperbarui!');
+    }
+
+    // =========================================================================
+    // 12. PENGATURAN KURIKULUM PER TINGKAT & KOP RAPOR
+    // =========================================================================
+    function renderSettingsTab() {
+      const s = appState.settings;
+      document.getElementById('set-arab').value = s.arabHeader;
+      document.getElementById('set-nama-pondok').value = s.namaPondok;
+      document.getElementById('set-motto').value = s.motto;
+      document.getElementById('set-alamat').value = s.alamat;
+      document.getElementById('set-semester').value = s.semester;
+      document.getElementById('set-tahun').value = s.tahunAjaran;
+      document.getElementById('set-tanggal').value = s.tanggalCetak;
+      document.getElementById('set-mudir').value = s.mudir;
+      document.getElementById('set-judul-bagian2').value = s.judulBagian2;
+
+      const selectedLevel = document.getElementById('settings-curriculum-level').value;
+      const checkedIds = (appState.levelSubjects && appState.levelSubjects[selectedLevel]) || [];
+
+      document.getElementById('settings-subject-checklist').innerHTML = appState.subjects.map(sub => {
+        const isChecked = checkedIds.includes(sub.id);
+        return `
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border ${isChecked ? 'bg-sky-50/70 border-sky-300' : 'bg-slate-50 border-slate-200'}">
+            <label class="flex items-center gap-2.5 cursor-pointer flex-1">
+              <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleSubjectForLevel('${selectedLevel}', '${sub.id}', this.checked); renderSettingsTab();" class="rounded text-sky-700 w-4 h-4">
+              <span class="text-sm font-bold text-slate-800">${sub.name}</span>
+            </label>
+            <div class="flex items-center gap-2">
+              <label class="text-[11px] font-bold text-slate-500">KKM:</label>
+              <input type="number" value="${sub.kkm}" min="0" max="100" onchange="updateSubjectKKM('${sub.id}', this.value)" class="w-16 text-center text-xs font-bold border border-slate-300 rounded-lg py-1 bg-white">
+              <button onclick="deleteCustomSubject('${sub.id}')" title="Hapus Mapel" class="p-1 text-rose-500 hover:bg-rose-50 rounded-lg">
+                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('settings-program-list').innerHTML = appState.programs.map(prog => `
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border border-slate-200 bg-slate-50">
+          <input type="text" value="${prog.name}" onchange="updateProgramName('${prog.id}', this.value)" class="flex-1 bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-sm font-bold text-slate-800">
+          <button onclick="deleteProgram('${prog.id}')" class="p-1.5 text-rose-600 hover:bg-rose-50 rounded-lg">
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+          </button>
+        </div>
+      `).join('');
+
+      lucide.createIcons();
+    }
+
+    function updateSubjectKKM(subId, newKkm) {
+      const sub = appState.subjects.find(s => s.id === subId);
+      if (!sub) return;
+      sub.kkm = parseInt(newKkm, 10) || 75;
+      saveState();
+      showToast(`KKM ${sub.name} diperbarui menjadi ${sub.kkm}.`);
+    }
+
+    function addNewCustomSubject() {
+      const name = `Mata Pelajaran Baru ${appState.subjects.length + 1}`;
+      const newId = 'sub_' + Date.now();
+      appState.subjects.push({ id: newId, name, kkm: 75 });
+      const selectedLevel = document.getElementById('settings-curriculum-level').value;
+      if (!appState.levelSubjects[selectedLevel]) appState.levelSubjects[selectedLevel] = [];
+      appState.levelSubjects[selectedLevel].push(newId);
+      saveState();
+      renderSettingsTab();
+    }
+
+    function deleteCustomSubject(subId) {
+      appState.subjects = appState.subjects.filter(s => s.id !== subId);
+      Object.keys(appState.levelSubjects).forEach(lvl => {
+        appState.levelSubjects[lvl] = appState.levelSubjects[lvl].filter(id => id !== subId);
+      });
+      saveState();
+      renderSettingsTab();
+    }
+
+    function addNewProgram() {
+      appState.programs.push({ id: 'prog_' + Date.now(), name: 'Program Kepesantrenan Baru' });
+      saveState();
+      renderSettingsTab();
+    }
+
+    function updateProgramName(progId, newName) {
+      const prog = appState.programs.find(p => p.id === progId);
+      if (prog && newName.trim()) {
+        prog.name = newName.trim();
+        saveState();
+      }
+    }
+
+    function deleteProgram(progId) {
+      appState.programs = appState.programs.filter(p => p.id !== progId);
+      saveState();
+      renderSettingsTab();
+    }
+
+    function saveKopSettings() {
+      appState.settings.arabHeader = document.getElementById('set-arab').value.trim();
+      appState.settings.namaPondok = document.getElementById('set-nama-pondok').value.trim();
+      appState.settings.motto = document.getElementById('set-motto').value.trim();
+      appState.settings.alamat = document.getElementById('set-alamat').value.trim();
+      appState.settings.semester = document.getElementById('set-semester').value.trim();
+      appState.settings.tahunAjaran = document.getElementById('set-tahun').value.trim();
+      appState.settings.tanggalCetak = document.getElementById('set-tanggal').value.trim();
+      appState.settings.mudir = document.getElementById('set-mudir').value.trim();
+      appState.settings.judulBagian2 = document.getElementById('set-judul-bagian2').value.trim();
+
+      saveState();
+      updateHeaderInfo();
+      showToast('Pengaturan kop & identitas rapor berhasil disimpan!');
+    }
+
+    // =========================================================================
+    // 14B. FITUR ARSIP NILAI & RAPOR PER TAHUN PELAJARAN
+    // =========================================================================
+    function renderArchiveTab() {
+      const yearSelect = document.getElementById('archive-filter-tahun');
+      const prevYear = yearSelect.value || 'ALL';
+      const uniqueYears = [...new Set(appState.archives.map(a => a.tahunAjaran))].sort().reverse();
+
+      yearSelect.innerHTML = `<option value="ALL">Semua Tahun Pelajaran (${uniqueYears.length})</option>` +
+        uniqueYears.map(yr => `<option value="${yr}">Tahun Pelajaran ${yr}</option>`).join('');
+      if (uniqueYears.includes(prevYear)) {
+        yearSelect.value = prevYear;
+      }
+
+      renderArchiveList();
+    }
+
+    function renderArchiveList() {
+      const filterYear = document.getElementById('archive-filter-tahun').value;
+      const query = document.getElementById('archive-search-input').value.toLowerCase().trim();
+      const grid = document.getElementById('archive-cards-grid');
+      const counter = document.getElementById('archive-total-counter');
+      const isAdmin = isCurrentUserAdmin();
+
+      const filtered = appState.archives.filter(arc => {
+        const matchYear = filterYear === 'ALL' || arc.tahunAjaran === filterYear;
+        const matchQuery = !query ||
+          (arc.tahunAjaran || '').toLowerCase().includes(query) ||
+          (arc.semester || '').toLowerCase().includes(query) ||
+          (arc.note || '').toLowerCase().includes(query) ||
+          (arc.snapshot?.students || []).some(s => s.nama.toLowerCase().includes(query));
+        return matchYear && matchQuery;
+      }).sort((a, b) => b.createdAt - a.createdAt);
+
+      counter.textContent = `Menampilkan ${filtered.length} dari ${appState.archives.length} Arsip`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center space-y-2.5">
+            <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-700 border border-amber-200 flex items-center justify-center mx-auto">
+              <i data-lucide="archive" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-extrabold text-slate-800 text-base">Belum Ada Arsip Rapor Tersimpan</h3>
+            <p class="text-xs text-slate-500 max-w-md mx-auto">
+              Klik tombol <strong>"Arsipkan Periode Aktif Sekarang"</strong> untuk menyimpan rekaman permanen seluruh nilai, deskripsi, dan rapor semester saat ini sesuai Tahun Pelajaran.
+            </p>
+          </div>
+        `;
+        lucide.createIcons();
+        return;
+      }
+
+      grid.innerHTML = filtered.map(arc => {
+        const studentsCount = (arc.snapshot?.students || []).length;
+        const dateFormatted = new Date(arc.createdAt).toLocaleDateString('id-ID', {
+          day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit'
+        });
+
+        return `
+          <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs hover:shadow-md transition flex flex-col justify-between overflow-hidden">
+            <div>
+              <div class="islamic-header-banner px-4 py-3 text-white flex items-center justify-between border-b-2 border-amber-400">
+                <div>
+                  <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300 block">Tahun Pelajaran</span>
+                  <span class="text-base font-extrabold">${arc.tahunAjaran}</span>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-white/15 border border-amber-300/40 text-amber-200 text-xs font-bold">
+                  Semester ${arc.semester}
+                </span>
+              </div>
+
+              <div class="p-4 space-y-2.5">
+                <div class="text-sm font-bold text-slate-800 leading-snug">
+                  ${arc.note || `Arsip Rapor Semester ${arc.semester} TA ${arc.tahunAjaran}`}
+                </div>
+                <div class="flex flex-wrap gap-2 text-xs text-slate-600">
+                  <span class="inline-flex items-center gap-1 bg-sky-50 text-[#134074] border border-sky-200 px-2.5 py-0.5 rounded-lg font-semibold">
+                    <i data-lucide="users" class="w-3.5 h-3.5"></i> ${studentsCount} Santri
+                  </span>
+                  <span class="inline-flex items-center gap-1 bg-slate-100 text-slate-600 px-2.5 py-0.5 rounded-lg font-medium">
+                    <i data-lucide="calendar" class="w-3.5 h-3.5"></i> ${dateFormatted}
+                  </span>
+                </div>
+                <div class="text-[11px] text-slate-400">
+                  Diarsipkan oleh: <strong class="text-slate-600">${arc.archivedBy || 'Administrator'}</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="px-4 py-3 bg-slate-50 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+              <button onclick="openArchiveViewer('${arc.id}')" class="flex-1 bg-[#134074] hover:bg-[#0b2545] text-white text-xs font-bold px-3 py-2 rounded-xl flex items-center justify-center gap-1.5 transition">
+                <i data-lucide="eye" class="w-3.5 h-3.5 text-amber-300"></i> Buka Arsip & Rapor
+              </button>
+              <button onclick="downloadSingleArchiveJSON('${arc.id}')" title="Unduh Backup Arsip (.json)" class="p-2 rounded-xl bg-white border border-slate-300 hover:bg-slate-100 text-slate-700 transition">
+                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+              </button>
+              ${isAdmin ? `
+                <button onclick="restoreArchiveToActive('${arc.id}')" title="Pulihkan Arsip Ini ke Workspace Aktif" class="p-2 rounded-xl bg-amber-50 border border-amber-300 hover:bg-amber-100 text-amber-800 transition">
+                  <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                </button>
+                <button onclick="deleteArchiveRecord('${arc.id}')" title="Hapus Arsip" class="p-2 rounded-xl bg-rose-50 border border-rose-200 hover:bg-rose-100 text-rose-600 transition">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      lucide.createIcons();
+    }
+
+    function openCreateArchiveModal() {
+      const accessibleLevels = getAccessibleLevelsForCurrentUser();
+      const targetStudents = appState.students.filter(s => accessibleLevels.includes(s.kelas));
+      let filledStudents = 0;
+      targetStudents.forEach(s => {
+        if (Object.keys(s.scores || {}).length > 0) filledStudents++;
+      });
+
+      document.getElementById('archive-form-tahun').value = appState.settings.tahunAjaran || '2026-2027';
+      document.getElementById('archive-form-semester').value = appState.settings.semester || 'Ganjil';
+      document.getElementById('archive-form-note').value = `Arsip Nilai & Rapor Semester ${appState.settings.semester} TA ${appState.settings.tahunAjaran}`;
+      document.getElementById('archive-form-clear-scores').checked = false;
+
+      const resetBox = document.getElementById('archive-reset-option-box');
+      if (isCurrentUserAdmin()) {
+        resetBox.classList.remove('hidden');
+      } else {
+        resetBox.classList.add('hidden');
+      }
+
+      document.getElementById('archive-modal-summary-text').innerHTML =
+        `Mencakup <strong>${targetStudents.length} Santri</strong> (${filledStudents} santri sudah terisi nilai) beserta seluruh pengaturan kurikulum, checklist mata pelajaran per tingkat, dan format kop rapor.`;
+
+      openModal('modal-create-archive');
+    }
+
+    function confirmCreateArchive() {
+      const tahunAjaran = document.getElementById('archive-form-tahun').value.trim();
+      const semester = document.getElementById('archive-form-semester').value.trim();
+      const note = document.getElementById('archive-form-note').value.trim();
+      const clearAfter = isCurrentUserAdmin() && document.getElementById('archive-form-clear-scores').checked;
+
+      if (!tahunAjaran || !semester) {
+        showToast('Tahun Pelajaran dan Semester wajib diisi!', 'warning');
+        return;
+      }
+
+      const curUser = getCurrentUser();
+      const accessibleLevels = getAccessibleLevelsForCurrentUser();
+      const snapshotStudents = JSON.parse(JSON.stringify(
+        appState.students.filter(s => accessibleLevels.includes(s.kelas))
+      ));
+
+      const snapshotSettings = JSON.parse(JSON.stringify(appState.settings));
+      snapshotSettings.tahunAjaran = tahunAjaran;
+      snapshotSettings.semester = semester;
+
+      const newArchive = {
+        id: 'arc_' + Date.now(),
+        tahunAjaran,
+        semester,
+        note: note || `Arsip Rapor Semester ${semester} TA ${tahunAjaran}`,
+        archivedBy: curUser ? curUser.name : 'Administrator',
+        createdAt: Date.now(),
+        snapshot: {
+          settings: snapshotSettings,
+          subjects: JSON.parse(JSON.stringify(appState.subjects)),
+          levelSubjects: JSON.parse(JSON.stringify(appState.levelSubjects)),
+          programs: JSON.parse(JSON.stringify(appState.programs)),
+          users: JSON.parse(JSON.stringify(appState.users)),
+          students: snapshotStudents
+        }
+      };
+
+      appState.archives.unshift(newArchive);
+
+      if (clearAfter) {
+        appState.students.forEach(std => {
+          std.scores = {};
+          std.programGrades = {};
+          std.programDescriptions = {};
+          std.isManualCatatan = false;
+          std.customCatatan = generateCatatanWali(std);
+          std.updatedAt = Date.now();
+        });
+      }
+
+      saveState();
+      closeModal('modal-create-archive');
+      renderArchiveTab();
+      if (clearAfter) {
+        renderGradeGrid();
+        showToast(`Arsip TA ${tahunAjaran} (${semester}) tersimpan & nilai aktif dikosongkan untuk periode baru!`);
+      } else {
+        showToast(`Arsip TA ${tahunAjaran} (${semester}) berhasil disimpan permanen!`);
+      }
+    }
+
+    function openArchiveViewer(archiveId) {
+      const arc = appState.archives.find(a => a.id === archiveId);
+      if (!arc) return;
+
+      currentlyOpenedArchiveId = archiveId;
+      archiveViewerMode = 'rapor';
+
+      const dateFormatted = new Date(arc.createdAt).toLocaleDateString('id-ID', {
+        day: '2-digit', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit'
+      });
+
+      document.getElementById('viewer-archive-title').textContent =
+        `Arsip TA ${arc.tahunAjaran} — Semester ${arc.semester}`;
+      document.getElementById('viewer-archive-subtitle').textContent =
+        `${arc.note} • Diarsipkan pada ${dateFormatted}`;
+
+      const accessibleLevels = getAccessibleLevelsForCurrentUser();
+      const kelasSelect = document.getElementById('viewer-archive-kelas');
+      kelasSelect.innerHTML = accessibleLevels.map(lvl => `<option value="${lvl}">Tingkat ${lvl}</option>`).join('');
+      kelasSelect.value = accessibleLevels.includes('6 (Enam)') ? '6 (Enam)' : accessibleLevels[0];
+
+      switchArchiveViewerMode('rapor');
+      onViewerArchiveLevelChange();
+      openModal('modal-archive-viewer');
+    }
+
+    function switchArchiveViewerMode(mode) {
+      archiveViewerMode = mode;
+      const btnRapor = document.getElementById('viewer-mode-btn-rapor');
+      const btnLeger = document.getElementById('viewer-mode-btn-leger');
+      const paneRapor = document.getElementById('viewer-archive-rapor-pane');
+      const paneLeger = document.getElementById('viewer-archive-leger-pane');
+
+      if (mode === 'rapor') {
+        btnRapor.className = 'px-3 py-1.5 rounded-lg bg-[#0b2545] text-white transition';
+        btnLeger.className = 'px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition';
+        paneRapor.classList.remove('hidden');
+        paneLeger.classList.add('hidden');
+      } else {
+        btnLeger.className = 'px-3 py-1.5 rounded-lg bg-[#0b2545] text-white transition';
+        btnRapor.className = 'px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition';
+        paneLeger.classList.remove('hidden');
+        paneRapor.classList.add('hidden');
+      }
+    }
+
+    function onViewerArchiveLevelChange() {
+      const arc = appState.archives.find(a => a.id === currentlyOpenedArchiveId);
+      if (!arc) return;
+
+      const kelas = document.getElementById('viewer-archive-kelas').value;
+      const students = (arc.snapshot.students || []).filter(s => s.kelas === kelas);
+      const santriSelect = document.getElementById('viewer-archive-santri');
+
+      santriSelect.innerHTML = students.map((s, idx) =>
+        `<option value="${s.id}">${idx + 1}. ${s.nama}</option>`
+      ).join('');
+
+      renderOpenedArchiveRapor();
+      renderOpenedArchiveLeger();
+    }
+
+    function navigateViewerArchiveSantri(delta) {
+      const select = document.getElementById('viewer-archive-santri');
+      const nextIdx = select.selectedIndex + delta;
+      if (nextIdx >= 0 && nextIdx < select.options.length) {
+        select.selectedIndex = nextIdx;
+        renderOpenedArchiveRapor();
+      }
+    }
+
+    function buildArchivedRaporSheetHTML(arc, student) {
+      const snap = arc.snapshot;
+      const s = snap.settings;
+      const checkedIds = (snap.levelSubjects && snap.levelSubjects[student.kelas]) || [];
+      const activeSubs = (snap.subjects || []).filter(sub => checkedIds.includes(sub.id));
+
+      const classStudents = (snap.students || []).filter(st => st.kelas === student.kelas);
+      const classAvgs = {};
       activeSubs.forEach(sub => {
+        let sum = 0, count = 0;
+        classStudents.forEach(st => {
+          const val = parseFloat(st.scores[sub.id]);
+          if (!isNaN(val)) { sum += val; count++; }
+        });
+        classAvgs[sub.id] = count > 0 ? (sum / count) : null;
+      });
+
+      let total = 0, count = 0, sumClassAvg = 0, countClassAvg = 0;
+      activeSubs.forEach(sub => {
+        const val = parseFloat(student.scores[sub.id]);
+        if (!isNaN(val)) { total += val; count++; }
         if (classAvgs[sub.id] !== null && classAvgs[sub.id] !== undefined) {
           sumClassAvg += classAvgs[sub.id];
           countClassAvg++;
         }
       });
+
+      const average = count > 0 ? (total / count) : 0;
+      const overallPred = count > 0 ? getPredicateFromNumeric(average, 75) : { letter: '-', label: 'Belum Dinilai' };
+      const avgFinalDisplay = count > 0 ? `${average.toFixed(1)} (${overallPred.letter} - ${overallPred.label})` : '-';
       const avgOfClassAvgs = countClassAvg > 0 ? (sumClassAvg / countClassAvg).toFixed(1) : '-';
 
       const subjectRowsHtml = activeSubs.length > 0
@@ -1972,13 +2703,13 @@
               </tr>
             `;
           }).join('')
-        : `<tr><td colspan="5" style="text-align: center; padding: 10px; font-style: italic;">Belum ada mata pelajaran yang dicentang untuk Tingkat ${student.kelas}</td></tr>`;
+        : `<tr><td colspan="5" style="text-align: center; padding: 10px;">Tidak ada mata pelajaran aktif pada arsip tingkat ini</td></tr>`;
 
-      const programRowsHtml = appState.programs.map((prog, i) => {
-        const pGrade = student.programGrades[prog.id] || '';
+      const programRowsHtml = (snap.programs || []).map((prog, i) => {
+        const pGrade = (student.programGrades && student.programGrades[prog.id]) || '';
         const pPred = getPredicateFromLetter(pGrade);
         const gradeDisplay = pGrade ? `${pPred.letter} (${pPred.label})` : 'A/B';
-        const pDesc = student.programDescriptions[prog.id] || generateProgramDescription(student, prog);
+        const pDesc = (student.programDescriptions && student.programDescriptions[prog.id]) || generateProgramDescription(student, prog);
         return `
           <tr>
             <td style="text-align: center; width: 32px;">${i + 1}</td>
@@ -1989,45 +2720,29 @@
         `;
       }).join('');
 
-      const catatanFinal = student.customCatatan || generateCatatanWali(student);
-      const musyrifName = resolveMusyrifSignatureName(student);
-      const avgFinalDisplay = stats.count > 0
-        ? `${stats.average.toFixed(1)} (${stats.overallPredicate.letter} - ${stats.overallPredicate.label})`
-        : '-';
+      let musyrifName = (student.musyrif || '').trim();
+      if (!musyrifName) {
+        const assignedMusyrif = (snap.users || []).find(
+          u => u.role === 'musyrif' && Array.isArray(u.assignedLevels) && u.assignedLevels.includes(student.kelas)
+        );
+        musyrifName = assignedMusyrif ? assignedMusyrif.name : '........................';
+      }
 
       return `
         <div class="rapor-sheet">
-          <!-- KOP SURAT PESANTREN DENGAN LOGO GOOGLE DRIVE -->
           <div style="display: flex; align-items: center; gap: 12px; border-bottom: 3px double #000000; padding-bottom: 8px; margin-bottom: 10px;">
             <div style="width: 78px; height: 78px; flex-shrink: 0; display: flex; align-items: center; justify-content: center;">
-              <img
-                src="${LOGO_PRIMARY_URL}"
-                alt="Logo Al Firdaus"
-                style="width: 76px; height: 76px; object-fit: contain;"
-                onerror="handleLogoImageError(this)"
-              />
+              <img src="${LOGO_PRIMARY_URL}" alt="Logo Al Firdaus" style="width: 76px; height: 76px; object-fit: contain;" onerror="handleLogoImageError(this)" />
             </div>
-
             <div style="flex: 1; text-align: center;">
-              <div class="font-arab" style="font-size: 20pt; font-weight: bold; line-height: 1.1; color: #000;">
-                ${s.arabHeader}
-              </div>
-              <div style="font-size: 11pt; font-weight: bold; letter-spacing: 0.5px; margin-top: 2px;">
-                PONDOK PESANTREN
-              </div>
-              <div style="font-size: 13.5pt; font-weight: 900; letter-spacing: 0.3px; line-height: 1.15;">
-                AL FIRDAUS KEMILING BANDAR LAMPUNG
-              </div>
-              <div style="font-size: 10.5pt; font-weight: bold; font-style: italic; margin-top: 1px;">
-                ${s.motto}
-              </div>
-              <div style="font-size: 8.8pt; margin-top: 2px;">
-                ${s.alamat}
-              </div>
+              <div class="font-arab" style="font-size: 20pt; font-weight: bold; line-height: 1.1; color: #000;">${s.arabHeader}</div>
+              <div style="font-size: 11pt; font-weight: bold; letter-spacing: 0.5px; margin-top: 2px;">PONDOK PESANTREN</div>
+              <div style="font-size: 13.5pt; font-weight: 900; letter-spacing: 0.3px; line-height: 1.15;">AL FIRDAUS KEMILING BANDAR LAMPUNG</div>
+              <div style="font-size: 10.5pt; font-weight: bold; font-style: italic; margin-top: 1px;">${s.motto}</div>
+              <div style="font-size: 8.8pt; margin-top: 2px;">${s.alamat}</div>
             </div>
           </div>
 
-          <!-- IDENTITAS SANTRI -->
           <table style="width: 100%; font-size: 10.8pt; margin-bottom: 10px; border: none;">
             <tr>
               <td style="width: 13%; padding: 2px 0;">Nama</td>
@@ -2035,7 +2750,7 @@
               <td style="width: 45%; padding: 2px 0; font-weight: bold;">${student.nama}</td>
               <td style="width: 17%; padding: 2px 0;">Semester</td>
               <td style="width: 2%; padding: 2px 0;">:</td>
-              <td style="width: 21%; padding: 2px 0;">${s.semester}</td>
+              <td style="width: 21%; padding: 2px 0;">${arc.semester}</td>
             </tr>
             <tr>
               <td style="padding: 2px 0;">Tingkat</td>
@@ -2043,11 +2758,10 @@
               <td style="padding: 2px 0;">${student.kelas}</td>
               <td style="padding: 2px 0;">Tahun Ajaran</td>
               <td style="padding: 2px 0;">:</td>
-              <td style="padding: 2px 0;">${s.tahunAjaran}</td>
+              <td style="padding: 2px 0;">${arc.tahunAjaran}</td>
             </tr>
           </table>
 
-          <!-- BAGIAN I. PENILAIAN INTRAKURIKULER -->
           <div style="font-weight: bold; font-size: 10.8pt; margin-bottom: 5px; padding-left: 14px;">
             I. &nbsp;&nbsp;&nbsp; PENILAIAN INTRAKURIKULER
           </div>
@@ -2077,7 +2791,7 @@
               <tr>
                 <td colspan="3" style="text-align: center; font-weight: bold;">Jumlah</td>
                 <td style="text-align: center;">-</td>
-                <td style="text-align: center; font-weight: bold;">${stats.count > 0 ? stats.total : '-'}</td>
+                <td style="text-align: center; font-weight: bold;">${count > 0 ? total : '-'}</td>
               </tr>
               <tr>
                 <td colspan="3" style="text-align: center; font-weight: bold;">Rata-rata</td>
@@ -2087,7 +2801,6 @@
             </tbody>
           </table>
 
-          <!-- BAGIAN II. PENILAIAN PROGRAM -->
           <div style="font-weight: bold; font-size: 10.8pt; margin-bottom: 5px; padding-left: 14px;">
             ${s.judulBagian2}
           </div>
@@ -2106,7 +2819,6 @@
             </tbody>
           </table>
 
-          <!-- KOTAK CATATAN UNTUK WALI SANTRI -->
           <table class="rapor-table" style="margin-bottom: 16px;">
             <thead>
               <tr>
@@ -2116,13 +2828,12 @@
             <tbody>
               <tr>
                 <td style="padding: 8px 10px; font-style: italic; line-height: 1.42; text-align: justify;">
-                  ${catatanFinal}
+                  ${student.customCatatan || '-'}
                 </td>
               </tr>
             </tbody>
           </table>
 
-          <!-- BLOK TANDA TANGAN 3 KOLOM -->
           <div style="text-align: right; font-weight: bold; font-size: 10.8pt; margin-bottom: 5px; padding-right: 12px;">
             ${s.tanggalCetak}
           </div>
@@ -2148,748 +2859,218 @@
       `;
     }
 
-    function renderRaporPreview() {
-      const studentId = document.getElementById('preview-santri-select').value;
-      const student = appState.students.find(s => s.id === studentId);
-      const container = document.getElementById('rapor-preview-container');
+    function renderOpenedArchiveRapor() {
+      const arc = appState.archives.find(a => a.id === currentlyOpenedArchiveId);
+      const studentId = document.getElementById('viewer-archive-santri').value;
+      const pane = document.getElementById('viewer-archive-rapor-pane');
+      if (!arc) return;
 
+      const student = (arc.snapshot.students || []).find(s => s.id === studentId);
       if (!student) {
-        container.innerHTML = `<div class="bg-white p-8 rounded-xl text-slate-500">Belum ada data santri pada tingkat ini.</div>`;
+        pane.innerHTML = `<div class="bg-white p-8 rounded-xl text-slate-500">Tidak ada data santri pada tingkat arsip ini.</div>`;
         return;
       }
-
-      container.innerHTML = buildRaporSheetHTML(student);
+      pane.innerHTML = buildArchivedRaporSheetHTML(arc, student);
     }
 
-    function downloadSinglePDF() {
-      const studentId = document.getElementById('preview-santri-select').value;
-      const student = appState.students.find(s => s.id === studentId);
+    function renderOpenedArchiveLeger() {
+      const arc = appState.archives.find(a => a.id === currentlyOpenedArchiveId);
+      if (!arc) return;
+      const kelas = document.getElementById('viewer-archive-kelas').value;
+      const snap = arc.snapshot;
+      const checkedIds = (snap.levelSubjects && snap.levelSubjects[kelas]) || [];
+      const activeSubs = (snap.subjects || []).filter(sub => checkedIds.includes(sub.id));
+      const students = (snap.students || []).filter(s => s.kelas === kelas);
+      const table = document.getElementById('viewer-archive-leger-table');
+
+      let html = `
+        <thead class="bg-slate-100 border-b border-slate-300 text-xs uppercase text-slate-700">
+          <tr>
+            <th class="px-3 py-3 text-center w-10">No</th>
+            <th class="px-3 py-3 min-w-[180px]">Nama Santri</th>
+            ${activeSubs.map(sub => `<th class="px-2 py-2 text-center">${sub.name}</th>`).join('')}
+            <th class="px-3 py-2 text-center bg-sky-50">Rata² & Mutu</th>
+            <th class="px-3 py-2 min-w-[260px]">Catatan Wali Santri</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-200">
+      `;
+
+      if (students.length === 0) {
+        html += `<tr><td colspan="15" class="p-8 text-center text-slate-500">Tidak ada data santri pada Tingkat ${kelas} dalam arsip ini.</td></tr>`;
+      } else {
+        students.forEach((std, idx) => {
+          let total = 0, count = 0;
+          activeSubs.forEach(sub => {
+            const v = parseFloat(std.scores[sub.id]);
+            if (!isNaN(v)) { total += v; count++; }
+          });
+          const avg = count > 0 ? (total / count) : 0;
+          const pred = count > 0 ? getPredicateFromNumeric(avg, 75) : { letter: '-', label: '-', badgeClass: 'bg-slate-100 text-slate-500' };
+
+          html += `
+            <tr class="hover:bg-slate-50">
+              <td class="px-3 py-2.5 text-center text-slate-500">${idx + 1}</td>
+              <td class="px-3 py-2.5 font-bold text-slate-800">${std.nama}</td>
+              ${activeSubs.map(sub => {
+                const v = std.scores[sub.id];
+                const sp = getPredicateFromNumeric(v, sub.kkm);
+                return `<td class="px-2 py-2 text-center font-bold">${v !== undefined ? `${v} <span class="text-[10px] text-slate-500">(${sp.letter})</span>` : '-'}</td>`;
+              }).join('')}
+              <td class="px-3 py-2 text-center bg-sky-50/40">
+                <span class="font-extrabold text-[#0b2545]">${count > 0 ? avg.toFixed(1) : '-'}</span>
+                <span class="block text-[10px] font-bold">${count > 0 ? `${pred.letter} (${pred.label})` : ''}</span>
+              </td>
+              <td class="px-3 py-2 text-xs text-slate-600">${std.customCatatan || '-'}</td>
+            </tr>
+          `;
+        });
+      }
+
+      html += `</tbody>`;
+      table.innerHTML = html;
+    }
+
+    function downloadOpenedArchiveSinglePDF() {
+      const arc = appState.archives.find(a => a.id === currentlyOpenedArchiveId);
+      const studentId = document.getElementById('viewer-archive-santri').value;
+      if (!arc) return;
+      const student = (arc.snapshot.students || []).find(s => s.id === studentId);
       if (!student) return;
 
-      const element = document.querySelector('#rapor-preview-container .rapor-sheet');
-      showToast('Menyiapkan file PDF rapor...', 'info');
+      switchArchiveViewerMode('rapor');
+      const element = document.querySelector('#viewer-archive-rapor-pane .rapor-sheet');
+      showToast('Menyiapkan PDF Rapor Arsip...', 'info');
 
       const opt = {
         margin: 0,
-        filename: `Rapor_${student.nama.replace(/\s+/g, '_')}_Tingkat_${student.kelas}.pdf`,
+        filename: `Arsip_Rapor_${arc.tahunAjaran}_${arc.semester}_${student.nama.replace(/\s+/g, '_')}.pdf`,
         image: { type: 'jpeg', quality: 0.98 },
         html2canvas: { scale: 2, useCORS: true },
         jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
       };
 
       html2pdf().set(opt).from(element).save().then(() => {
-        showToast('PDF Rapor berhasil diunduh!');
+        showToast('PDF Rapor Arsip berhasil diunduh!');
       });
     }
 
-    function printAllClassRapor() {
-      const kelas = document.getElementById('preview-kelas-select').value;
-      const classStudents = appState.students.filter(s => s.kelas === kelas);
-      if (classStudents.length === 0) return;
-
-      const container = document.getElementById('rapor-preview-container');
-      container.innerHTML = classStudents.map(std => buildRaporSheetHTML(std)).join('');
-
-      showToast(`Menyiapkan cetak ${classStudents.length} rapor Tingkat ${kelas}...`, 'info');
-      setTimeout(() => {
-        window.print();
-        setTimeout(() => renderRaporPreview(), 500);
-      }, 400);
-    }
-
-    // =========================================================================
-    // 10. MODAL EDIT DESKRIPSI PROGRAM & CATATAN MANUAL PER SANTRI
-    // =========================================================================
-    let editingDetailStudentId = null;
-
-    function openEditSingleRaporModal(studentId = null) {
-      editingDetailStudentId = studentId || document.getElementById('preview-santri-select').value;
-      const student = appState.students.find(s => s.id === editingDetailStudentId);
-      if (!student) return;
-
-      document.getElementById('edit-detail-santri-name').textContent = `Edit Deskripsi & Catatan: ${student.nama}`;
-
-      // Tampilkan badge nilai & mutu huruf mapel aktif santri
-      const activeSubs = getActiveSubjectsForLevel(student.kelas);
-      const badgeContainer = document.getElementById('edit-detail-subject-badges');
-      badgeContainer.innerHTML = activeSubs.map(sub => {
-        const val = student.scores[sub.id];
-        const pred = getPredicateFromNumeric(val, sub.kkm);
-        return `
-          <span class="text-[11px] font-semibold px-2.5 py-1 rounded-lg border ${pred.badgeClass}">
-            ${sub.name}: <strong>${val !== undefined ? val : '-'}</strong> (${pred.letter} - ${pred.label})
-          </span>
-        `;
-      }).join('');
-
-      const progContainer = document.getElementById('edit-detail-programs-container');
-      progContainer.innerHTML = appState.programs.map(prog => {
-        const pGrade = student.programGrades[prog.id] || '';
-        const pPred = getPredicateFromLetter(pGrade);
-        const desc = student.programDescriptions[prog.id] || generateProgramDescription(student, prog);
-        return `
-          <div class="bg-slate-50/70 p-3 rounded-xl border border-slate-200 space-y-1.5">
-            <div class="flex items-center justify-between gap-2">
-              <label class="font-bold text-slate-700 text-xs sm:text-sm">
-                Program ${prog.name}
-                <span class="ml-1 text-[11px] px-2 py-0.5 rounded-full border ${pPred.badgeClass}">${pGrade ? `${pPred.letter} (${pPred.label})` : 'Belum dinilai'}</span>
-              </label>
-              <button type="button" onclick="resetSingleProgramDescInModal('${prog.id}')" class="text-[11px] text-[#134074] hover:underline font-bold">
-                Reset Otomatis
-              </button>
-            </div>
-            <textarea id="edit-prog-desc-${prog.id}" rows="2" class="w-full bg-white border border-slate-300 rounded-xl p-2.5 text-sm focus:ring-2 focus:ring-sky-600 outline-none">${desc}</textarea>
-          </div>
-        `;
-      }).join('');
-
-      const modeBadge = document.getElementById('edit-detail-mode-badge');
-      if (student.isManualCatatan) {
-        modeBadge.textContent = 'Diedit Manual';
-        modeBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800';
-      } else {
-        modeBadge.textContent = 'Otomatis';
-        modeBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
-      }
-
-      document.getElementById('edit-detail-catatan').value = student.customCatatan || generateCatatanWali(student);
-      openModal('modal-edit-rapor-detail');
-    }
-
-    function resetSingleProgramDescInModal(progId) {
-      const student = appState.students.find(s => s.id === editingDetailStudentId);
-      const program = appState.programs.find(p => p.id === progId);
-      if (!student || !program) return;
-      const el = document.getElementById(`edit-prog-desc-${progId}`);
-      if (el) el.value = generateProgramDescription(student, program);
-      showToast(`Deskripsi ${program.name} dikembalikan ke format otomatis`, 'info');
-    }
-
-    function markManualEditInModal() {
-      const modeBadge = document.getElementById('edit-detail-mode-badge');
-      modeBadge.textContent = 'Diedit Manual';
-      modeBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800';
-    }
-
-    function regenerateSingleSantriDescriptionInModal() {
-      const student = appState.students.find(s => s.id === editingDetailStudentId);
-      if (!student) return;
-
-      appState.programs.forEach(prog => {
-        const el = document.getElementById(`edit-prog-desc-${prog.id}`);
-        if (el) el.value = generateProgramDescription(student, prog);
-      });
-      document.getElementById('edit-detail-catatan').value = generateCatatanWali(student);
-      student.isManualCatatan = false;
-
-      const modeBadge = document.getElementById('edit-detail-mode-badge');
-      modeBadge.textContent = 'Otomatis';
-      modeBadge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
-
-      showToast('Deskripsi & catatan berhasil digenerate ulang otomatis!');
-    }
-
-    function saveSingleRaporDetailModal() {
-      const student = appState.students.find(s => s.id === editingDetailStudentId);
-      if (!student) return;
-
-      appState.programs.forEach(prog => {
-        const el = document.getElementById(`edit-prog-desc-${prog.id}`);
-        if (el) student.programDescriptions[prog.id] = el.value;
-      });
-
-      const newCatatan = document.getElementById('edit-detail-catatan').value;
-      const autoCatatan = generateCatatanWali(student);
-      student.customCatatan = newCatatan;
-      student.isManualCatatan = (newCatatan.trim() !== autoCatatan.trim());
-      student.updatedAt = Date.now();
-
-      saveState();
-      closeModal('modal-edit-rapor-detail');
-      renderGradeGrid();
-      renderRaporPreview();
-      showToast('Perubahan deskripsi & catatan rapor berhasil disimpan!');
-    }
-
-    // =========================================================================
-    // 11. EKSPOR & IMPOR EXCEL (.XLSX)
-    // =========================================================================
-    function exportLegerExcel() {
-      const kelas = document.getElementById('filter-kelas-input').value || getAccessibleLevelsForCurrentUser()[0];
-      const students = appState.students.filter(s => s.kelas === kelas);
-      const activeSubs = getActiveSubjectsForLevel(kelas);
+    function exportOpenedArchiveExcel() {
+      const arc = appState.archives.find(a => a.id === currentlyOpenedArchiveId);
+      if (!arc) return;
+      const kelas = document.getElementById('viewer-archive-kelas').value;
+      const snap = arc.snapshot;
+      const checkedIds = (snap.levelSubjects && snap.levelSubjects[kelas]) || [];
+      const activeSubs = (snap.subjects || []).filter(sub => checkedIds.includes(sub.id));
+      const students = (snap.students || []).filter(s => s.kelas === kelas);
 
       if (students.length === 0) {
-        showToast('Tidak ada data santri untuk diekspor', 'warning');
+        showToast('Tidak ada data santri pada tingkat arsip ini.', 'warning');
         return;
       }
 
-      const ranked = [...students].map(s => ({ ...s, stats: getStudentStats(s) }))
-        .sort((a, b) => b.stats.average - a.stats.average);
-
       const rows = students.map((std, idx) => {
-        const stats = getStudentStats(std);
-        const rank = ranked.findIndex(r => r.id === std.id) + 1;
+        let total = 0, count = 0;
         const rowObj = {
           'No': idx + 1,
+          'Tahun Pelajaran': arc.tahunAjaran,
+          'Semester': arc.semester,
           'NIS': std.nis || '-',
           'Nama Santri': std.nama,
-          'Tingkat': std.kelas,
-          'Musyrif/ah': resolveMusyrifSignatureName(std)
+          'Tingkat': std.kelas
         };
-
         activeSubs.forEach(sub => {
           const val = std.scores[sub.id];
           const pred = getPredicateFromNumeric(val, sub.kkm);
+          if (val !== undefined && val !== '') {
+            total += parseFloat(val);
+            count++;
+          }
           rowObj[`${sub.name} (Angka)`] = val !== undefined ? val : '';
           rowObj[`${sub.name} (Mutu)`] = val !== undefined ? `${pred.letter} (${pred.label})` : '-';
         });
-
-        rowObj['Jumlah Nilai'] = stats.count > 0 ? stats.total : 0;
-        rowObj['Rata-Rata'] = stats.count > 0 ? Number(stats.average.toFixed(2)) : 0;
-        rowObj['Predikat Mutu Rata-Rata'] = stats.count > 0 ? `${stats.overallPredicate.letter} (${stats.overallPredicate.label})` : '-';
-        rowObj['Peringkat Tingkat'] = rank;
-
-        appState.programs.forEach(prog => {
-          const g = std.programGrades[prog.id] || '';
-          const pPred = getPredicateFromLetter(g);
-          rowObj[`Mutu ${prog.name}`] = g ? `${pPred.letter} (${pPred.label})` : '-';
-          rowObj[`Keterangan ${prog.name}`] = std.programDescriptions[prog.id] || generateProgramDescription(std, prog);
-        });
-
-        rowObj['Catatan Wali Santri (Kesimpulan Kualitas & Kuantitas)'] = std.customCatatan || generateCatatanWali(std);
+        const avg = count > 0 ? total / count : 0;
+        const overallPred = count > 0 ? getPredicateFromNumeric(avg, 75) : { letter: '-', label: '-' };
+        rowObj['Jumlah'] = count > 0 ? total : 0;
+        rowObj['Rata-Rata'] = count > 0 ? Number(avg.toFixed(2)) : 0;
+        rowObj['Predikat Mutu'] = count > 0 ? `${overallPred.letter} (${overallPred.label})` : '-';
+        rowObj['Catatan Wali Santri'] = std.customCatatan || '-';
         return rowObj;
       });
 
       const wb = XLSX.utils.book_new();
       const ws = XLSX.utils.json_to_sheet(rows);
-      XLSX.utils.book_append_sheet(wb, ws, `Leger Tingkat ${kelas.replace(/[\\/?*[\]]/g, '')}`);
-
-      XLSX.writeFile(wb, `Leger_ERapor_AlFirdaus_${kelas.replace(/\s+/g, '_')}.xlsx`);
-      showToast('File Excel Leger Nilai & Mutu berhasil diunduh!');
+      XLSX.utils.book_append_sheet(wb, ws, `Arsip_${kelas.replace(/[\\/?*[\]]/g, '')}`);
+      XLSX.writeFile(wb, `Arsip_Leger_${arc.tahunAjaran}_${arc.semester}_${kelas.replace(/\s+/g, '_')}.xlsx`);
+      showToast('File Excel Arsip berhasil diunduh!');
     }
 
-    function downloadTemplateSantriExcel() {
-      const sample = [
-        { NIS: '20260605', Nama_Santri: 'Abdurrahman Bin Auf', Tingkat: '6 (Enam)', Nama_Wali: 'Bapak Auf', Musyrif: 'Ust. Ahmad Fauzi, S.Pd.' },
-        { NIS: '20260502', Nama_Santri: 'Khadijah Al-Kubro', Tingkat: '5 (Lima)', Nama_Wali: 'Bapak Khuwailid', Musyrif: 'Ustadzah Siti Fatimah, S.Pd.I.' },
-        { NIS: '20260102', Nama_Santri: 'Bilal Bin Rabah', Tingkat: '1 (Satu)', Nama_Wali: 'Bapak Rabah', Musyrif: 'Ust. Muhammad Ridwan' }
-      ];
-      const wb = XLSX.utils.book_new();
-      const ws = XLSX.utils.json_to_sheet(sample);
-      XLSX.utils.book_append_sheet(wb, ws, 'Template_Santri');
-      XLSX.writeFile(wb, 'Template_Impor_Santri_AlFirdaus.xlsx');
+    function downloadSingleArchiveJSON(archiveId) {
+      const arc = appState.archives.find(a => a.id === archiveId);
+      if (!arc) return;
+      const blob = new Blob([JSON.stringify(arc, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Arsip_ERapor_AlFirdaus_${arc.tahunAjaran}_${arc.semester}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Backup file arsip (.json) berhasil diunduh!');
     }
 
-    function importSantriFromExcel(event) {
+    function importArchiveJSON(event) {
       const file = event.target.files[0];
       if (!file) return;
-
-      const accessibleLevels = getAccessibleLevelsForCurrentUser();
-      const curUser = getCurrentUser();
 
       const reader = new FileReader();
       reader.onload = function (e) {
         try {
-          const data = new Uint8Array(e.target.result);
-          const workbook = XLSX.read(data, { type: 'array' });
-          const firstSheet = workbook.Sheets[workbook.SheetNames[0]];
-          const jsonRows = XLSX.utils.sheet_to_json(firstSheet);
-
-          let addedCount = 0;
-          jsonRows.forEach((row, idx) => {
-            const nama = row.Nama_Santri || row['Nama Santri'] || row.Nama || row.nama;
-            if (nama) {
-              const rawKelas = row.Tingkat || row.tingkat || row.Kelas || row.kelas || accessibleLevels[0];
-              const normalizedLvl = normalizeOfficialLevel(rawKelas);
-              if (!accessibleLevels.includes(normalizedLvl)) return;
-
-              const defaultMusyrif = curUser.role === 'musyrif' ? curUser.name : '';
-              const newStd = {
-                id: 'std_' + Date.now() + '_' + idx,
-                nis: String(row.NIS || row.nis || ''),
-                nama: String(nama).trim(),
-                kelas: normalizedLvl,
-                wali: String(row.Nama_Wali || row['Nama Wali'] || row.Wali || '').trim(),
-                musyrif: String(row.Musyrif || row.musyrif || defaultMusyrif).trim(),
-                scores: {},
-                programGrades: {},
-                programDescriptions: {},
-                customCatatan: '',
-                isManualCatatan: false,
-                updatedAt: Date.now()
-              };
-              newStd.customCatatan = generateCatatanWali(newStd);
-              appState.students.push(newStd);
-              addedCount++;
-            }
-          });
-
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed.snapshot || !parsed.tahunAjaran) {
+            throw new Error('Format file arsip tidak valid');
+          }
+          const copyArc = {
+            ...parsed,
+            id: 'arc_' + Date.now()
+          };
+          appState.archives.unshift(copyArc);
           saveState();
-          renderSantriTable();
-          renderGradeGrid();
-          showToast(`Berhasil mengimpor ${addedCount} santri baru!`);
+          renderArchiveTab();
+          showToast(`Arsip TA ${copyArc.tahunAjaran} (${copyArc.semester}) berhasil diimpor!`);
         } catch (err) {
-          showToast('Gagal membaca file Excel. Pastikan format sesuai template.', 'error');
+          showToast('File arsip JSON tidak valid.', 'error');
         }
         event.target.value = '';
       };
-      reader.readAsArrayBuffer(file);
+      reader.readAsText(file);
     }
 
-    // =========================================================================
-    // 12. TAB 3: CRUD DATA SANTRI
-    // =========================================================================
-    function renderSantriTable() {
-      const filterKelas = document.getElementById('santri-filter-kelas').value;
-      const query = document.getElementById('santri-search-box').value.toLowerCase();
-      const tbody = document.getElementById('santri-table-body');
-      const accessibleLevels = getAccessibleLevelsForCurrentUser();
+    function restoreArchiveToActive(archiveId) {
+      if (!isCurrentUserAdmin()) return;
+      const arc = appState.archives.find(a => a.id === archiveId);
+      if (!arc) return;
 
-      const filtered = appState.students.filter(s => {
-        if (!accessibleLevels.includes(s.kelas)) return false;
-        const matchKelas = filterKelas === 'ALL' || s.kelas === filterKelas;
-        const matchQuery = s.nama.toLowerCase().includes(query) || (s.nis || '').toLowerCase().includes(query);
-        return matchKelas && matchQuery;
-      });
-
-      if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" class="p-8 text-center text-slate-500">Data santri tidak ditemukan.</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = filtered.map((s, idx) => {
-        const stats = getStudentStats(s);
-        const pred = stats.overallPredicate;
-        const musyrifDisplay = resolveMusyrifSignatureName(s);
-        return `
-          <tr class="hover:bg-slate-50">
-            <td class="px-4 py-3 text-slate-500">${idx + 1}</td>
-            <td class="px-4 py-3 font-mono text-xs text-slate-600">${s.nis || '-'}</td>
-            <td class="px-4 py-3 font-bold text-slate-800">${s.nama}</td>
-            <td class="px-4 py-3"><span class="px-2.5 py-1 rounded-full bg-sky-50 text-[#134074] border border-sky-200 text-xs font-bold">${s.kelas}</span></td>
-            <td class="px-4 py-3 text-slate-600 text-xs font-medium">${musyrifDisplay}</td>
-            <td class="px-4 py-3 text-center">
-              ${stats.count > 0
-                ? `<span class="font-extrabold text-slate-800 mr-1.5">${stats.average.toFixed(1)}</span><span class="text-[11px] font-bold px-2 py-0.5 rounded-full border ${pred.badgeClass}">${pred.letter} • ${pred.label}</span>`
-                : '<span class="text-slate-400">-</span>'}
-            </td>
-            <td class="px-4 py-3 text-right space-x-1">
-              <button onclick="jumpToStudentRapor('${s.id}')" class="p-1.5 text-[#134074] hover:bg-sky-50 rounded-lg" title="Lihat Rapor">
-                <i data-lucide="file-text" class="w-4 h-4"></i>
-              </button>
-              <button onclick="openSantriModal('${s.id}')" class="p-1.5 text-amber-700 hover:bg-amber-50 rounded-lg" title="Edit Santri">
-                <i data-lucide="edit" class="w-4 h-4"></i>
-              </button>
-              <button onclick="deleteSantri('${s.id}')" class="p-1.5 text-rose-600 hover:bg-rose-50 rounded-lg" title="Hapus Santri">
-                <i data-lucide="trash-2" class="w-4 h-4"></i>
-              </button>
-            </td>
-          </tr>
-        `;
-      }).join('');
-      lucide.createIcons();
-    }
-
-    function openSantriModal(studentId = null) {
-      const kelasSelect = document.getElementById('form-santri-kelas');
-      const accessibleLevels = getAccessibleLevelsForCurrentUser();
-      kelasSelect.innerHTML = accessibleLevels.map(lvl => `<option value="${lvl}">${lvl}</option>`).join('');
-
-      const curUser = getCurrentUser();
-
-      if (studentId) {
-        const s = appState.students.find(item => item.id === studentId);
-        document.getElementById('modal-santri-title').textContent = 'Edit Data Santri';
-        document.getElementById('form-santri-id').value = s.id;
-        document.getElementById('form-santri-nis').value = s.nis || '';
-        document.getElementById('form-santri-nama').value = s.nama;
-        kelasSelect.value = normalizeOfficialLevel(s.kelas);
-        document.getElementById('form-santri-wali').value = s.wali || '';
-        document.getElementById('form-santri-musyrif').value = s.musyrif || '';
-      } else {
-        document.getElementById('modal-santri-title').textContent = 'Tambah Data Santri Baru';
-        document.getElementById('form-santri-id').value = '';
-        document.getElementById('form-santri-nis').value = '';
-        document.getElementById('form-santri-nama').value = '';
-        const activeFilter = document.getElementById('santri-filter-kelas').value;
-        kelasSelect.value = (activeFilter && activeFilter !== 'ALL' && accessibleLevels.includes(activeFilter)) ? activeFilter : accessibleLevels[0];
-        document.getElementById('form-santri-wali').value = '';
-        document.getElementById('form-santri-musyrif').value = curUser.role === 'musyrif' ? curUser.name : '';
-      }
-      openModal('modal-santri');
-    }
-
-    function saveSantriForm() {
-      const id = document.getElementById('form-santri-id').value;
-      const nis = document.getElementById('form-santri-nis').value.trim();
-      const nama = document.getElementById('form-santri-nama').value.trim();
-      const kelas = normalizeOfficialLevel(document.getElementById('form-santri-kelas').value);
-      const wali = document.getElementById('form-santri-wali').value.trim();
-      const musyrif = document.getElementById('form-santri-musyrif').value.trim();
-
-      if (!nama) {
-        showToast('Nama santri wajib diisi!', 'warning');
-        return;
-      }
-
-      if (id) {
-        const s = appState.students.find(item => item.id === id);
-        if (s) {
-          s.nis = nis;
-          s.nama = nama;
-          s.kelas = kelas;
-          s.wali = wali;
-          s.musyrif = musyrif;
-          s.updatedAt = Date.now();
-        }
-      } else {
-        const newStudent = {
-          id: 'std_' + Date.now(),
-          nis,
-          nama,
-          kelas,
-          wali,
-          musyrif,
-          scores: {},
-          programGrades: {},
-          programDescriptions: {},
-          customCatatan: '',
-          isManualCatatan: false,
-          updatedAt: Date.now()
-        };
-        newStudent.customCatatan = generateCatatanWali(newStudent);
-        appState.students.push(newStudent);
-      }
-
-      saveState();
-      renderSantriTable();
-      renderGradeGrid();
-      closeModal('modal-santri');
-      showToast('Data santri berhasil disimpan!');
-    }
-
-    function deleteSantri(id) {
-      appState.students = appState.students.filter(s => s.id !== id);
-      saveState();
-      renderSantriTable();
-      renderGradeGrid();
-      showToast('Data santri telah dihapus.', 'info');
-    }
-
-    // =========================================================================
-    // 13. TAB 4: MANAJEMEN AKUN MUSYRIF / MUSYRIFAH OLEH ADMIN
-    // =========================================================================
-    function renderMusyrifTable() {
-      const tbody = document.getElementById('musyrif-table-body');
-      const musyrifList = appState.users.filter(u => u.role === 'musyrif');
-
-      if (musyrifList.length === 0) {
-        tbody.innerHTML = `
-          <tr>
-            <td colspan="6" class="p-10 text-center space-y-2">
-              <div class="text-slate-700 font-bold">Belum ada akun Musyrif / Musyrifah yang dibuat</div>
-              <p class="text-xs text-slate-500">Klik tombol <strong>"Buat Akun Musyrif/ah Baru"</strong> di pojok kanan atas untuk membuatkan akun login & tingkat binaan untuk para Musyrif/Musyrifah.</p>
-            </td>
-          </tr>
-        `;
-        return;
-      }
-
-      tbody.innerHTML = musyrifList.map((u, idx) => {
-        const binaanBadge = (!u.assignedLevels || u.assignedLevels.length === 0)
-          ? '<span class="px-2.5 py-1 rounded-full bg-sky-50 text-[#134074] border border-sky-200 text-xs font-bold">Semua Tingkat (1 - 6)</span>'
-          : u.assignedLevels.map(lvl => `<span class="inline-block mr-1 mb-1 px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-semibold">${lvl}</span>`).join('');
-
-        return `
-          <tr class="hover:bg-slate-50">
-            <td class="px-4 py-3 text-slate-500">${idx + 1}</td>
-            <td class="px-4 py-3 font-bold text-slate-800">${u.name}</td>
-            <td class="px-4 py-3 font-mono text-xs text-slate-700 bg-slate-50/50">${u.username}</td>
-            <td class="px-4 py-3 font-mono text-xs text-slate-700">${u.password}</td>
-            <td class="px-4 py-3">${binaanBadge}</td>
-            <td class="px-4 py-3 text-right space-x-1">
-              <button onclick="openMusyrifModal('${u.id}')" class="p-1.5 text-sky-700 hover:bg-sky-50 rounded-lg" title="Edit Akun Musyrif/ah">
-                <i data-lucide="edit" class="w-4 h-4"></i>
-              </button>
-              <button onclick="deleteMusyrifAccount('${u.id}')" class="p-1.5 text-rose-600 hover:bg-rose-50 rounded-lg" title="Hapus Akun">
-                <i data-lucide="trash-2" class="w-4 h-4"></i>
-              </button>
-            </td>
-          </tr>
-        `;
-      }).join('');
-      lucide.createIcons();
-    }
-
-    function openMusyrifModal(userId = null) {
-      const boxContainer = document.getElementById('musyrif-levels-checkboxes');
-      let existing = null;
-
-      if (userId) {
-        existing = appState.users.find(u => u.id === userId);
-        document.getElementById('modal-musyrif-title').textContent = 'Edit Akun Musyrif / Musyrifah';
-        document.getElementById('form-musyrif-id').value = existing.id;
-        document.getElementById('form-musyrif-nama').value = existing.name;
-        document.getElementById('form-musyrif-username').value = existing.username;
-        document.getElementById('form-musyrif-password').value = existing.password;
-        document.getElementById('form-musyrif-all-levels').checked = (!existing.assignedLevels || existing.assignedLevels.length === 0);
-      } else {
-        document.getElementById('modal-musyrif-title').textContent = 'Buat Akun Musyrif / Musyrifah Baru';
-        document.getElementById('form-musyrif-id').value = '';
-        document.getElementById('form-musyrif-nama').value = '';
-        document.getElementById('form-musyrif-username').value = '';
-        document.getElementById('form-musyrif-password').value = '';
-        document.getElementById('form-musyrif-all-levels').checked = false;
-      }
-
-      boxContainer.innerHTML = OFFICIAL_LEVELS.map(lvl => {
-        const checked = existing && Array.isArray(existing.assignedLevels) && existing.assignedLevels.includes(lvl) ? 'checked' : '';
-        return `
-          <label class="flex items-center gap-2 text-xs text-slate-700 cursor-pointer p-1.5 bg-white border border-slate-200 rounded-lg">
-            <input type="checkbox" class="musyrif-level-cb rounded text-sky-700" value="${lvl}" ${checked}>
-            <span class="font-semibold">${lvl}</span>
-          </label>
-        `;
-      }).join('');
-
-      toggleMusyrifLevelCheckboxes();
-      openModal('modal-musyrif');
-    }
-
-    function toggleMusyrifLevelCheckboxes() {
-      const allChecked = document.getElementById('form-musyrif-all-levels').checked;
-      const box = document.getElementById('musyrif-levels-checkboxes');
-      box.style.opacity = allChecked ? '0.45' : '1';
-      box.style.pointerEvents = allChecked ? 'none' : 'auto';
-    }
-
-    function saveMusyrifForm() {
-      const id = document.getElementById('form-musyrif-id').value;
-      const name = document.getElementById('form-musyrif-nama').value.trim();
-      const username = document.getElementById('form-musyrif-username').value.trim();
-      const password = document.getElementById('form-musyrif-password').value.trim();
-      const isAllLevels = document.getElementById('form-musyrif-all-levels').checked;
-      const selectedLevels = isAllLevels
-        ? []
-        : Array.from(document.querySelectorAll('.musyrif-level-cb:checked')).map(cb => cb.value);
-
-      if (!name || !username || !password) {
-        showToast('Nama, Username, dan Password wajib diisi!', 'warning');
-        return;
-      }
-
-      if (!isAllLevels && selectedLevels.length === 0) {
-        showToast('Pilih minimal 1 tingkat binaan atau centang Akses Semua Tingkat.', 'warning');
-        return;
-      }
-
-      const duplicate = appState.users.find(
-        u => u.username.toLowerCase() === username.toLowerCase() && u.id !== id
-      );
-      if (duplicate) {
-        showToast('Username sudah digunakan akun lain. Gunakan username berbeda.', 'error');
-        return;
-      }
-
-      if (id) {
-        const u = appState.users.find(item => item.id === id);
-        if (u) {
-          u.name = name;
-          u.username = username;
-          u.password = password;
-          u.assignedLevels = selectedLevels;
-        }
-      } else {
-        appState.users.push({
-          id: 'usr_' + Date.now(),
-          username,
-          password,
-          name,
-          role: 'musyrif',
-          assignedLevels: selectedLevels
-        });
-      }
-
-      saveState();
-      renderMusyrifTable();
-      closeModal('modal-musyrif');
-      showToast(`Akun Musyrif/ah "${name}" berhasil disimpan!`);
-    }
-
-    function deleteMusyrifAccount(userId) {
-      appState.users = appState.users.filter(u => u.id !== userId);
-      saveState();
-      renderMusyrifTable();
-      showToast('Akun Musyrif/ah telah dihapus.', 'info');
-    }
-
-    function openChangeAdminPasswordModal() {
-      const admin = appState.users.find(u => u.role === 'admin') || getCurrentUser();
-      document.getElementById('admin-edit-nama').value = admin.name;
-      document.getElementById('admin-edit-user').value = admin.username;
-      document.getElementById('admin-edit-pass').value = admin.password;
-      openModal('modal-admin-pass');
-    }
-
-    function saveAdminCredentials() {
-      const admin = appState.users.find(u => u.role === 'admin') || getCurrentUser();
-      const nama = document.getElementById('admin-edit-nama').value.trim();
-      const username = document.getElementById('admin-edit-user').value.trim();
-      const password = document.getElementById('admin-edit-pass').value.trim();
-
-      if (!nama || !username || !password) {
-        showToast('Semua kolom akun admin wajib diisi!', 'warning');
-        return;
-      }
-
-      admin.name = nama;
-      admin.username = username;
-      admin.password = password;
-      saveState();
-
-      if (currentUserId === admin.id) {
-        document.getElementById('active-user-name').textContent = admin.name;
-        document.getElementById('active-user-avatar').textContent = admin.name.charAt(0).toUpperCase();
-      }
-      closeModal('modal-admin-pass');
-      showToast('Username & Password Admin berhasil diperbarui!');
-    }
-
-    // =========================================================================
-    // 14. TAB 5: PENGATURAN CHECKLIST KURIKULUM PER TINGKAT & KOP RAPOR
-    // =========================================================================
-    function renderSettingsTab() {
-      const s = appState.settings;
-      document.getElementById('set-arab').value = s.arabHeader;
-      document.getElementById('set-nama-pondok').value = s.namaPondok;
-      document.getElementById('set-motto').value = s.motto;
-      document.getElementById('set-alamat').value = s.alamat;
-      document.getElementById('set-semester').value = s.semester;
-      document.getElementById('set-tahun').value = s.tahunAjaran;
-      document.getElementById('set-tanggal').value = s.tanggalCetak;
-      document.getElementById('set-mudir').value = s.mudir;
-      document.getElementById('set-judul-bagian2').value = s.judulBagian2;
-
-      const selectedLevel = document.getElementById('settings-curriculum-level').value || '6 (Enam)';
-      const checkedIds = appState.levelSubjects[selectedLevel] || [];
-
-      document.getElementById('settings-subject-checklist').innerHTML = appState.subjects.map((sub, i) => {
-        const isChecked = checkedIds.includes(sub.id);
-        const isOfficial = OFFICIAL_SUBJECT_CATALOG.includes(sub.name);
-        return `
-          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border transition ${isChecked ? 'bg-sky-50/80 border-sky-300' : 'bg-slate-50 border-slate-200'}">
-            <label class="flex items-center gap-2.5 flex-1 cursor-pointer">
-              <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleSubjectForLevel('${selectedLevel}', '${sub.id}', this.checked)" class="w-4 h-4 rounded text-sky-700">
-              <span class="text-xs font-bold text-slate-400 w-4">${i + 1}.</span>
-              ${isOfficial
-                ? `<span class="text-sm font-bold text-slate-800">${sub.name}</span>`
-                : `<input type="text" value="${sub.name}" onchange="updateSubject('${sub.id}', 'name', this.value)" class="bg-white border border-slate-300 rounded-lg px-2 py-1 text-sm font-bold w-full max-w-[200px]">`
-              }
-            </label>
-            <div class="flex items-center gap-1.5">
-              <span class="text-xs text-slate-500">KKM:</span>
-              <input type="number" value="${sub.kkm}" onchange="updateSubject('${sub.id}', 'kkm', this.value)" class="w-16 bg-white border border-slate-300 rounded-lg px-2 py-1 text-sm text-center font-bold">
-              ${!isOfficial ? `<button onclick="deleteSubject('${sub.id}')" class="p-1.5 text-rose-600 hover:bg-rose-50 rounded-lg" title="Hapus Mapel Kustom"><i data-lucide="trash-2" class="w-4 h-4"></i></button>` : ''}
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      document.getElementById('settings-program-list').innerHTML = appState.programs.map((prog, i) => `
-        <div class="flex items-center gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
-          <span class="text-xs font-bold text-slate-400 w-5">${i + 1}.</span>
-          <input type="text" value="${prog.name}" onchange="updateProgram('${prog.id}', this.value)" class="flex-1 bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-sm font-semibold">
-          <button onclick="deleteProgram('${prog.id}')" class="p-1.5 text-rose-600 hover:bg-rose-50 rounded-lg" title="Hapus Program">
-            <i data-lucide="trash-2" class="w-4 h-4"></i>
-          </button>
-        </div>
-      `).join('');
-
-      lucide.createIcons();
-    }
-
-    function saveKopSettings() {
-      appState.settings.arabHeader = document.getElementById('set-arab').value;
-      appState.settings.namaPondok = document.getElementById('set-nama-pondok').value;
-      appState.settings.motto = document.getElementById('set-motto').value;
-      appState.settings.alamat = document.getElementById('set-alamat').value;
-      appState.settings.semester = document.getElementById('set-semester').value;
-      appState.settings.tahunAjaran = document.getElementById('set-tahun').value;
-      appState.settings.tanggalCetak = document.getElementById('set-tanggal').value;
-      appState.settings.mudir = document.getElementById('set-mudir').value;
-      appState.settings.judulBagian2 = document.getElementById('set-judul-bagian2').value;
+      const snap = JSON.parse(JSON.stringify(arc.snapshot));
+      appState.settings = snap.settings;
+      appState.subjects = snap.subjects;
+      appState.levelSubjects = snap.levelSubjects;
+      appState.programs = snap.programs;
+      appState.students = snap.students;
 
       saveState();
       updateHeaderInfo();
-      showToast('Pengaturan kop & identitas rapor disimpan!');
-    }
-
-    function addNewCustomSubject() {
-      const selectedLevel = document.getElementById('settings-curriculum-level').value || '6 (Enam)';
-      const newId = 'sub_' + Date.now();
-      appState.subjects.push({
-        id: newId,
-        name: 'Mapel Tambahan',
-        kkm: 75
-      });
-      if (!Array.isArray(appState.levelSubjects[selectedLevel])) {
-        appState.levelSubjects[selectedLevel] = [];
-      }
-      appState.levelSubjects[selectedLevel].push(newId);
-
-      saveState();
-      renderSettingsTab();
+      populateClassFilters();
       renderQuickLevelChecklist();
       renderGradeGrid();
-      showToast('Mata pelajaran tambahan ditambahkan & langsung dicentang!');
+      showToast(`Data arsip TA ${arc.tahunAjaran} (${arc.semester}) berhasil dipulihkan ke lembar aktif!`);
     }
 
-    function updateSubject(id, field, val) {
-      const sub = appState.subjects.find(s => s.id === id);
-      if (sub) {
-        sub[field] = field === 'kkm' ? Number(val) : val;
-        saveState();
-        renderQuickLevelChecklist();
-        renderGradeGrid();
-      }
-    }
-
-    function deleteSubject(id) {
-      appState.subjects = appState.subjects.filter(s => s.id !== id);
-      OFFICIAL_LEVELS.forEach(lvl => {
-        if (Array.isArray(appState.levelSubjects[lvl])) {
-          appState.levelSubjects[lvl] = appState.levelSubjects[lvl].filter(item => item !== id);
-        }
-      });
+    function deleteArchiveRecord(archiveId) {
+      if (!isCurrentUserAdmin()) return;
+      appState.archives = appState.archives.filter(a => a.id !== archiveId);
       saveState();
-      renderSettingsTab();
-      renderQuickLevelChecklist();
-      renderGradeGrid();
-    }
-
-    function addNewProgram() {
-      appState.programs.push({
-        id: 'prog_' + Date.now(),
-        name: 'Program Baru'
-      });
-      saveState();
-      renderSettingsTab();
-      showToast('Program kepesantrenan baru ditambahkan!');
-    }
-
-    function updateProgram(id, val) {
-      const prog = appState.programs.find(p => p.id === id);
-      if (prog) {
-        prog.name = val;
-        saveState();
-      }
-    }
-
-    function deleteProgram(id) {
-      appState.programs = appState.programs.filter(p => p.id !== id);
-      saveState();
-      renderSettingsTab();
+      renderArchiveTab();
+      showToast('Arsip berhasil dihapus.', 'info');
     }
 
     // =========================================================================

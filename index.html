@@ -6,18 +6,15 @@
   <meta name="color-scheme" content="light dark" />
   <title>E-Rapor Pondok Pesantren Al Firdaus Kemiling Bandar Lampung</title>
 
-  <!-- Preconnect untuk Mempercepat Koneksi CDN, Gambar & Firebase -->
-  <link rel="preconnect" href="https://lh3.googleusercontent.com" crossorigin>
-  <link rel="preconnect" href="https://drive.google.com" crossorigin>
+  <!-- Preconnect untuk Mempercepat Koneksi CDN & Firebase -->
   <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
   <link rel="preconnect" href="https://firestore.googleapis.com" crossorigin>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <!-- Favicon Resmi Pondok Pesantren Al Firdaus (ID: 1rvowKkR7zfzgOp_cJos0WD9zrreAcc6F) -->
-  <link id="app-favicon" rel="icon" type="image/png" href="https://lh3.googleusercontent.com/d/1rvowKkR7zfzgOp_cJos0WD9zrreAcc6F=s128" />
-  <link rel="shortcut icon" href="https://lh3.googleusercontent.com/d/1rvowKkR7zfzgOp_cJos0WD9zrreAcc6F=s128" />
-  <link rel="apple-touch-icon" href="https://lh3.googleusercontent.com/d/1rvowKkR7zfzgOp_cJos0WD9zrreAcc6F=s256" />
+  <!-- Favicon Resmi Pondok Pesantren Al Firdaus -->
+  <link id="app-favicon" rel="icon" type="image/png" href="https://lh3.googleusercontent.com/d/1rvowKkR7zfzgOp_cJos0WD9zrreAcc6F" />
+  <link rel="apple-touch-icon" href="https://lh3.googleusercontent.com/d/1rvowKkR7zfzgOp_cJos0WD9zrreAcc6F" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -187,14 +184,13 @@
     
     <!-- SISI KIRI: FOTO PESANTREN + TEKS MOTIVASI OTOMATIS DI POJOK KIRI BAWAH -->
     <div class="relative w-full lg:w-[55%] xl:w-[58%] min-h-[320px] sm:min-h-[390px] lg:min-h-screen overflow-hidden bg-[#062c22] flex flex-col justify-between select-none shrink-0">
-      <!-- Gambar Utama Halaman Login dari Google Drive (ID: 1udq16X3Iuh11SHRlP3Cr8rWSdInBCNsg) -->
+      <!-- Gambar Utama Pesantren dari Google Drive Direct Link dengan Fallback Berlapis -->
       <img
         id="login-hero-img"
-        src="https://lh3.googleusercontent.com/d/1udq16X3Iuh11SHRlP3Cr8rWSdInBCNsg=w1600"
+        src="https://lh3.googleusercontent.com/d/1udq16X3Iuh11SHRlP3Cr8rWSdInBCNsg"
         alt="Pondok Pesantren Al Firdaus Kemiling Bandar Lampung"
         loading="eager"
         decoding="async"
-        referrerpolicy="no-referrer"
         onerror="handleHeroImageError(this)"
         class="absolute inset-0 w-full h-full object-cover object-center scale-100 transition-transform duration-1000 hover:scale-105"
       />
@@ -242,22 +238,21 @@
       </div>
     </div>
 
-    <!-- SISI KANAN: FORM LOGIN -->
+    <!-- SISI KANAN: FORM LOGIN & AKSES CEPAT 3 PERAN -->
     <div class="w-full lg:w-[45%] xl:w-[42%] flex flex-col justify-center px-6 py-8 sm:px-10 lg:px-12 xl:px-14 bg-white">
       <div class="max-w-md w-full mx-auto space-y-5">
-        <!-- Kop Lembaga & Logo Resmi (ID: 1rvowKkR7zfzgOp_cJos0WD9zrreAcc6F) -->
+        <!-- Kop Lembaga & Logo Resmi -->
         <div class="flex items-center gap-3.5">
           <div class="w-16 h-16 sm:w-18 sm:h-18 rounded-2xl bg-white p-1.5 shadow-md ring-2 ring-amber-400/70 flex items-center justify-center shrink-0 overflow-hidden">
             <img
-              src="https://lh3.googleusercontent.com/d/1rvowKkR7zfzgOp_cJos0WD9zrreAcc6F=s256"
+              src="https://lh3.googleusercontent.com/d/1rvowKkR7zfzgOp_cJos0WD9zrreAcc6F"
               alt="Logo Pondok Pesantren Al Firdaus"
-              referrerpolicy="no-referrer"
               class="w-full h-full object-contain rounded-xl"
               onerror="handleLogoImageError(this)"
             />
           </div>
           <div>
-            <div class="font-arab text-xl sm:text-2xl text-[#065f46] leading-tight">معهد التربية الإسلامية الفردوس</div>
+            <div class="font-arab text-xl sm:text-2xl text-[#065f46] leading-tight">???? ??????? ????????? ???????</div>
             <h1 class="text-base sm:text-lg font-extrabold text-[#0b2545] tracking-tight leading-snug">PONDOK PESANTREN AL FIRDAUS</h1>
             <p class="text-xs text-slate-500 font-medium">Portal E-Rapor Digital • Kemiling Bandar Lampung</p>
           </div>
@@ -321,9 +316,8 @@
         <div class="flex items-center gap-2.5 sm:gap-3">
           <div class="w-10 h-10 sm:w-11 sm:h-11 bg-white rounded-full p-1 flex items-center justify-center shrink-0 shadow-md ring-2 ring-amber-400 overflow-hidden">
             <img
-              src="https://lh3.googleusercontent.com/d/1rvowKkR7zfzgOp_cJos0WD9zrreAcc6F=s256"
+              src="https://lh3.googleusercontent.com/d/1rvowKkR7zfzgOp_cJos0WD9zrreAcc6F"
               alt="Logo Al Firdaus"
-              referrerpolicy="no-referrer"
               class="w-full h-full object-contain rounded-full"
               onerror="handleLogoImageError(this)"
             />
@@ -415,6 +409,7 @@
       <!-- TAB 1: INPUT NILAI CEPAT                                           -->
       <!-- ================================================================== -->
       <section id="tab-input-nilai" class="tab-section space-y-4 sm:space-y-5">
+        <!-- Banner Pengingat dari Admin 2 untuk Musyrif / Guru -->
         <div id="musyrif-reminder-alert-box" class="hidden bg-amber-50 border border-amber-300 rounded-2xl p-4 space-y-2"></div>
 
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-2.5 sm:gap-4" id="level-summary-cards"></div>
@@ -479,6 +474,7 @@
       <!-- TAB 2: MONITORING & KONTROL KELENGKAPAN RAPOR (ADMIN 1 & ADMIN 2)  -->
       <!-- ================================================================== -->
       <section id="tab-monitoring-rapor" class="tab-section hidden space-y-5 animate-fade-in">
+        <!-- Header Panel Pengawasan Admin 2 -->
         <div class="bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-300/80 rounded-2xl p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div class="flex items-start gap-3.5">
             <div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
@@ -498,8 +494,10 @@
           </div>
         </div>
 
+        <!-- Kartu Statistik Monitoring -->
         <div id="monitoring-summary-cards" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
 
+        <!-- Bar Filter Status & Tingkat -->
         <div class="bg-white p-4 rounded-2xl shadow-xs border border-slate-200/90 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div id="monitoring-status-pills" class="flex flex-wrap gap-2"></div>
@@ -515,6 +513,7 @@
           </div>
         </div>
 
+        <!-- Tabel Monitoring Santri -->
         <div class="bg-white rounded-2xl shadow-xs border border-slate-200/90 overflow-hidden">
           <div class="overflow-x-auto">
             <table class="w-full text-sm text-left" id="monitoring-table"></table>
@@ -710,6 +709,7 @@
 
           <!-- Kolom Kanan: Live Preview Kop Surat & Kurikulum -->
           <div class="xl:col-span-5 space-y-6">
+            <!-- Live Preview Kop Surat Rapor -->
             <div class="bg-white p-5 rounded-2xl shadow-xs border border-slate-200/90 space-y-3">
               <div class="flex items-center justify-between">
                 <span class="text-xs font-extrabold uppercase tracking-wider text-[#065f46] flex items-center gap-2">
@@ -723,6 +723,7 @@
               <div id="live-kop-preview-wrapper" class="border border-slate-300 rounded-xl p-4 bg-white text-black overflow-x-auto"></div>
             </div>
 
+            <!-- Checklist Mapel & KKM Per Tingkat -->
             <div class="bg-white p-5 rounded-2xl shadow-xs border border-slate-200/90 space-y-4">
               <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
                 <h3 class="font-extrabold text-sm text-slate-800 flex items-center gap-2">
@@ -770,7 +771,7 @@
   <!-- MODALS                                                               -->
   <!-- ==================================================================== -->
 
-  <!-- MODAL RINCIAN & KIRIM PENGINGAT MONITORING -->
+  <!-- MODAL RINCIAN & KIRIM PENGINGAT MONITORING (ADMIN 2 & ADMIN 1) -->
   <div id="modal-monitoring-detail" class="no-print hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl shadow-xl max-w-xl w-full p-6 space-y-4 max-h-[90vh] overflow-y-auto border border-slate-200">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
@@ -961,7 +962,7 @@
     </div>
   </div>
 
-  <!-- MODAL BUAT / EDIT AKUN PENGGUNA -->
+  <!-- MODAL BUAT / EDIT AKUN PENGGUNA (MUSYRIF/AH & ADMIN 2) -->
   <div id="modal-musyrif" class="no-print hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl shadow-xl max-w-lg w-full p-6 space-y-4 border border-slate-200">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
@@ -1351,13 +1352,11 @@ service cloud.firestore {
     }
 
     // =========================================================================
-    // 4. LOGO, FAVICON & HERO IMAGE HANDLERS (GOOGLE DRIVE FILE ID)
+    // 4. LOGO & HERO IMAGE FALLBACK HANDLERS
     // =========================================================================
-    // File ID Gambar Halaman Awal/Login: 1udq16X3Iuh11SHRlP3Cr8rWSdInBCNsg
-    const HERO_DRIVE_ID = '1udq16X3Iuh11SHRlP3Cr8rWSdInBCNsg';
-    const HERO_PRIMARY_URL = `https://lh3.googleusercontent.com/d/${HERO_DRIVE_ID}=w1600`;
-    const HERO_SECONDARY_URL = `https://drive.google.com/thumbnail?id=${HERO_DRIVE_ID}&sz=w1600`;
-    const HERO_TERTIARY_URL = `https://drive.google.com/uc?export=view&id=${HERO_DRIVE_ID}`;
+    const HERO_PRIMARY_URL = 'https://lh3.googleusercontent.com/d/1udq16X3Iuh11SHRlP3Cr8rWSdInBCNsg';
+    const HERO_SECONDARY_URL = 'https://drive.google.com/uc?export=view&id=1udq16X3Iuh11SHRlP3Cr8rWSdInBCNsg';
+    const HERO_TERTIARY_URL = 'https://images.unsplash.com/photo-1584551246679-0daf3d275d0f?auto=format&fit=crop&w=1400&q=80';
 
     function handleHeroImageError(imgEl) {
       if (!imgEl.dataset.fallbackStep) {
@@ -1369,11 +1368,8 @@ service cloud.firestore {
       }
     }
 
-    // File ID Logo & Favicon: 1rvowKkR7zfzgOp_cJos0WD9zrreAcc6F
-    const LOGO_DRIVE_ID = '1rvowKkR7zfzgOp_cJos0WD9zrreAcc6F';
-    const LOGO_PRIMARY_URL = `https://lh3.googleusercontent.com/d/${LOGO_DRIVE_ID}=s256`;
-    const LOGO_SECONDARY_URL = `https://drive.google.com/thumbnail?id=${LOGO_DRIVE_ID}&sz=w512`;
-    const LOGO_TERTIARY_URL = `https://drive.google.com/uc?export=view&id=${LOGO_DRIVE_ID}`;
+    const LOGO_PRIMARY_URL = 'https://lh3.googleusercontent.com/d/1rvowKkR7zfzgOp_cJos0WD9zrreAcc6F';
+    const LOGO_SECONDARY_URL = 'https://drive.google.com/uc?export=view&id=1rvowKkR7zfzgOp_cJos0WD9zrreAcc6F';
     const LOGO_SVG_DATA_URI = 'data:image/svg+xml;utf8,' + encodeURIComponent(
       `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
         <circle cx="60" cy="60" r="56" fill="#facc15" stroke="#1e3a8a" stroke-width="3"/>
@@ -1390,9 +1386,6 @@ service cloud.firestore {
         imgEl.src = LOGO_SECONDARY_URL;
       } else if (imgEl.dataset.fallbackStep === '1') {
         imgEl.dataset.fallbackStep = '2';
-        imgEl.src = LOGO_TERTIARY_URL;
-      } else if (imgEl.dataset.fallbackStep === '2') {
-        imgEl.dataset.fallbackStep = '3';
         imgEl.src = LOGO_SVG_DATA_URI;
       }
     }
@@ -1423,7 +1416,7 @@ service cloud.firestore {
 
     const DEFAULT_STATE = {
       settings: {
-        arabHeader: 'معهد التربية الإسلامية الفردوس',
+        arabHeader: '???? ??????? ????????? ???????',
         subHeaderPondok: 'PONDOK PESANTREN',
         namaPondok: 'AL FIRDAUS KEMILING BANDAR LAMPUNG',
         motto: 'Beriman, cerdas, berakhlakul karimah',
@@ -2216,6 +2209,40 @@ service cloud.firestore {
       refreshIcons();
     }
 
+    function quickDemoLoginRole(role) {
+      let targetUser = appState.users.find(u => u.role === role);
+      if (!targetUser && role === 'admin2') {
+        targetUser = {
+          id: 'user_admin2',
+          name: 'Admin 2 (Kontrol & Monitoring)',
+          username: 'admin2',
+          password: 'admin123',
+          role: 'admin2',
+          assignedLevels: [...JENJANG_TINGKAT]
+        };
+        appState.users.push(targetUser);
+        saveState('full_sync');
+      } else if (!targetUser && role === 'musyrif') {
+        targetUser = {
+          id: 'user_musyrif1',
+          name: 'Ust. Ahmad Fauzi, S.Pd.',
+          username: 'musyrif6',
+          password: '123',
+          role: 'musyrif',
+          assignedLevels: ['6 (Enam)', '1 (Satu)']
+        };
+        appState.users.push(targetUser);
+        saveState('full_sync');
+      } else if (!targetUser) {
+        targetUser = appState.users[0];
+      }
+
+      document.getElementById('login-username').value = targetUser.username;
+      document.getElementById('login-password').value = targetUser.password;
+      loginSuccess(targetUser.id);
+      showToast(`Masuk sebagai ${targetUser.name}`);
+    }
+
     function handleLoginSubmit(event) {
       event.preventDefault();
       const username = document.getElementById('login-username').value.trim();
@@ -2283,6 +2310,7 @@ service cloud.firestore {
       const isAdmin2 = user.role === 'admin2';
       const isMusyrif = user.role === 'musyrif';
 
+      // Pengaturan visibilitas tab berdasarkan RBAC 3 Peran
       const tabInput = document.getElementById('nav-tab-input');
       const tabMonitoring = document.getElementById('nav-tab-monitoring');
       const tabSantri = document.getElementById('nav-tab-santri');
@@ -2302,6 +2330,7 @@ service cloud.firestore {
         btnEditRaporPreview.classList.remove('hidden');
         btnCreateArchive.classList.remove('hidden');
       } else if (isAdmin2) {
+        // Admin 2 fokus pada Monitoring Rapor, Pratinjau/Cetak Rapor, dan Arsip (tidak mengubah kurikulum/kop/akun/master santri)
         tabInput.classList.add('hidden');
         tabMonitoring.classList.remove('hidden');
         tabSantri.classList.add('hidden');
@@ -2311,6 +2340,7 @@ service cloud.firestore {
         btnEditRaporPreview.classList.add('hidden');
         btnCreateArchive.classList.add('hidden');
       } else if (isMusyrif) {
+        // Musyrif/ah fokus input nilai tingkat binaan, cetak rapor, & arsip
         tabInput.classList.remove('hidden');
         tabMonitoring.classList.add('hidden');
         tabSantri.classList.remove('hidden');
@@ -2325,6 +2355,7 @@ service cloud.firestore {
       updateIncompleteNavBadge();
       populateClassFilters();
 
+      // Default tab sesuai peran
       if (isAdmin2) {
         switchTab('monitoring-rapor');
       } else {
@@ -2352,6 +2383,7 @@ service cloud.firestore {
     // 9. NAVIGASI TAB & MODAL HELPER
     // =========================================================================
     function switchTab(tabId) {
+      // Proteksi RBAC ketika perpindahan tab dipanggil
       if (isCurrentUserAdmin2() && ['input-nilai', 'data-santri', 'akun-musyrif', 'pengaturan-master'].includes(tabId)) {
         showToast('Akses dibatasi untuk peran Admin 2 (Monitoring & Kontrol).', 'warning');
         return;
@@ -2535,6 +2567,7 @@ service cloud.firestore {
 
       const pctComplete = counts.ALL > 0 ? Math.round((counts.COMPLETE / counts.ALL) * 100) : 0;
 
+      // Render Summary Cards
       const cardsEl = document.getElementById('monitoring-summary-cards');
       cardsEl.innerHTML = `
         <div class="bg-white p-4 rounded-2xl border border-slate-200/90 shadow-2xs flex items-center gap-3">
@@ -2575,6 +2608,7 @@ service cloud.firestore {
         </div>
       `;
 
+      // Render Filter Status Pills
       const pillsEl = document.getElementById('monitoring-status-pills');
       pillsEl.innerHTML = `
         <button onclick="setMonitoringStatusFilter('ALL')" class="px-3.5 py-2 rounded-xl text-xs font-bold border transition ${currentMonitoringStatusFilter === 'ALL' ? 'bg-[#0b2545] text-white border-[#0b2545]' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}">
@@ -2591,6 +2625,7 @@ service cloud.firestore {
         </button>
       `;
 
+      // Render Monitoring Table
       const table = document.getElementById('monitoring-table');
       let html = `
         <thead class="bg-[#0b2545] text-white text-xs uppercase tracking-wider">
@@ -3278,7 +3313,7 @@ service cloud.firestore {
       return `
         <div style="display: flex; align-items: center; gap: 12px; border-bottom: 3px double #000000; padding-bottom: 8px; margin-bottom: 10px;">
           <div style="width: 78px; height: 78px; flex-shrink: 0; display: flex; align-items: center; justify-content: center;">
-            <img src="${LOGO_PRIMARY_URL}" alt="Logo Al Firdaus" referrerpolicy="no-referrer" style="width: 76px; height: 76px; object-fit: contain;" onerror="handleLogoImageError(this)" />
+            <img src="${LOGO_PRIMARY_URL}" alt="Logo Al Firdaus" style="width: 76px; height: 76px; object-fit: contain;" onerror="handleLogoImageError(this)" />
           </div>
           <div style="flex: 1; text-align: center; color: #000000;">
             <div class="font-arab" style="${buildKopInlineStyle(kf.arabHeader, 20)} line-height: 1.15; color: #000;">${s.arabHeader}</div>

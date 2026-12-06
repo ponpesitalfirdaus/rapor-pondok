@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>E-Rapor Pondok Pesantren Al Firdaus Kemiling Bandar Lampung</title>
 
-  <!-- Favicon Resmi Pondok Pesantren Al Firdaus dari Google Drive -->
+  <!-- Favicon Resmi Pondok Pesantren Al Firdaus -->
   <link id="app-favicon" rel="icon" type="image/png" href="https://lh3.googleusercontent.com/d/1rvowKkR7zfzgOp_cJos0WD9zrreAcc6F" />
   <link rel="apple-touch-icon" href="https://lh3.googleusercontent.com/d/1rvowKkR7zfzgOp_cJos0WD9zrreAcc6F" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- Google Fonts: Plus Jakarta Sans (Modern UI), Amiri (Kaligrafi Arab), & Times New Roman untuk Rapor -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -26,7 +26,7 @@
   <!-- html2pdf.js untuk Ekspor PDF Langsung -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
 
-  <!-- Firebase Modular SDK (Firestore & Auth untuk Full Online Real-Time) -->
+  <!-- Firebase Modular SDK (Terhubung Langsung ke rapor-pondok-al-firdaus) -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
@@ -56,7 +56,6 @@
       font-family: 'Amiri', serif;
     }
 
-    /* Pola Geometris Islami (Arabesque Octagon & Star) */
     .islamic-pattern-bg {
       background-color: #0b2545;
       background-image:
@@ -72,7 +71,6 @@
         linear-gradient(135deg, #0b2545 0%, #134074 52%, #065f46 100%);
     }
 
-    /* Styling Khusus Dokumen Rapor Resmi A4 */
     .rapor-sheet {
       width: 210mm;
       min-height: 297mm;
@@ -104,7 +102,6 @@
       text-align: center;
     }
 
-    /* Custom Scrollbar */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -120,7 +117,6 @@
       background: #64748b;
     }
 
-    /* Print Media Query untuk Cetak Presisi A4 */
     @media print {
       @page {
         size: A4 portrait;
@@ -161,11 +157,10 @@
   <div id="toast-container" class="no-print fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm"></div>
 
   <!-- ==================================================================== -->
-  <!-- HALAMAN LOGIN MODERN ISLAMI-EDUKATIF (USERNAME & PASSWORD)           -->
+  <!-- HALAMAN LOGIN                                                        -->
   <!-- ==================================================================== -->
   <div id="login-modal" class="no-print fixed inset-0 z-50 islamic-pattern-bg flex items-center justify-center p-4 overflow-y-auto">
     <div class="bg-white/95 backdrop-blur-md rounded-3xl shadow-2xl max-w-md w-full overflow-hidden border-2 border-amber-400/60 my-auto">
-      <!-- Top Hero Banner dengan Logo Resmi -->
       <div class="islamic-header-banner text-white p-7 text-center relative border-b-4 border-amber-400">
         <div class="w-24 h-24 mx-auto mb-3 bg-white rounded-full p-1.5 shadow-xl ring-4 ring-amber-400/50 flex items-center justify-center overflow-hidden">
           <img
@@ -226,7 +221,7 @@
   <!-- ==================================================================== -->
   <div id="app-shell" class="hidden min-h-screen flex flex-col">
 
-    <!-- TOP NAVBAR BERNUANSA ROYAL BLUE, EMERALD & GOLD -->
+    <!-- TOP NAVBAR -->
     <header class="no-print islamic-header-banner text-white shadow-lg sticky top-0 z-30 border-b-2 border-amber-400">
       <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
         <div class="flex items-center gap-3">
@@ -313,9 +308,7 @@
     <!-- CONTENT AREA -->
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 py-6">
 
-      <!-- ============================================================== -->
-      <!-- TAB 1: INPUT NILAI CEPAT, CHECKLIST MAPEL & DESKRIPSI OTOMATIS -->
-      <!-- ============================================================== -->
+      <!-- TAB 1: INPUT NILAI CEPAT -->
       <section id="tab-input-nilai" class="tab-section space-y-5">
         <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4" id="level-summary-cards"></div>
 
@@ -344,7 +337,6 @@
           </div>
         </div>
 
-        <!-- PANEL CHECKLIST MATA PELAJARAN AKTIF UNTUK TINGKAT YANG DIPILIH -->
         <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200/90 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex items-center gap-2.5">
@@ -369,7 +361,6 @@
           <div id="quick-level-subject-checklist" class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1"></div>
         </div>
 
-        <!-- Spreadsheet Grid Container -->
         <div class="bg-white rounded-2xl shadow-sm border border-slate-200/90 overflow-hidden">
           <div class="overflow-x-auto">
             <table class="w-full text-sm text-left border-collapse" id="grade-grid-table"></table>
@@ -377,9 +368,7 @@
         </div>
       </section>
 
-      <!-- ============================================================== -->
-      <!-- TAB 2: PRATINJAU & CETAK RAPOR (SESUAI TEMPLATE CONTOH)        -->
-      <!-- ============================================================== -->
+      <!-- TAB 2: PRATINJAU & CETAK RAPOR -->
       <section id="tab-pratinjau-rapor" class="tab-section hidden space-y-5">
         <div class="no-print bg-white p-4 rounded-2xl shadow-sm border border-slate-200/90 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div class="flex flex-wrap items-center gap-3">
@@ -419,14 +408,10 @@
         </div>
       </section>
 
-      <!-- ============================================================== -->
-      <!-- TAB 3: DATA SANTRI                                             -->
-      <!-- ============================================================== -->
+      <!-- TAB 3: DATA SANTRI -->
       <section id="tab-data-santri" class="tab-section hidden space-y-5"></section>
 
-      <!-- ============================================================== -->
-      <!-- TAB 4: ARSIP NILAI & RAPOR PER TAHUN PELAJARAN                 -->
-      <!-- ============================================================== -->
+      <!-- TAB 4: ARSIP NILAI & RAPOR PER TAHUN PELAJARAN -->
       <section id="tab-arsip-rapor" class="tab-section hidden space-y-5">
         <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200/90 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div class="space-y-1">
@@ -476,9 +461,7 @@
         <div id="archive-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
       </section>
 
-      <!-- ============================================================== -->
-      <!-- TAB 5: KELOLA AKUN MUSYRIF / MUSYRIFAH (KHUSUS ADMIN)          -->
-      <!-- ============================================================== -->
+      <!-- TAB 5: KELOLA AKUN MUSYRIF / MUSYRIFAH -->
       <section id="tab-akun-musyrif" class="tab-section hidden space-y-5">
         <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200/90 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
@@ -516,13 +499,9 @@
         </div>
       </section>
 
-      <!-- ============================================================== -->
-      <!-- TAB 6: PENGATURAN KURIKULUM PER TINGKAT & KOP RAPOR            -->
-      <!-- ============================================================== -->
+      <!-- TAB 6: PENGATURAN KURIKULUM PER TINGKAT & KOP RAPOR -->
       <section id="tab-pengaturan-master" class="tab-section hidden space-y-6">
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-
-          <!-- Pengaturan Checklist Mata Pelajaran Per Tingkat & KKM -->
           <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200/90 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
               <h3 class="font-extrabold text-base text-slate-800 flex items-center gap-2">
@@ -550,7 +529,6 @@
             <div id="settings-subject-checklist" class="space-y-2"></div>
           </div>
 
-          <!-- Pengaturan Kop & Identitas Rapor -->
           <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200/90 space-y-4">
             <div class="flex items-center justify-between border-b border-slate-100 pb-3">
               <h3 class="font-extrabold text-base text-slate-800 flex items-center gap-2">
@@ -601,7 +579,6 @@
             </div>
           </div>
 
-          <!-- Daftar Program Khas Pesantren (Bagian II) -->
           <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200/90 space-y-4 lg:col-span-2">
             <div class="flex items-center justify-between border-b border-slate-100 pb-3">
               <h3 class="font-extrabold text-base text-slate-800 flex items-center gap-2">
@@ -613,10 +590,8 @@
             </div>
             <div id="settings-program-list" class="grid grid-cols-1 md:grid-cols-2 gap-2.5"></div>
           </div>
-
         </div>
       </section>
-
     </main>
   </div>
 
@@ -624,7 +599,7 @@
   <!-- MODALS                                                               -->
   <!-- ==================================================================== -->
 
-  <!-- MODAL BUAT ARSIP BARU DARI PERIODE AKTIF -->
+  <!-- MODAL BUAT ARSIP BARU -->
   <div id="modal-create-archive" class="no-print hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl shadow-xl max-w-lg w-full p-6 space-y-4 border border-slate-200">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
@@ -788,7 +763,7 @@
     </div>
   </div>
 
-  <!-- MODAL BUAT / EDIT AKUN MUSYRIF / MUSYRIFAH (ADMIN) -->
+  <!-- MODAL BUAT / EDIT AKUN MUSYRIF / MUSYRIFAH -->
   <div id="modal-musyrif" class="no-print hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl shadow-xl max-w-lg w-full p-6 space-y-4 border border-slate-200">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
@@ -863,7 +838,7 @@
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
         <div>
           <h3 class="font-extrabold text-lg text-[#0b2545]" id="edit-detail-santri-name">Edit Deskripsi Rapor Santri</h3>
-          <p class="text-xs text-slate-500">Deskripsi otomatis disusun dari nilai & predikat mutu huruf (Sangat Baik, Baik, Cukup, Perlu Bimbingan). Anda dapat mengeditnya secara manual di bawah ini.</p>
+          <p class="text-xs text-slate-500">Deskripsi otomatis disusun dari nilai & predikat mutu huruf. Anda dapat mengeditnya secara manual di bawah ini.</p>
         </div>
         <button onclick="closeModal('modal-edit-rapor-detail')" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
@@ -891,12 +866,12 @@
     </div>
   </div>
 
-  <!-- MODAL SINKRONISASI KOLABORATIF & CLOUD FIREBASE -->
+  <!-- MODAL SINKRONISASI CLOUD FIREBASE -->
   <div id="modal-sync" class="no-print hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl shadow-xl max-w-2xl w-full p-6 space-y-5 max-h-[90vh] overflow-y-auto border border-slate-200">
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
         <h3 class="font-extrabold text-lg text-[#0b2545] flex items-center gap-2">
-          <i data-lucide="cloud" class="w-5 h-5 text-[#134074]"></i> Cloud Online Real-Time & Perlindungan Sinyal Lemah
+          <i data-lucide="cloud" class="w-5 h-5 text-[#134074]"></i> Cloud Firebase Online (rapor-pondok-al-firdaus)
         </h3>
         <button onclick="closeModal('modal-sync')" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
@@ -904,12 +879,12 @@
       <div class="bg-emerald-50/90 border border-emerald-200 rounded-xl p-4 space-y-2.5">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <h4 class="font-bold text-sm text-emerald-950 flex items-center gap-2">
-            <i data-lucide="shield-check" class="w-4 h-4 text-emerald-700"></i> Status Sinkronisasi Cloud & Brankas Anti-Hilang
+            <i data-lucide="shield-check" class="w-4 h-4 text-emerald-700"></i> Project Firebase Pondok Pesantren Al Firdaus
           </h4>
           <span id="firebase-modal-status" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-200 text-emerald-900">Memeriksa...</span>
         </div>
         <p class="text-xs text-slate-700 leading-relaxed">
-          Seluruh nilai, deskripsi, akun Musyrif/ah, dan arsip otomatis tersimpan ke <strong>Cloud Server Online</strong> sehingga langsung terbaca di HP/Laptop semua guru. Jika sinyal internet lemah atau putus, sistem otomatis mengantrekan perubahan di perangkat dan menggabungkannya dengan aman saat koneksi kembali stabil.
+          Aplikasi sudah terhubung otomatis ke project Firebase <strong>rapor-pondok-al-firdaus</strong>. Seluruh nilai, deskripsi, akun Musyrif/ah, dan arsip langsung tersinkronisasi secara real-time antar HP dan Laptop guru.
         </p>
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 pt-1 text-xs">
           <div class="bg-white p-2.5 rounded-lg border border-emerald-200">
@@ -928,24 +903,6 @@
         <div class="pt-1 flex flex-wrap gap-2">
           <button onclick="forceManualSyncNow()" class="bg-[#065f46] hover:bg-[#047857] text-white text-xs font-bold px-3.5 py-2 rounded-xl flex items-center gap-1.5 transition">
             <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Sinkronkan Sekarang
-          </button>
-        </div>
-      </div>
-
-      <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 space-y-2.5">
-        <h4 class="font-bold text-xs uppercase tracking-wider text-slate-700 flex items-center gap-1.5">
-          <i data-lucide="sliders" class="w-3.5 h-3.5 text-[#134074]"></i> Konfigurasi Project Firebase Sendiri (Untuk Deploy GitHub Pages)
-        </h4>
-        <p class="text-xs text-slate-600 leading-relaxed">
-          Jika Anda men-deploy aplikasi ini ke <strong>GitHub Pages</strong>, tempelkan objek <code class="bg-white px-1 py-0.5 rounded border text-[11px]">firebaseConfig</code> dari konsol Firebase Anda (atau URL Firebase Realtime DB) agar seluruh perangkat guru terhubung ke database sekolah Anda sendiri:
-        </p>
-        <textarea id="custom-firebase-config-input" rows="3" placeholder='Contoh: {"apiKey":"AIza...","authDomain":"...","projectId":"...","databaseURL":"https://..."}' class="w-full bg-white border border-slate-300 rounded-xl p-2.5 text-xs font-mono outline-none focus:ring-2 focus:ring-sky-600"></textarea>
-        <div class="flex flex-wrap gap-2">
-          <button onclick="saveCustomFirebaseConfig()" class="bg-[#134074] hover:bg-[#0b2545] text-white text-xs font-bold px-3.5 py-2 rounded-xl transition">
-            Simpan & Aktifkan Config Cloud
-          </button>
-          <button onclick="clearCustomFirebaseConfig()" class="bg-slate-200 hover:bg-slate-300 text-slate-700 text-xs font-semibold px-3 py-2 rounded-xl transition">
-            Gunakan Default Bawaan
           </button>
         </div>
       </div>
@@ -988,7 +945,7 @@
         <li>Buka <a href="https://github.com" target="_blank" class="text-[#134074] font-bold underline">github.com</a>, buat Repository baru (misal: <code class="bg-slate-100 px-1.5 py-0.5 rounded font-mono text-xs">erapor-alfirdaus</code>) dengan akses <strong>Public</strong>.</li>
         <li>Klik <strong>Add file &rarr; Upload files</strong>, lalu unggah file <code class="bg-slate-100 px-1.5 py-0.5 rounded font-mono text-xs">index.html</code> tersebut dan klik <strong>Commit changes</strong>.</li>
         <li>Masuk ke tab <strong>Settings &rarr; Pages</strong> di repository Anda. Pada bagian <em>Branch</em>, pilih <code class="bg-slate-100 px-1.5 py-0.5 rounded font-mono text-xs">main</code> dan folder <code class="bg-slate-100 px-1.5 py-0.5 rounded font-mono text-xs">/ (root)</code>, lalu klik <strong>Save</strong>.</li>
-        <li>Dalam 1 menit, website E-Rapor Pesantren Al Firdaus langsung online dan bisa diakses dari HP/Laptop semua Musyrif/ah!</li>
+        <li>Dalam 1 menit, website E-Rapor Pesantren Al Firdaus langsung online dan otomatis terhubung ke Firebase <strong>rapor-pondok-al-firdaus</strong>!</li>
       </ol>
       <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
         <button onclick="closeModal('modal-github-guide')" class="px-4 py-2 rounded-xl text-sm font-bold bg-[#0b2545] text-white">Mengerti</button>
@@ -997,11 +954,23 @@
   </div>
 
   <!-- ==================================================================== -->
-  <!-- JAVASCRIPT APPLICATION LOGIC (BERSIH & TERSTRUKTUR)                  -->
+  <!-- JAVASCRIPT APPLICATION LOGIC                                         -->
   <!-- ==================================================================== -->
   <script>
     // =========================================================================
-    // 1. LOGO & FALLBACK HANDLER
+    // 1. KONFIGURASI FIREBASE RESMI PONDOK PESANTREN AL FIRDAUS (TERTANAM)
+    // =========================================================================
+    const ALFIRDAUS_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyB2Ak01YyltWhgCeF2nBV7s7Ja7e01rhk4",
+      authDomain: "rapor-pondok-al-firdaus.firebaseapp.com",
+      projectId: "rapor-pondok-al-firdaus",
+      storageBucket: "rapor-pondok-al-firdaus.firebasestorage.app",
+      messagingSenderId: "119774691098",
+      appId: "1:119774691098:web:73af253f8c9dc8f81976a3"
+    };
+
+    // =========================================================================
+    // 2. LOGO & FALLBACK HANDLER
     // =========================================================================
     const LOGO_PRIMARY_URL = 'https://lh3.googleusercontent.com/d/1rvowKkR7zfzgOp_cJos0WD9zrreAcc6F';
     const LOGO_SECONDARY_URL = 'https://drive.google.com/uc?export=view&id=1rvowKkR7zfzgOp_cJos0WD9zrreAcc6F';
@@ -1026,11 +995,10 @@
     }
 
     // =========================================================================
-    // 2. DATA MASTER, STORAGE KEY, & DEFAULT STATE
+    // 3. DATA MASTER, STORAGE KEY, & DEFAULT STATE
     // =========================================================================
     const STORAGE_KEY = 'erapor_alfirdaus_kemiling_v3';
     const PENDING_QUEUE_KEY = 'erapor_alfirdaus_pending_mutations_v1';
-    const CUSTOM_FB_CONFIG_KEY = 'erapor_alfirdaus_custom_fb_config_v1';
     const SESSION_KEY = 'erapor_alfirdaus_session_v3';
 
     const JENJANG_TINGKAT = [
@@ -1155,12 +1123,10 @@
     let currentlyOpenedArchiveId = null;
     let archiveViewerMode = 'rapor';
 
-    // State Manajemen Cloud & Antrean Sinyal Lemah
+    // State Manajemen Cloud Firebase
     let firestoreDb = null;
     let firestoreAuth = null;
     let firestoreUnsubscribe = null;
-    let rtdbUrlFallback = '';
-    let rtdbPollTimer = null;
     let isCloudConnected = false;
     let isSyncInProgress = false;
     let syncDebounceTimer = null;
@@ -1202,7 +1168,7 @@
     }
 
     // =========================================================================
-    // 3. HELPER PREDIKAT, MUTU HURUF & DESKRIPSI OTOMATIS
+    // 4. HELPER PREDIKAT, MUTU HURUF & DESKRIPSI OTOMATIS
     // =========================================================================
     function getPredicateFromNumeric(score, kkm = 75) {
       const n = parseFloat(score);
@@ -1331,7 +1297,7 @@
     }
 
     // =========================================================================
-    // 4. INISIALISASI, PENYIMPANAN & MANAJEMEN SESI LOGIN
+    // 5. INISIALISASI, PENYIMPANAN & MANAJEMEN SESI LOGIN
     // =========================================================================
     function initApp() {
       loadPendingMutations();
@@ -1354,7 +1320,6 @@
         appState.archives = [];
       }
 
-      // Generate deskripsi awal jika kosong
       appState.students.forEach(std => {
         if (!std.scores) std.scores = {};
         if (!std.programGrades) std.programGrades = {};
@@ -1376,10 +1341,6 @@
         document.getElementById('login-modal').classList.remove('hidden');
         document.getElementById('app-shell').classList.add('hidden');
       }
-
-      const savedCustomFb = localStorage.getItem(CUSTOM_FB_CONFIG_KEY) || '';
-      const cfgInput = document.getElementById('custom-firebase-config-input');
-      if (cfgInput && savedCustomFb) cfgInput.value = savedCustomFb;
 
       setupNetworkListeners();
       initCloudBackend();
@@ -1446,7 +1407,7 @@
 
       if (netEl) {
         netEl.textContent = isOnline
-          ? (isCloudConnected ? 'Online & Terhubung Cloud' : 'Online (Menghubungkan...)')
+          ? (isCloudConnected ? 'Online & Terhubung Firebase' : 'Online (Menghubungkan...)')
           : 'Offline / Sinyal Terputus';
       }
       if (queueEl) {
@@ -1481,96 +1442,45 @@
         if (banner) banner.classList.add('hidden');
         if (modalBadge) {
           modalBadge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800';
-          modalBadge.textContent = 'Menyinkronkan ke Cloud...';
+          modalBadge.textContent = 'Menyinkronkan ke Firebase...';
         }
       } else if (isCloudConnected) {
         dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0';
-        txt.textContent = 'Cloud Tersinkron';
+        txt.textContent = 'Firebase Tersinkron';
         if (banner) banner.classList.add('hidden');
         if (modalBadge) {
           modalBadge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800';
-          modalBadge.textContent = 'Online Real-Time Aktif';
+          modalBadge.textContent = 'Terhubung Real-Time';
         }
         if (loginBadge) {
           loginBadge.className = 'px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold flex items-center gap-1.5';
-          loginBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500"></span> Cloud Online Terhubung';
+          loginBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500"></span> Firebase Terhubung';
         }
       } else {
         dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0';
-        txt.textContent = 'Sinkronisasi Lokal';
+        txt.textContent = 'Menghubungkan Firebase...';
         if (banner) banner.classList.add('hidden');
         if (modalBadge) {
-          modalBadge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700';
-          modalBadge.textContent = 'Penyimpanan Lokal';
+          modalBadge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800';
+          modalBadge.textContent = 'Menghubungkan...';
         }
         if (loginBadge) {
           loginBadge.className = 'px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 font-medium flex items-center gap-1.5';
-          loginBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-slate-400"></span> Penyimpanan Lokal';
+          loginBadge.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-400"></span> Menghubungkan Firebase...';
         }
       }
     }
 
     // =========================================================================
-    // 5. INTEGRASI FIREBASE FIRESTORE REAL-TIME + SMART MERGE ANTI-TIMPA
+    // 6. KONEKSI LANGSUNG KE FIREBASE (rapor-pondok-al-firdaus)
     // =========================================================================
-    function resolveFirebaseConfig() {
-      const customRaw = (localStorage.getItem(CUSTOM_FB_CONFIG_KEY) || '').trim();
-      if (customRaw) {
-        if (customRaw.startsWith('http')) {
-          return { mode: 'rtdb', url: customRaw.replace(/\/$/, '') };
-        }
-        try {
-          const parsedCustom = JSON.parse(customRaw);
-          if (parsedCustom && parsedCustom.apiKey && parsedCustom.projectId) {
-            return { mode: 'firestore', config: parsedCustom, appId: 'alfirdaus-erapor-github' };
-          }
-        } catch (e) {
-          console.warn('Format custom firebase config tidak valid:', e);
-        }
-      }
-
-      if (typeof __firebase_config !== 'undefined' && __firebase_config) {
-        try {
-          const envConfig = typeof __firebase_config === 'string'
-            ? JSON.parse(__firebase_config)
-            : __firebase_config;
-          const envAppId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
-          if (envConfig && envConfig.apiKey) {
-            return { mode: 'firestore', config: envConfig, appId: envAppId };
-          }
-        } catch (e) {
-          console.warn('Gagal mem-parsing __firebase_config:', e);
-        }
-      }
-
-      return { mode: 'none' };
-    }
-
     async function initCloudBackend() {
-      const resolved = resolveFirebaseConfig();
-
       if (firestoreUnsubscribe) {
         firestoreUnsubscribe();
         firestoreUnsubscribe = null;
       }
-      if (rtdbPollTimer) {
-        clearInterval(rtdbPollTimer);
-        rtdbPollTimer = null;
-      }
       firestoreDb = null;
-      rtdbUrlFallback = '';
       isCloudConnected = false;
-
-      if (resolved.mode === 'none') {
-        updateResilientSyncUI();
-        return;
-      }
-
-      if (resolved.mode === 'rtdb') {
-        rtdbUrlFallback = resolved.url;
-        startRtdbFallbackSync();
-        return;
-      }
 
       if (!window.__firebaseSDK) {
         window.addEventListener('firebase-sdk-ready', () => initCloudBackend(), { once: true });
@@ -1580,23 +1490,17 @@
       try {
         const sdk = window.__firebaseSDK;
         const appName = 'alfirdaus_cloud_' + Date.now();
-        const fbApp = sdk.initializeApp(resolved.config, appName);
+        const fbApp = sdk.initializeApp(ALFIRDAUS_FIREBASE_CONFIG, appName);
         const auth = sdk.getAuth(fbApp);
         const db = sdk.getFirestore(fbApp);
 
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          await sdk.signInWithCustomToken(auth, __initial_auth_token);
-        } else {
-          await sdk.signInAnonymously(auth);
-        }
-
-        const user = auth.currentUser;
-        if (!user) return;
+        await sdk.signInAnonymously(auth);
 
         firestoreAuth = auth;
         firestoreDb = db;
 
-        const stateDocRef = sdk.doc(db, 'artifacts', resolved.appId, 'public', 'data', 'erapor_state', 'master');
+        // Dokumen tunggal pusat database E-Rapor Al Firdaus di Firestore
+        const stateDocRef = sdk.doc(db, 'erapor_alfirdaus', 'master_data');
 
         firestoreUnsubscribe = sdk.onSnapshot(
           stateDocRef,
@@ -1618,20 +1522,23 @@
                 flushPendingSyncToCloud();
               }
             } else {
+              // Jika Firestore masih kosong pertama kali, unggah data awal
               flushPendingSyncToCloud(true);
             }
             updateResilientSyncUI();
           },
           (error) => {
-            console.warn('Firestore snapshot listener terganggu (sinyal lemah):', error);
+            console.warn('Koneksi Firestore terganggu:', error);
             isCloudConnected = false;
             updateResilientSyncUI();
+            scheduleRetryBackoff();
           }
         );
       } catch (err) {
-        console.warn('Inisialisasi Firestore gagal, bertahan di mode lokal aman:', err);
+        console.warn('Inisialisasi Firebase menunggu izin/koneksi:', err);
         isCloudConnected = false;
         updateResilientSyncUI();
+        scheduleRetryBackoff();
       }
     }
 
@@ -1738,10 +1645,8 @@
         return;
       }
 
-      const resolved = resolveFirebaseConfig();
-      if (resolved.mode === 'none') {
-        pendingMutations = [];
-        savePendingMutations();
+      if (!firestoreDb || !firestoreAuth?.currentUser) {
+        initCloudBackend();
         return;
       }
 
@@ -1750,31 +1655,15 @@
       updateResilientSyncUI();
 
       try {
-        if (resolved.mode === 'firestore') {
-          if (!firestoreDb || !firestoreAuth?.currentUser) {
-            throw new Error('Firestore belum siap');
-          }
-          const sdk = window.__firebaseSDK;
-          const stateDocRef = sdk.doc(firestoreDb, 'artifacts', resolved.appId, 'public', 'data', 'erapor_state', 'master');
-          const curUser = getCurrentUser();
+        const sdk = window.__firebaseSDK;
+        const stateDocRef = sdk.doc(firestoreDb, 'erapor_alfirdaus', 'master_data');
+        const curUser = getCurrentUser();
 
-          await sdk.setDoc(stateDocRef, {
-            payloadJson: JSON.stringify(appState),
-            updatedAt: Date.now(),
-            updatedBy: curUser ? curUser.name : 'Sistem'
-          });
-        } else if (resolved.mode === 'rtdb') {
-          const controller = new AbortController();
-          const timeoutId = setTimeout(() => controller.abort(), 8000);
-          const res = await fetch(`${resolved.url}/erapor_alfirdaus.json`, {
-            method: 'PUT',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(appState),
-            signal: controller.signal
-          });
-          clearTimeout(timeoutId);
-          if (!res.ok) throw new Error('RTDB HTTP Error');
-        }
+        await sdk.setDoc(stateDocRef, {
+          payloadJson: JSON.stringify(appState),
+          updatedAt: Date.now(),
+          updatedBy: curUser ? curUser.name : 'Sistem'
+        });
 
         pendingMutations = pendingMutations.slice(queueSnapshotLength);
         savePendingMutations();
@@ -1785,10 +1674,10 @@
         if (retryBackoffTimer) clearTimeout(retryBackoffTimer);
 
         if (showFeedbackToast) {
-          showToast('Seluruh data berhasil tersinkron ke Cloud Online!');
+          showToast('Seluruh data berhasil tersinkron ke Firebase!');
         }
       } catch (err) {
-        console.warn('Gagal mengirim ke Cloud (akan dicoba ulang otomatis):', err);
+        console.warn('Gagal mengirim ke Firebase (akan dicoba ulang otomatis):', err);
         isCloudConnected = false;
         scheduleRetryBackoff();
       } finally {
@@ -1800,56 +1689,14 @@
     function scheduleRetryBackoff() {
       if (retryBackoffTimer) clearTimeout(retryBackoffTimer);
       retryBackoffTimer = setTimeout(() => {
-        flushPendingSyncToCloud();
+        if (!firestoreDb) initCloudBackend();
+        else flushPendingSyncToCloud();
       }, retryDelayMs);
       retryDelayMs = Math.min(retryDelayMs * 1.6, 20000);
     }
 
-    function startRtdbFallbackSync() {
-      const pullRtdb = async () => {
-        if (!rtdbUrlFallback || !navigator.onLine) return;
-        try {
-          const res = await fetch(`${rtdbUrlFallback}/erapor_alfirdaus.json`);
-          if (!res.ok) throw new Error('HTTP error');
-          const cloudData = await res.json();
-          isCloudConnected = true;
-          if (cloudData && cloudData.students) {
-            applySmartCloudMerge(cloudData);
-            if (pendingMutations.length > 0) flushPendingSyncToCloud();
-          } else if (cloudData === null) {
-            flushPendingSyncToCloud();
-          }
-          updateResilientSyncUI();
-        } catch (e) {
-          isCloudConnected = false;
-          updateResilientSyncUI();
-        }
-      };
-      pullRtdb();
-      rtdbPollTimer = setInterval(pullRtdb, 5000);
-    }
-
-    function saveCustomFirebaseConfig() {
-      const raw = document.getElementById('custom-firebase-config-input').value.trim();
-      if (!raw) {
-        showToast('Tempelkan konfigurasi Firebase JSON atau URL terlebih dahulu.', 'warning');
-        return;
-      }
-      localStorage.setItem(CUSTOM_FB_CONFIG_KEY, raw);
-      initCloudBackend();
-      recordMutation('full_sync');
-      flushPendingSyncToCloud(true);
-    }
-
-    function clearCustomFirebaseConfig() {
-      localStorage.removeItem(CUSTOM_FB_CONFIG_KEY);
-      document.getElementById('custom-firebase-config-input').value = '';
-      initCloudBackend();
-      showToast('Kembali menggunakan konfigurasi Cloud bawaan.', 'info');
-    }
-
     // =========================================================================
-    // 6. AUTENTIKASI LOGIN (ADMIN & MUSYRIF / MUSYRIFAH)
+    // 7. AUTENTIKASI LOGIN (ADMIN & MUSYRIF / MUSYRIFAH)
     // =========================================================================
     function getCurrentUser() {
       return appState.users.find(u => u.id === currentUserId) || null;
@@ -1970,7 +1817,7 @@
     }
 
     // =========================================================================
-    // 7. NAVIGASI TAB & MODAL HELPER
+    // 8. NAVIGASI TAB & MODAL HELPER
     // =========================================================================
     function switchTab(tabId) {
       document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
@@ -2053,7 +1900,7 @@
     }
 
     // =========================================================================
-    // 8. CHECKLIST MAPEL PER TINGKAT & INPUT NILAI GRID
+    // 9. CHECKLIST MAPEL PER TINGKAT & INPUT NILAI GRID
     // =========================================================================
     function onInputLevelChange() {
       renderQuickLevelChecklist();
@@ -2428,7 +2275,7 @@
     }
 
     // =========================================================================
-    // 9. MODAL EDIT DESKRIPSI PROGRAM & CATATAN MANUAL PER SANTRI
+    // 10. MODAL EDIT DESKRIPSI PROGRAM & CATATAN MANUAL PER SANTRI
     // =========================================================================
     let editingDetailStudentId = null;
 
@@ -2551,7 +2398,7 @@
     }
 
     // =========================================================================
-    // 10. PRATINJAU RAPOR A4, CETAK & EKSPOR PDF / EXCEL
+    // 11. PRATINJAU RAPOR A4, CETAK & EKSPOR PDF / EXCEL
     // =========================================================================
     function populatePreviewSantriSelect() {
       const kelas = document.getElementById('preview-kelas-select').value;
@@ -2876,7 +2723,7 @@
     }
 
     // =========================================================================
-    // 11. DATA SANTRI (CRUD + IMPOR EXCEL)
+    // 12. DATA SANTRI (CRUD + IMPOR EXCEL)
     // =========================================================================
     function renderSantriTable() {
       const section = document.getElementById('tab-data-santri');
@@ -3098,7 +2945,7 @@
     }
 
     // =========================================================================
-    // 12. MANAJEMEN AKUN MUSYRIF / MUSYRIFAH (ADMIN)
+    // 13. MANAJEMEN AKUN MUSYRIF / MUSYRIFAH
     // =========================================================================
     function renderMusyrifTable() {
       const tbody = document.getElementById('musyrif-table-body');
@@ -3265,7 +3112,7 @@
     }
 
     // =========================================================================
-    // 13. PENGATURAN KURIKULUM PER TINGKAT & KOP RAPOR
+    // 14. PENGATURAN KURIKULUM PER TINGKAT & KOP RAPOR
     // =========================================================================
     function renderSettingsTab() {
       const s = appState.settings;
@@ -3384,7 +3231,7 @@
     }
 
     // =========================================================================
-    // 14. FITUR ARSIP NILAI & RAPOR PER TAHUN PELAJARAN
+    // 15. FITUR ARSIP NILAI & RAPOR PER TAHUN PELAJARAN
     // =========================================================================
     function renderArchiveTab() {
       const yearSelect = document.getElementById('archive-filter-tahun');
@@ -4074,7 +3921,7 @@
     }
 
     // =========================================================================
-    // 15. SINKRONISASI CADANGAN FILE (.JSON) & RESET DATA
+    // 16. SINKRONISASI CADANGAN FILE (.JSON) & RESET DATA
     // =========================================================================
     function exportSyncJSON() {
       const user = getCurrentUser();

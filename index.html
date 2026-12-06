@@ -275,7 +275,7 @@
             />
           </div>
           <div>
-            <div id="login-arab-title" dir="rtl" lang="ar" class="font-arab text-2xl sm:text-[26px] font-bold text-[#065f46] leading-tight text-right">معهد الفردوس الإسلامي</div>
+            <div id="login-arab-title" dir="rtl" lang="ar" class="font-arab text-2xl sm:text-[26px] font-bold text-[#065f46] leading-tight text-right">المعهد الإسلامي الفردوس</div>
             <h1 class="text-base sm:text-lg font-extrabold text-[#0b2545] tracking-tight leading-snug">PONDOK PESANTREN AL FIRDAUS</h1>
             <p class="text-xs text-slate-500 font-medium">Portal E-Rapor Digital • Kemiling Bandar Lampung</p>
           </div>
@@ -421,7 +421,6 @@
         </div>
       </nav>
     </header>
-
     <!-- CONTENT AREA -->
     <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-4 py-4 sm:py-6">
 
@@ -450,12 +449,8 @@
 
           <div class="flex flex-wrap items-center gap-2">
             <button onclick="regenerateAllDescriptionsForClass()" class="flex-1 sm:flex-none justify-center flex items-center gap-1.5 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition">
-              <i data-lucide="sparkles" class="w-4 h-4 text-amber-600"></i> Generate Deskripsi
+              <i data-lucide="sparkles" class="w-4 h-4 text-amber-600"></i> Generate Ulang Deskripsi
             </button>
-            <label class="cursor-pointer flex-1 sm:flex-none justify-center flex items-center gap-1.5 bg-sky-50 hover:bg-sky-100 text-[#0b2545] border border-sky-300 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition" title="Impor nilai dari file Excel leger tingkat ini">
-              <i data-lucide="file-up" class="w-4 h-4 text-[#134074]"></i> Impor Nilai
-              <input type="file" accept=".xlsx,.xls,.csv" onchange="importLegerScoresExcel(event)" class="hidden">
-            </label>
             <button onclick="exportLegerExcel()" class="flex-1 sm:flex-none justify-center flex items-center gap-1.5 bg-gradient-to-r from-[#065f46] to-[#047857] hover:opacity-95 text-white px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold shadow-xs transition">
               <i data-lucide="file-spreadsheet" class="w-4 h-4"></i> Unduh Excel
             </button>
@@ -579,7 +574,7 @@
 
           <div class="flex flex-wrap items-center gap-2">
             <button id="btn-edit-single-rapor-preview" onclick="openEditSingleRaporModal()" class="flex-1 sm:flex-none justify-center flex items-center gap-1.5 bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold transition">
-              <i data-lucide="file-edit" class="w-4 h-4 text-amber-600"></i> Edit Program & Catatan
+              <i data-lucide="file-edit" class="w-4 h-4 text-amber-600"></i> Edit Manual Catatan
             </button>
             <button onclick="downloadSinglePDF()" class="flex-1 sm:flex-none justify-center flex items-center gap-1.5 bg-rose-600 hover:bg-rose-700 text-white px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold shadow-xs transition">
               <i data-lucide="file-down" class="w-4 h-4"></i> Unduh PDF (<span class="active-paper-label">A4</span>)
@@ -1140,7 +1135,7 @@
       <div class="flex items-center justify-between border-b border-slate-100 pb-3">
         <div>
           <h3 class="font-extrabold text-lg text-[#0b2545]" id="edit-detail-santri-name">Edit Deskripsi Rapor Santri</h3>
-          <p class="text-xs text-slate-500">Isi predikat Program Kepesantrenan (Muhadloroh, Majlis Pagi/Petang, dll) & catatan wali santri.</p>
+          <p class="text-xs text-slate-500">Deskripsi otomatis disusun dari nilai & predikat mutu huruf. Anda dapat mengeditnya secara manual di bawah ini.</p>
         </div>
         <button onclick="closeModal('modal-edit-rapor-detail')" class="text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
@@ -1273,7 +1268,6 @@ service cloud.firestore {
       </div>
     </div>
   </div>
-
   <!-- ==================================================================== -->
   <!-- JAVASCRIPT APPLICATION LOGIC                                         -->
   <!-- ==================================================================== -->
@@ -1282,17 +1276,6 @@ service cloud.firestore {
     const LOGO_PESANTREN_FALLBACK = "https://drive.google.com/thumbnail?id=1rvowKkR7zfzgOp_cJos0WD9zrreAcc6F&sz=w300";
     const HERO_PESANTREN_URL = "https://lh3.googleusercontent.com/d/1udq16X3Iuh11SHRlP3Cr8rWSdInBCNsg";
     const HERO_PESANTREN_FALLBACK = "https://drive.google.com/thumbnail?id=1udq16X3Iuh11SHRlP3Cr8rWSdInBCNsg&sz=w1600";
-    const ARAB_INSTITUTION_TITLE = "معهد الفردوس الإسلامي";
-
-    function escapeHTML(str) {
-      if (str === null || str === undefined) return "";
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-    }
 
     function handleHeroImageError(img) {
       if (!img.dataset.triedFallback) {
@@ -1523,7 +1506,7 @@ service cloud.firestore {
     };
 
     const DEFAULT_KOP_LINES = {
-      arabHeader: { text: ARAB_INSTITUTION_TITLE, bold: true, italic: false, underline: false, size: 19 },
+      arabHeader: { text: "المعهد الإسلامي الفردوس", bold: true, italic: false, underline: false, size: 19 },
       yayasanName: { text: "YAYASAN PONDOK PESANTREN AL-FIRDAUS", bold: true, italic: false, underline: false, size: 13.5 },
       alamat1: { text: "Jln. Cendana No.161 Jatimulyo Kec. Jati Agung Lampung Selatan Telp. (0721) 350016", bold: false, italic: false, underline: false, size: 9.5 },
       alamat2: { text: "Komplek Ponpes Al-Firdaus Kemiling Jl. Imam Bonjol Gg. Sagitarius Kel. Sumber Agung Kec. Kemiling Bandar Lampung", bold: false, italic: false, underline: false, size: 9.5 },
@@ -1607,7 +1590,7 @@ service cloud.firestore {
             nis: "20260602",
             nama: "Aisyah Humaira Azzahra",
             kelas: "6 (Enam)",
-            wali: "Bapak dr. Rahmat Hidayat",
+            wali: "Bapakdr. Rahmat Hidayat",
             musyrif: "Ust. Ahmad Fauzi, S.Pd.",
             scores: { tahfidz: 95, fiqih: 91, aqidah: 93, b_arab: 90, nahwu: 88, shorof: 89, hadits: 92, tafsir: 90, ushul_fiqih: 87, balaghoh: 88, faraidh: 86, tarikh: 94 },
             programs: {
@@ -1681,11 +1664,13 @@ service cloud.firestore {
       const validKey = PAPER_DIMENSIONS[sizeKey] ? sizeKey : "A4";
       const dim = PAPER_DIMENSIONS[validKey];
 
+      // Update @page print rule dynamically
       const styleTag = document.getElementById('dynamic-print-page-style');
       if (styleTag) {
         styleTag.textContent = `@media print { @page { size: ${dim.widthMm}mm ${dim.heightMm}mm; margin: 0; } }`;
       }
 
+      // Sync all paper selects & labels across UI
       ['preview-paper-size-select', 'viewer-archive-paper-select', 'set-paper-size'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.value = validKey;
@@ -1701,6 +1686,7 @@ service cloud.firestore {
       applyPaperSizeStyles(validKey);
       saveState();
 
+      // Re-render active previews so sheet dimensions update immediately
       if (!document.getElementById('tab-pratinjau-rapor').classList.contains('hidden')) {
         renderRaporPreview();
       }
@@ -2001,20 +1987,6 @@ service cloud.firestore {
 
     function mergeIncomingState(parsed) {
       const def = getDefaultState();
-      const incomingKop = (parsed.settings && parsed.settings.kopLines) || {};
-      const mergedKop = {
-        ...def.settings.kopLines,
-        ...incomingKop
-      };
-
-      // Pulihkan teks Arab otomatis jika data lama menyimpan karakter tanda tanya
-      if (!mergedKop.arabHeader || !mergedKop.arabHeader.text || mergedKop.arabHeader.text.includes("???")) {
-        mergedKop.arabHeader = {
-          ...(mergedKop.arabHeader || DEFAULT_KOP_LINES.arabHeader),
-          text: ARAB_INSTITUTION_TITLE
-        };
-      }
-
       appState = {
         ...def,
         ...parsed,
@@ -2023,7 +1995,10 @@ service cloud.firestore {
           ...(parsed.settings || {}),
           paperSize: (parsed.settings && PAPER_DIMENSIONS[parsed.settings.paperSize]) ? parsed.settings.paperSize : "A4",
           logoSize: (parsed.settings && parsed.settings.logoSize) ? Number(parsed.settings.logoSize) : 76,
-          kopLines: mergedKop,
+          kopLines: {
+            ...def.settings.kopLines,
+            ...((parsed.settings && parsed.settings.kopLines) || {})
+          },
           levelSubjects: {
             ...def.settings.levelSubjects,
             ...((parsed.settings && parsed.settings.levelSubjects) || {})
@@ -2502,11 +2477,11 @@ service cloud.firestore {
           ${remindedSantri.map(s => `
             <div class="bg-white border border-amber-300 rounded-xl p-2.5 text-xs flex flex-col justify-between gap-1.5">
               <div>
-                <div class="font-extrabold text-[#0b2545]">${escapeHTML(s.nama)} <span class="text-slate-400 font-normal">• Tingkat ${escapeHTML(s.kelas)}</span></div>
-                <p class="text-slate-700 mt-0.5">"${escapeHTML(s.monitoringReminder.note)}"</p>
+                <div class="font-extrabold text-[#0b2545]">${s.nama} <span class="text-slate-400 font-normal">• Tingkat ${s.kelas}</span></div>
+                <p class="text-slate-700 mt-0.5">"${s.monitoringReminder.note}"</p>
               </div>
               <div class="flex items-center justify-between text-[10px] text-slate-400 pt-1 border-t border-slate-100">
-                <span>Oleh: ${escapeHTML(s.monitoringReminder.by)} (${escapeHTML(s.monitoringReminder.at)})</span>
+                <span>Oleh: ${s.monitoringReminder.by} (${s.monitoringReminder.at})</span>
                 <button onclick="dismissSantriReminder('${s.id}')" class="text-emerald-700 font-bold hover:underline">Tandai Selesai</button>
               </div>
             </div>
@@ -2643,8 +2618,8 @@ service cloud.firestore {
           const missingSummary = ev.status === 'lengkap'
             ? `<span class="text-emerald-700 font-semibold text-xs">Semua ${ev.totalSubjects} mapel & ${ev.totalPrograms} program terisi.</span>`
             : `<div class="text-xs text-slate-600 space-y-0.5">
-                ${ev.missingSubjects.length > 0 ? `<div><strong class="text-rose-700">${ev.missingSubjects.length} Mapel kosong:</strong> ${escapeHTML(ev.missingSubjects.slice(0, 3).join(", "))}${ev.missingSubjects.length > 3 ? ` (+${ev.missingSubjects.length - 3} lainnya)` : ""}</div>` : ""}
-                ${ev.missingPrograms.length > 0 ? `<div><strong class="text-amber-800">${ev.missingPrograms.length} Program kosong:</strong> ${escapeHTML(ev.missingPrograms.slice(0, 2).join(", "))}${ev.missingPrograms.length > 2 ? "..." : ""}</div>` : ""}
+                ${ev.missingSubjects.length > 0 ? `<div><strong class="text-rose-700">${ev.missingSubjects.length} Mapel kosong:</strong> ${ev.missingSubjects.slice(0, 3).join(", ")}${ev.missingSubjects.length > 3 ? ` (+${ev.missingSubjects.length - 3} lainnya)` : ""}</div>` : ""}
+                ${ev.missingPrograms.length > 0 ? `<div><strong class="text-amber-800">${ev.missingPrograms.length} Program kosong:</strong> ${ev.missingPrograms.slice(0, 2).join(", ")}${ev.missingPrograms.length > 2 ? "..." : ""}</div>` : ""}
               </div>`;
 
           const reminderTag = s.monitoringReminder
@@ -2655,11 +2630,11 @@ service cloud.firestore {
             <tr class="hover:bg-slate-50/80 transition">
               <td class="px-4 py-3 text-slate-500 font-medium">${startIndex + idx + 1}</td>
               <td class="px-4 py-3">
-                <div class="font-bold text-slate-800">${escapeHTML(s.nama)}</div>
-                <div class="text-xs text-slate-500">NIS: ${escapeHTML(s.nis || '-')} • <span class="font-semibold text-[#134074]">Tingkat ${escapeHTML(s.kelas)}</span></div>
+                <div class="font-bold text-slate-800">${s.nama}</div>
+                <div class="text-xs text-slate-500">NIS: ${s.nis || '-'} • <span class="font-semibold text-[#134074]">Tingkat ${s.kelas}</span></div>
                 ${reminderTag}
               </td>
-              <td class="px-4 py-3 text-xs font-medium text-slate-700">${escapeHTML(s.musyrif || '-')}</td>
+              <td class="px-4 py-3 text-xs font-medium text-slate-700">${s.musyrif || '-'}</td>
               <td class="px-4 py-3 min-w-[175px]">
                 <div class="flex items-center justify-between gap-2 mb-1">
                   ${statusBadge}
@@ -2711,7 +2686,7 @@ service cloud.firestore {
                 const filled = val !== "" && val !== null && val !== undefined && !isNaN(Number(val));
                 const pred = filled ? getGradePredicateInfo(val, subj.kkm || 70) : null;
                 return `<div class="flex items-center justify-between py-1 border-b border-slate-100 last:border-none">
-                  <span class="text-slate-700">${escapeHTML(subj.name)}</span>
+                  <span class="text-slate-700">${subj.name}</span>
                   ${filled
                     ? `<span class="font-bold text-emerald-700">${val} (${pred.letter})</span>`
                     : `<span class="px-1.5 py-0.5 rounded bg-rose-100 text-rose-700 font-bold text-[10px]">Kosong</span>`}
@@ -2727,9 +2702,9 @@ service cloud.firestore {
                 const pObj = (s.programs && s.programs[prog.id]) || {};
                 const filled = pObj.predikat && pObj.predikat.trim() !== "";
                 return `<div class="flex items-center justify-between py-1 border-b border-slate-100 last:border-none">
-                  <span class="text-slate-700">${escapeHTML(prog.name)}</span>
+                  <span class="text-slate-700">${prog.name}</span>
                   ${filled
-                    ? `<span class="font-bold text-emerald-700">${escapeHTML(pObj.predikat)}</span>`
+                    ? `<span class="font-bold text-emerald-700">${pObj.predikat}</span>`
                     : `<span class="px-1.5 py-0.5 rounded bg-amber-100 text-amber-800 font-bold text-[10px]">Kosong</span>`}
                 </div>`;
               }).join('')}
@@ -2876,7 +2851,7 @@ service cloud.firestore {
           <label class="flex items-center justify-between gap-2 px-2.5 sm:px-3 py-2 rounded-xl border text-xs cursor-pointer transition select-none ${checked ? 'bg-sky-50/90 border-sky-400 text-[#0b2545] font-bold shadow-2xs' : 'bg-slate-50/70 border-slate-200 text-slate-500 hover:bg-slate-100'}">
             <div class="flex items-center gap-2 truncate">
               <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleSubjectForLevel('${kelas}', '${subj.id}', this.checked)" class="rounded text-[#134074] focus:ring-sky-600 shrink-0">
-              <span class="truncate" title="${escapeHTML(subj.name)}">${escapeHTML(subj.name)}</span>
+              <span class="truncate" title="${subj.name}">${subj.name}</span>
             </div>
             <span class="text-[10px] px-1.5 py-0.5 rounded ${checked ? 'bg-amber-100 text-amber-900 font-bold' : 'bg-slate-200 text-slate-500'} shrink-0">KKM ${subj.kkm}</span>
           </label>
@@ -2912,12 +2887,12 @@ service cloud.firestore {
             <th class="px-3 py-3 sticky left-10 bg-slate-50 z-10 min-w-[185px]">Nama Santri</th>
             ${activeSubjects.map(subj => `
               <th class="px-2 py-2.5 text-center min-w-[82px] bg-sky-50/60 border-l border-slate-200">
-                <div class="font-extrabold text-[#0b2545]">${escapeHTML(subj.short || subj.name)}</div>
+                <div class="font-extrabold text-[#0b2545]">${subj.short || subj.name}</div>
                 <div class="text-[10px] font-semibold text-slate-500">KKM: ${subj.kkm}</div>
               </th>
             `).join('')}
             <th class="px-3 py-3 text-center bg-amber-50/70 border-l border-slate-200 min-w-[92px]">Rata & Mutu</th>
-            <th class="px-3 py-3 text-center border-l border-slate-200 min-w-[125px]">Kelengkapan</th>
+            <th class="px-3 py-3 text-center border-l border-slate-200 min-w-[115px]">Kelengkapan</th>
             <th class="px-3 py-3 min-w-[240px] border-l border-slate-200">Deskripsi Otomatis / Catatan</th>
             <th class="px-3 py-3 text-center border-l border-slate-200 min-w-[100px]">Aksi</th>
           </tr>
@@ -2957,35 +2932,32 @@ service cloud.firestore {
           const avgPred = count > 0 ? getGradePredicateInfo(Number(avg), 70) : getGradePredicateInfo("", 70);
 
           const statusPill = ev.status === 'lengkap'
-            ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 block">Lengkap 100%</span>`
-            : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-900 block">${ev.percentage}% (${ev.filledItems}/${ev.totalItems})</span>`;
+            ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">Lengkap 100%</span>`
+            : `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-900">${ev.percentage}% (${ev.filledItems}/${ev.totalItems})</span>`;
 
           html += `
             <tr class="hover:bg-slate-50/80 transition">
               <td class="px-3 py-2.5 text-center text-slate-400 sticky left-0 bg-white font-medium">${startIndex + idx + 1}</td>
               <td class="px-3 py-2.5 sticky left-10 bg-white">
-                <div class="font-bold text-slate-800 leading-snug">${escapeHTML(s.nama)}</div>
-                <div class="text-[11px] text-slate-400">NIS: ${escapeHTML(s.nis || '-')}</div>
+                <div class="font-bold text-slate-800 leading-snug">${s.nama}</div>
+                <div class="text-[11px] text-slate-400">NIS: ${s.nis || '-'}</div>
               </td>
               ${cells}
               <td class="px-3 py-2.5 text-center border-l border-slate-100 bg-amber-50/40" id="avg-cell-${s.id}">
                 <div class="font-extrabold text-[#0b2545] text-sm">${avg}</div>
                 <span class="inline-block mt-0.5 text-[10px] font-extrabold px-1.5 rounded border ${avgPred.badgeClass}">${avg !== "-" ? avgPred.full : "-"}</span>
               </td>
-              <td class="px-3 py-2.5 text-center border-l border-slate-100 space-y-1">
-                ${statusPill}
-                <span class="text-[10px] text-slate-400 block">Prog: ${ev.filledPrograms}/${ev.totalPrograms}</span>
-              </td>
+              <td class="px-3 py-2.5 text-center border-l border-slate-100">${statusPill}</td>
               <td class="px-3 py-2.5 border-l border-slate-100">
                 <div class="flex items-start gap-1.5">
                   <span class="mt-0.5 shrink-0 text-[10px] font-bold px-1.5 py-0.5 rounded ${s.manualCatatanEdited ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">
                     ${s.manualCatatanEdited ? 'Manual' : 'Auto'}
                   </span>
-                  <p id="desc-preview-${s.id}" class="text-xs text-slate-600 line-clamp-2 leading-relaxed" title="${escapeHTML(s.catatan)}">${escapeHTML(s.catatan)}</p>
+                  <p id="desc-preview-${s.id}" class="text-xs text-slate-600 line-clamp-2 leading-relaxed" title="${s.catatan}">${s.catatan}</p>
                 </div>
               </td>
               <td class="px-3 py-2.5 text-center border-l border-slate-100 whitespace-nowrap space-x-1">
-                <button onclick="openEditSingleRaporModal('${s.id}')" title="Input Program Kepesantrenan & Catatan" class="p-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 transition">
+                <button onclick="openEditSingleRaporModal('${s.id}')" title="Edit Manual Deskripsi & Program" class="p-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-300 transition">
                   <i data-lucide="file-edit" class="w-4 h-4"></i>
                 </button>
                 <button onclick="previewSingleSantri('${s.id}')" title="Lihat Lembar Rapor" class="p-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 text-[#134074] border border-sky-200 transition">
@@ -3070,7 +3042,7 @@ service cloud.firestore {
       document.getElementById('edit-detail-subject-badges').innerHTML = levelSubjects.map(subj => {
         const val = s.scores ? s.scores[subj.id] : undefined;
         const pred = getGradePredicateInfo(val, subj.kkm || 70);
-        return `<span class="text-xs px-2.5 py-1 rounded-lg bg-white border border-slate-200 font-semibold">${escapeHTML(subj.short || subj.name)}: <strong class="${val !== undefined && val < subj.kkm ? 'text-rose-600' : 'text-[#0b2545]'}">${val !== undefined ? `${val} (${pred.letter})` : '-'}</strong></span>`;
+        return `<span class="text-xs px-2.5 py-1 rounded-lg bg-white border border-slate-200 font-semibold">${subj.short || subj.name}: <strong class="${val !== undefined && val < subj.kkm ? 'text-rose-600' : 'text-[#0b2545]'}">${val !== undefined ? `${val} (${pred.letter})` : '-'}</strong></span>`;
       }).join('');
 
       const progContainer = document.getElementById('edit-detail-programs-container');
@@ -3079,7 +3051,7 @@ service cloud.firestore {
         return `
           <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 space-y-2">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <span class="font-bold text-slate-800">${escapeHTML(prog.name)}</span>
+              <span class="font-bold text-slate-800">${prog.name}</span>
               <select id="prog-predikat-${prog.id}" class="border border-slate-300 rounded-lg px-2.5 py-1 text-xs font-bold bg-white">
                 <option value="" ${!existing.predikat ? 'selected' : ''}>-- Pilih Predikat --</option>
                 <option value="Sangat Baik" ${existing.predikat === 'Sangat Baik' ? 'selected' : ''}>A — Sangat Baik</option>
@@ -3088,7 +3060,7 @@ service cloud.firestore {
                 <option value="Perlu Bimbingan" ${existing.predikat === 'Perlu Bimbingan' ? 'selected' : ''}>D — Perlu Bimbingan</option>
               </select>
             </div>
-            <input type="text" id="prog-desk-${prog.id}" value="${escapeHTML(existing.deskripsi || '')}" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 text-xs bg-white" placeholder="Deskripsi capaian program kepesantrenan...">
+            <input type="text" id="prog-desk-${prog.id}" value="${existing.deskripsi || ''}" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 text-xs bg-white" placeholder="Deskripsi capaian program kepesantrenan...">
           </div>
         `;
       }).join('');
@@ -3145,7 +3117,7 @@ service cloud.firestore {
       if (!document.getElementById('tab-pratinjau-rapor').classList.contains('hidden')) {
         renderRaporPreview();
       }
-      showToast("Program kepesantrenan & catatan rapor berhasil disimpan.", "success");
+      showToast("Catatan rapor santri berhasil disimpan.", "success");
     }
 
     // =========================================================================
@@ -3158,7 +3130,7 @@ service cloud.firestore {
       const deco = lineObj.underline ? "text-decoration: underline;" : "text-decoration: none;";
       const size = `font-size: ${lineObj.size || 11}pt;`;
       const arabAttr = isArabic ? `dir="rtl" lang="ar" class="font-arab"` : "";
-      return `<div ${arabAttr} style="${weight} ${style} ${deco} ${size} line-height: 1.25;">${escapeHTML(lineObj.text)}</div>`;
+      return `<div ${arabAttr} style="${weight} ${style} ${deco} ${size} line-height: 1.25;">${lineObj.text}</div>`;
     }
 
     function buildKopSuratHTML(customSettings = null) {
@@ -3208,7 +3180,7 @@ service cloud.firestore {
         return `
           <tr>
             <td style="text-align: center; width: 32px;">${index + 1}</td>
-            <td style="padding-left: 8px;">${escapeHTML(subj.name)}</td>
+            <td style="padding-left: 8px;">${subj.name}</td>
             <td style="text-align: center; width: 52px;">${subj.kkm}</td>
             <td style="text-align: center; width: 58px; font-weight: bold;">${hasScore ? scoreNum : "-"}</td>
             <td style="text-align: center; width: 52px; font-weight: bold;">${pred.letter}</td>
@@ -3225,9 +3197,9 @@ service cloud.firestore {
         return `
           <tr>
             <td style="text-align: center; width: 32px;">${index + 1}</td>
-            <td style="padding-left: 8px; width: 34%;">${escapeHTML(prog.name)}</td>
-            <td style="text-align: center; width: 18%; font-weight: bold;">${escapeHTML(pData.predikat || "-")}</td>
-            <td style="padding-left: 8px; font-size: 9.8pt; line-height: 1.25;">${escapeHTML(pData.deskripsi || "-")}</td>
+            <td style="padding-left: 8px; width: 34%;">${prog.name}</td>
+            <td style="text-align: center; width: 18%; font-weight: bold;">${pData.predikat || "-"}</td>
+            <td style="padding-left: 8px; font-size: 9.8pt; line-height: 1.25;">${pData.deskripsi || "-"}</td>
           </tr>
         `;
       }).join('');
@@ -3244,18 +3216,18 @@ service cloud.firestore {
             <tr>
               <td style="width: 112px; padding: 1.5px 0;">Nama Santri</td>
               <td style="width: 12px;">:</td>
-              <td style="width: 46%; font-weight: bold;">${escapeHTML(santri.nama)}</td>
+              <td style="width: 46%; font-weight: bold;">${santri.nama}</td>
               <td style="width: 98px;">Tingkat</td>
               <td style="width: 12px;">:</td>
-              <td>${escapeHTML(santri.kelas)}</td>
+              <td>${santri.kelas}</td>
             </tr>
             <tr>
               <td style="padding: 1.5px 0;">NIS</td>
               <td>:</td>
-              <td>${escapeHTML(santri.nis || "-")}</td>
+              <td>${santri.nis || "-"}</td>
               <td>Semester</td>
               <td>:</td>
-              <td>${escapeHTML(s.semester)}</td>
+              <td>${s.semester}</td>
             </tr>
             <tr>
               <td style="padding: 1.5px 0;"></td>
@@ -3263,7 +3235,7 @@ service cloud.firestore {
               <td></td>
               <td>Tahun Ajaran</td>
               <td>:</td>
-              <td>${escapeHTML(s.tahunAjaran)}</td>
+              <td>${s.tahunAjaran}</td>
             </tr>
           </table>
 
@@ -3295,7 +3267,7 @@ service cloud.firestore {
             </tbody>
           </table>
 
-          <div style="font-weight: bold; font-size: 11pt; margin-bottom: 4px;">II. ${escapeHTML(s.judulBagian2)}</div>
+          <div style="font-weight: bold; font-size: 11pt; margin-bottom: 4px;">II. ${s.judulBagian2}</div>
           <table class="rapor-table" style="margin-bottom: 9px;">
             <thead>
               <tr>
@@ -3312,7 +3284,7 @@ service cloud.firestore {
 
           <div style="font-weight: bold; font-size: 11pt; margin-bottom: 3px;">III. CATATAN UNTUK WALI SANTRI (KUALITAS & KUANTITAS)</div>
           <div style="border: 1.5px solid #000000; min-height: ${paperSize === 'F4' ? '56px' : '44px'}; padding: 6px 8px; font-size: 10.3pt; line-height: 1.32; margin-bottom: 11px;">
-            ${escapeHTML(santri.catatan || "-")}
+            ${santri.catatan || "-"}
           </div>
 
           <table style="width: 100%; font-size: 10.8pt; text-align: center; border-collapse: collapse;">
@@ -3322,21 +3294,21 @@ service cloud.firestore {
                 <div>Mengetahui,</div>
                 <div>Orang Tua / Wali</div>
                 <div style="height: 44px;"></div>
-                <div style="font-weight: bold; text-decoration: underline;">${escapeHTML(santri.wali || "( .............................. )")}</div>
+                <div style="font-weight: bold; text-decoration: underline;">${santri.wali || "( .............................. )"}</div>
               </td>
               <td style="width: 32%; vertical-align: top;">
                 <div style="margin-bottom: 2px;">&nbsp;</div>
                 <div>Mengetahui,</div>
                 <div>Mudir Ma'had</div>
                 <div style="height: 44px;"></div>
-                <div style="font-weight: bold; text-decoration: underline;">${escapeHTML(s.namaMudir)}</div>
+                <div style="font-weight: bold; text-decoration: underline;">${s.namaMudir}</div>
               </td>
               <td style="width: 34%; vertical-align: top;">
-                <div style="margin-bottom: 2px;">${escapeHTML(s.tanggalRapor)}</div>
+                <div style="margin-bottom: 2px;">${s.tanggalRapor}</div>
                 <div>&nbsp;</div>
                 <div>Musyrif / Musyrifah</div>
                 <div style="height: 44px;"></div>
-                <div style="font-weight: bold; text-decoration: underline;">${escapeHTML(santri.musyrif || "( .............................. )")}</div>
+                <div style="font-weight: bold; text-decoration: underline;">${santri.musyrif || "( .............................. )"}</div>
               </td>
             </tr>
           </table>
@@ -3353,7 +3325,7 @@ service cloud.firestore {
         select.innerHTML = `<option value="">-- Tidak ada santri di Tingkat ${kelas} --</option>`;
         return;
       }
-      select.innerHTML = list.map((s, i) => `<option value="${s.id}">${i + 1}. ${escapeHTML(s.nama)}</option>`).join('');
+      select.innerHTML = list.map((s, i) => `<option value="${s.id}">${i + 1}. ${s.nama}</option>`).join('');
     }
 
     function navigatePreviewSantri(delta) {
@@ -3436,7 +3408,7 @@ service cloud.firestore {
       setTimeout(() => {
         window.print();
         setTimeout(() => renderRaporPreview(), 500);
-      }, 450);
+      }, 400);
     }
 
     // =========================================================================
@@ -3457,7 +3429,7 @@ service cloud.firestore {
       const activeLevelsCount = LEVELS_LIST.filter(l => appState.santri.some(st => st.kelas === l)).length;
       document.getElementById('archive-modal-summary-text').innerHTML = `
         • Total Santri Tercatat: <strong>${totalSantri} Santri</strong> (pada ${activeLevelsCount} tingkat aktif)<br>
-        • Periode Aktif: <strong>Semester ${escapeHTML(s.semester)} • TA ${escapeHTML(s.tahunAjaran)}</strong><br>
+        • Periode Aktif: <strong>Semester ${s.semester} • TA ${s.tahunAjaran}</strong><br>
         • Seluruh nilai angka, mutu huruf, predikat program kepesantrenan, catatan wali santri, dan struktur mapel saat ini akan dikunci permanen dalam arsip.
       `;
 
@@ -3544,7 +3516,7 @@ service cloud.firestore {
       const uniqueYears = [...new Set(archives.map(a => a.tahunAjaran))].sort().reverse();
       filterSelect.innerHTML = `<option value="ALL">Semua Tahun Pelajaran (${archives.length})</option>`;
       uniqueYears.forEach(yr => {
-        filterSelect.innerHTML += `<option value="${escapeHTML(yr)}">TA ${escapeHTML(yr)}</option>`;
+        filterSelect.innerHTML += `<option value="${yr}">TA ${yr}</option>`;
       });
       if (uniqueYears.includes(currentFilter)) {
         filterSelect.value = currentFilter;
@@ -3588,15 +3560,15 @@ service cloud.firestore {
               <div class="islamic-header-banner px-4 py-3 text-white flex items-center justify-between border-b border-amber-400">
                 <div>
                   <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300 block">Tahun Pelajaran</span>
-                  <h3 class="font-extrabold text-base tracking-tight">${escapeHTML(arc.tahunAjaran)}</h3>
+                  <h3 class="font-extrabold text-base tracking-tight">${arc.tahunAjaran}</h3>
                 </div>
                 <span class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-amber-400 text-slate-950">
-                  Semester ${escapeHTML(arc.semester)}
+                  Semester ${arc.semester}
                 </span>
               </div>
 
               <div class="p-4 space-y-2.5 text-xs">
-                <p class="font-bold text-slate-800 leading-snug">${escapeHTML(arc.note || '-')}</p>
+                <p class="font-bold text-slate-800 leading-snug">${arc.note || '-'}</p>
                 <div class="flex flex-wrap gap-1.5 pt-1">
                   <span class="px-2 py-0.5 rounded-md bg-sky-50 text-[#134074] font-bold border border-sky-200">
                     ${arc.santriCount || (arc.santriSnapshot || []).length} Santri
@@ -3606,8 +3578,8 @@ service cloud.firestore {
                   </span>
                 </div>
                 <div class="text-[11px] text-slate-400 pt-1 border-t border-slate-100">
-                  Diarsipkan: ${escapeHTML(arc.archivedAt || '-')}<br>
-                  Oleh: ${escapeHTML(arc.archivedBy || '-')}
+                  Diarsipkan: ${arc.archivedAt || '-'}<br>
+                  Oleh: ${arc.archivedBy || '-'}
                 </div>
               </div>
             </div>
@@ -3671,7 +3643,7 @@ service cloud.firestore {
       if (list.length === 0) {
         santriSelect.innerHTML = `<option value="">-- Kosong --</option>`;
       } else {
-        santriSelect.innerHTML = list.map((s, i) => `<option value="${s.id}">${i + 1}. ${escapeHTML(s.nama)}</option>`).join('');
+        santriSelect.innerHTML = list.map((s, i) => `<option value="${s.id}">${i + 1}. ${s.nama}</option>`).join('');
       }
 
       resetTablePage('archiveLeger');
@@ -3746,7 +3718,7 @@ service cloud.firestore {
             <th class="px-3 py-3 text-center w-10">No</th>
             <th class="px-3 py-3">NIS</th>
             <th class="px-3 py-3 min-w-[180px]">Nama Santri</th>
-            ${subjects.map(sub => `<th class="px-2 py-3 text-center">${escapeHTML(sub.short || sub.name)}</th>`).join('')}
+            ${subjects.map(sub => `<th class="px-2 py-3 text-center">${sub.short || sub.name}</th>`).join('')}
             <th class="px-3 py-3 text-center bg-amber-50">Rata-rata</th>
             <th class="px-3 py-3 min-w-[240px]">Catatan Wali Santri</th>
           </tr>
@@ -3772,11 +3744,11 @@ service cloud.firestore {
           html += `
             <tr class="hover:bg-slate-50">
               <td class="px-3 py-2.5 text-center text-slate-400">${startIndex + i + 1}</td>
-              <td class="px-3 py-2.5 text-xs text-slate-500">${escapeHTML(s.nis || '-')}</td>
-              <td class="px-3 py-2.5 font-bold text-slate-800">${escapeHTML(s.nama)}</td>
+              <td class="px-3 py-2.5 text-xs text-slate-500">${s.nis || '-'}</td>
+              <td class="px-3 py-2.5 font-bold text-slate-800">${s.nama}</td>
               ${tds}
               <td class="px-3 py-2.5 text-center font-extrabold text-[#0b2545] bg-amber-50/40">${avg}</td>
-              <td class="px-3 py-2.5 text-xs text-slate-600">${escapeHTML(s.catatan || '-')}</td>
+              <td class="px-3 py-2.5 text-xs text-slate-600">${s.catatan || '-'}</td>
             </tr>
           `;
         });
@@ -3952,7 +3924,7 @@ service cloud.firestore {
           </select>
           <div class="relative flex-1 min-w-[220px]">
             <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-2.5"></i>
-            <input type="text" id="search-santri-tab" value="${escapeHTML(searchQuery)}" oninput="resetTablePage('santri'); renderSantriTab();" placeholder="Cari NIS atau nama santri..." class="w-full bg-slate-50 border border-slate-300 rounded-xl pl-9 pr-3 py-2 text-sm outline-none">
+            <input type="text" id="search-santri-tab" value="${searchQuery}" oninput="resetTablePage('santri'); renderSantriTab();" placeholder="Cari NIS atau nama santri..." class="w-full bg-slate-50 border border-slate-300 rounded-xl pl-9 pr-3 py-2 text-sm outline-none">
           </div>
         </div>
 
@@ -3977,15 +3949,15 @@ service cloud.firestore {
                   : pagedSantri.map((s, i) => `
                     <tr class="hover:bg-slate-50">
                       <td class="px-4 py-3 text-slate-500">${startIndex + i + 1}</td>
-                      <td class="px-4 py-3 font-mono text-xs text-slate-600">${escapeHTML(s.nis || '-')}</td>
-                      <td class="px-4 py-3 font-bold text-slate-800">${escapeHTML(s.nama)}</td>
-                      <td class="px-4 py-3"><span class="px-2.5 py-1 rounded-full text-xs font-bold bg-sky-50 text-[#134074] border border-sky-200">Tingkat ${escapeHTML(s.kelas)}</span></td>
-                      <td class="px-4 py-3 text-slate-600">${escapeHTML(s.wali || '-')}</td>
-                      <td class="px-4 py-3 text-slate-600">${escapeHTML(s.musyrif || '-')}</td>
+                      <td class="px-4 py-3 font-mono text-xs text-slate-600">${s.nis || '-'}</td>
+                      <td class="px-4 py-3 font-bold text-slate-800">${s.nama}</td>
+                      <td class="px-4 py-3"><span class="px-2.5 py-1 rounded-full text-xs font-bold bg-sky-50 text-[#134074] border border-sky-200">Tingkat ${s.kelas}</span></td>
+                      <td class="px-4 py-3 text-slate-600">${s.wali || '-'}</td>
+                      <td class="px-4 py-3 text-slate-600">${s.musyrif || '-'}</td>
                       ${isMainAdmin() ? `
-                        <td class="px-4 py-3 text-right whitespace-nowrap space-x-1">
-                          <button onclick="openSantriModal('${s.id}')" class="p-1.5 text-[#134074] hover:bg-sky-50 rounded-lg"><i data-lucide="edit-2" class="w-4 h-4"></i></button>
-                          <button onclick="deleteSantri('${s.id}')" class="p-1.5 text-rose-600 hover:bg-rose-50 rounded-lg"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                        <td class="px-4 py-3 text-right space-x-1 whitespace-nowrap">
+                          <button onclick="openSantriModal('${s.id}')" class="p-1.5 text-[#134074] hover:bg-sky-50 rounded-lg" title="Edit"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+                          <button onclick="deleteSantri('${s.id}')" class="p-1.5 text-rose-600 hover:bg-rose-50 rounded-lg" title="Hapus"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
                         </td>
                       ` : ''}
                     </tr>
@@ -4005,11 +3977,10 @@ service cloud.firestore {
 
       if (santriId) {
         const s = appState.santri.find(x => x.id === santriId);
-        if (!s) return;
         document.getElementById('modal-santri-title').textContent = "Edit Data Santri";
         document.getElementById('form-santri-id').value = s.id;
         document.getElementById('form-santri-nis').value = s.nis || "";
-        document.getElementById('form-santri-nama').value = s.nama || "";
+        document.getElementById('form-santri-nama').value = s.nama;
         kelasSelect.value = s.kelas;
         document.getElementById('form-santri-wali').value = s.wali || "";
         document.getElementById('form-santri-musyrif').value = s.musyrif || "";
@@ -4020,7 +3991,7 @@ service cloud.firestore {
         document.getElementById('form-santri-nama').value = "";
         kelasSelect.value = document.getElementById('filter-kelas-input').value || "6 (Enam)";
         document.getElementById('form-santri-wali').value = "";
-        document.getElementById('form-santri-musyrif').value = "Ust. Ahmad Fauzi, S.Pd.";
+        document.getElementById('form-santri-musyrif').value = "";
       }
       openModal('modal-santri');
     }
@@ -4040,14 +4011,10 @@ service cloud.firestore {
       }
 
       if (id) {
-        const existing = appState.santri.find(x => x.id === id);
-        if (existing) {
-          existing.nis = nis;
-          existing.nama = nama;
-          existing.kelas = kelas;
-          existing.wali = wali;
-          existing.musyrif = musyrif;
-          ensureSantriAutoDescription(existing);
+        const idx = appState.santri.findIndex(x => x.id === id);
+        if (idx !== -1) {
+          appState.santri[idx] = { ...appState.santri[idx], nis, nama, kelas, wali, musyrif };
+          ensureSantriAutoDescription(appState.santri[idx]);
         }
         showToast("Data santri diperbarui.", "success");
       } else {
@@ -4076,12 +4043,10 @@ service cloud.firestore {
       renderGradeGrid();
     }
 
-    function deleteSantri(santriId) {
+    function deleteSantri(id) {
       if (!isMainAdmin()) return;
-      const s = appState.santri.find(x => x.id === santriId);
-      if (!s) return;
-      if (!confirm(`Hapus data santri "${s.nama}" secara permanen?`)) return;
-      appState.santri = appState.santri.filter(x => x.id !== santriId);
+      if (!confirm("Hapus data santri ini beserta seluruh nilainya?")) return;
+      appState.santri = appState.santri.filter(x => x.id !== id);
       saveState();
       renderSantriTab();
       renderSummaryCards();
@@ -4090,13 +4055,13 @@ service cloud.firestore {
     }
 
     // =========================================================================
-    // 15. KELOLA AKUN PENGGUNA (MUSYRIF/AH & ADMIN 2 MONITORING)
+    // 15. AKUN PENGGUNA (MUSYRIF & ADMIN 2 MONITORING) - PAGINATION DI ATAS
     // =========================================================================
     function renderMusyrifTab() {
       if (!isMainAdmin()) return;
       const tbody = document.getElementById('musyrif-table-body');
       const pagContainer = document.getElementById('musyrif-pagination');
-      const list = appState.auth.musyrifs;
+      const list = appState.auth.musyrifs || [];
 
       if (pagContainer) {
         pagContainer.innerHTML = buildTopPaginationBarHTML('musyrif', list.length, 'akun pengguna');
@@ -4105,33 +4070,35 @@ service cloud.firestore {
       const { slice: pagedList, startIndex } = paginateArray(list, 'musyrif');
 
       if (list.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="6" class="px-4 py-8 text-center text-slate-400">Belum ada akun Musyrif/ah atau Admin 2. Klik "Buat Akun Pengguna Baru" untuk menambahkan.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="6" class="px-4 py-8 text-center text-slate-400">Belum ada akun pengguna terdaftar.</td></tr>`;
         return;
       }
 
       tbody.innerHTML = pagedList.map((m, i) => {
         const isMonitor = m.role === 'admin2';
         const roleBadge = isMonitor
-          ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300">Admin 2 (Monitoring)</span>`
-          : `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200">Musyrif / Guru</span>`;
+          ? `<span class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-900 border border-amber-300">Admin 2 (Monitoring)</span>`
+          : `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-sky-50 text-[#134074] border border-sky-200">Musyrif/ah (Guru)</span>`;
 
-        const levelBadges = isMonitor || (m.levels && m.levels.includes("ALL"))
-          ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-100 text-[#0b2545]">Semua Tingkat (1 - 6)</span>`
-          : (m.levels || []).map(l => `<span class="inline-block mr-1 mb-1 px-2 py-0.5 rounded-md text-xs font-semibold bg-sky-50 text-[#134074] border border-sky-200">Tingkat ${l}</span>`).join('');
+        const levelBadges = isMonitor
+          ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Pantau Semua Tingkat (1–6)</span>`
+          : (m.levels.includes("ALL")
+            ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">Semua Tingkat (1–6)</span>`
+            : m.levels.map(l => `<span class="inline-block mr-1 mb-1 px-2 py-0.5 rounded-md text-xs font-bold bg-sky-50 text-[#134074] border border-sky-200">${l}</span>`).join(''));
 
         return `
           <tr class="hover:bg-slate-50">
             <td class="px-4 py-3 text-slate-500">${startIndex + i + 1}</td>
-            <td class="px-4 py-3 font-bold text-slate-800">${escapeHTML(m.nama)}</td>
+            <td class="px-4 py-3 font-bold text-slate-800">${m.nama}</td>
             <td class="px-4 py-3">${roleBadge}</td>
-            <td class="px-4 py-3 font-mono text-xs">
-              <div>User: <strong class="text-[#134074]">${escapeHTML(m.username)}</strong></div>
-              <div>Pass: <strong class="text-slate-600">${escapeHTML(m.password)}</strong></div>
+            <td class="px-4 py-3">
+              <div class="text-xs"><span class="text-slate-400">User:</span> <code class="bg-slate-100 px-1.5 py-0.5 rounded font-mono font-bold text-[#0b2545]">${m.username}</code></div>
+              <div class="text-xs mt-1"><span class="text-slate-400">Pass:</span> <code class="bg-amber-50 px-1.5 py-0.5 rounded font-mono font-bold text-amber-800">${m.password}</code></div>
             </td>
             <td class="px-4 py-3">${levelBadges}</td>
-            <td class="px-4 py-3 text-right whitespace-nowrap space-x-1">
-              <button onclick="openMusyrifModal('${m.id}')" class="p-1.5 text-[#134074] hover:bg-sky-50 rounded-lg" title="Edit Akun"><i data-lucide="edit-2" class="w-4 h-4"></i></button>
-              <button onclick="deleteMusyrif('${m.id}')" class="p-1.5 text-rose-600 hover:bg-rose-50 rounded-lg" title="Hapus Akun"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+            <td class="px-4 py-3 text-right space-x-1 whitespace-nowrap">
+              <button onclick="openMusyrifModal('${m.id}')" class="p-1.5 text-[#134074] hover:bg-sky-50 rounded-lg" title="Edit Akun"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+              <button onclick="deleteMusyrifAccount('${m.id}')" class="p-1.5 text-rose-600 hover:bg-rose-50 rounded-lg" title="Hapus Akun"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
             </td>
           </tr>
         `;
@@ -4140,56 +4107,47 @@ service cloud.firestore {
     }
 
     function onFormUserRoleChange() {
-      const roleVal = document.getElementById('form-musyrif-role').value;
-      const levelsWrapper = document.getElementById('form-musyrif-levels-wrapper');
-      if (roleVal === 'admin2') {
-        levelsWrapper.classList.add('hidden');
+      const role = document.getElementById('form-musyrif-role').value;
+      const levelsWrap = document.getElementById('form-musyrif-levels-wrapper');
+      if (role === 'admin2') {
+        levelsWrap.classList.add('hidden');
       } else {
-        levelsWrapper.classList.remove('hidden');
+        levelsWrap.classList.remove('hidden');
       }
     }
 
     function openMusyrifModal(musyrifId = null) {
       if (!isMainAdmin()) return;
-      const cbContainer = document.getElementById('musyrif-levels-checkboxes');
-      cbContainer.innerHTML = LEVELS_LIST.map(lvl => `
-        <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
-          <input type="checkbox" name="musyrif-lvl-cb" value="${lvl}" class="rounded text-sky-600">
+      const boxContainer = document.getElementById('musyrif-levels-checkboxes');
+      boxContainer.innerHTML = LEVELS_LIST.map(lvl => `
+        <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer bg-white p-2 rounded-lg border border-slate-200">
+          <input type="checkbox" class="musyrif-lvl-cb rounded text-[#134074]" value="${lvl}">
           <span>Tingkat ${lvl}</span>
         </label>
       `).join('');
 
-      const allCb = document.getElementById('form-musyrif-all-levels');
-      const roleSelect = document.getElementById('form-musyrif-role');
-
       if (musyrifId) {
         const m = appState.auth.musyrifs.find(x => x.id === musyrifId);
-        if (!m) return;
         document.getElementById('modal-musyrif-title').textContent = "Edit Akun Pengguna";
         document.getElementById('form-musyrif-id').value = m.id;
-        roleSelect.value = m.role === 'admin2' ? 'admin2' : 'musyrif';
+        document.getElementById('form-musyrif-role').value = m.role === 'admin2' ? 'admin2' : 'musyrif';
         document.getElementById('form-musyrif-nama').value = m.nama;
         document.getElementById('form-musyrif-username').value = m.username;
         document.getElementById('form-musyrif-password').value = m.password;
-
-        const isAll = m.levels && m.levels.includes("ALL");
-        allCb.checked = isAll;
-        document.querySelectorAll('input[name="musyrif-lvl-cb"]').forEach(cb => {
-          cb.checked = isAll || (m.levels && m.levels.includes(cb.value));
+        const isAll = m.levels.includes("ALL");
+        document.getElementById('form-musyrif-all-levels').checked = isAll;
+        document.querySelectorAll('.musyrif-lvl-cb').forEach(cb => {
+          cb.checked = isAll || m.levels.includes(cb.value);
           cb.disabled = isAll;
         });
       } else {
         document.getElementById('modal-musyrif-title').textContent = "Buat Akun Pengguna Baru";
         document.getElementById('form-musyrif-id').value = "";
-        roleSelect.value = "musyrif";
+        document.getElementById('form-musyrif-role').value = "musyrif";
         document.getElementById('form-musyrif-nama').value = "";
         document.getElementById('form-musyrif-username').value = "";
         document.getElementById('form-musyrif-password').value = "";
-        allCb.checked = false;
-        document.querySelectorAll('input[name="musyrif-lvl-cb"]').forEach(cb => {
-          cb.checked = false;
-          cb.disabled = false;
-        });
+        document.getElementById('form-musyrif-all-levels').checked = false;
       }
       onFormUserRoleChange();
       openModal('modal-musyrif');
@@ -4197,7 +4155,7 @@ service cloud.firestore {
 
     function toggleMusyrifLevelCheckboxes() {
       const isAll = document.getElementById('form-musyrif-all-levels').checked;
-      document.querySelectorAll('input[name="musyrif-lvl-cb"]').forEach(cb => {
+      document.querySelectorAll('.musyrif-lvl-cb').forEach(cb => {
         cb.checked = isAll;
         cb.disabled = isAll;
       });
@@ -4212,52 +4170,38 @@ service cloud.firestore {
       const password = document.getElementById('form-musyrif-password').value.trim();
       const isAll = document.getElementById('form-musyrif-all-levels').checked;
 
-      let levels = [];
-      if (role === 'admin2' || isAll) {
-        levels = ["ALL"];
-      } else {
-        document.querySelectorAll('input[name="musyrif-lvl-cb"]:checked').forEach(cb => levels.push(cb.value));
-      }
-
       if (!nama || !username || !password) {
         showToast("Nama, Username, dan Password wajib diisi!", "error");
         return;
       }
       if (username.toLowerCase() === appState.auth.admin.username.toLowerCase()) {
-        showToast("Username tidak boleh sama dengan username Admin Utama.", "error");
-        return;
-      }
-      if (role === 'musyrif' && levels.length === 0) {
-        showToast("Pilih minimal satu Tingkat Binaan untuk Musyrif/ah!", "error");
+        showToast("Username tidak boleh sama dengan Admin Utama.", "error");
         return;
       }
 
-      const duplicate = appState.auth.musyrifs.find(m => m.username.toLowerCase() === username.toLowerCase() && m.id !== id);
-      if (duplicate) {
-        showToast("Username sudah dipakai oleh pengguna lain.", "error");
-        return;
+      let selectedLevels = ["ALL"];
+      if (role !== 'admin2') {
+        selectedLevels = isAll
+          ? ["ALL"]
+          : Array.from(document.querySelectorAll('.musyrif-lvl-cb:checked')).map(cb => cb.value);
+
+        if (selectedLevels.length === 0) {
+          showToast("Pilih minimal 1 tingkat binaan untuk Musyrif/ah.", "error");
+          return;
+        }
       }
 
       if (id) {
-        const existing = appState.auth.musyrifs.find(x => x.id === id);
-        if (existing) {
-          existing.role = role;
-          existing.nama = nama;
-          existing.username = username;
-          existing.password = password;
-          existing.levels = levels;
-        }
+        const idx = appState.auth.musyrifs.findIndex(x => x.id === id);
+        if (idx !== -1) appState.auth.musyrifs[idx] = { id, role, nama, username, password, levels: selectedLevels };
         showToast("Akun pengguna berhasil diperbarui.", "success");
       } else {
-        appState.auth.musyrifs.push({
-          id: "usr_" + Date.now(),
-          role,
-          nama,
-          username,
-          password,
-          levels
-        });
-        showToast("Akun pengguna baru berhasil dibuat!", "success");
+        if (appState.auth.musyrifs.some(x => x.username.toLowerCase() === username.toLowerCase())) {
+          showToast("Username sudah digunakan akun lain.", "error");
+          return;
+        }
+        appState.auth.musyrifs.push({ id: "usr_" + Date.now(), role, nama, username, password, levels: selectedLevels });
+        showToast("Akun pengguna baru berhasil dibuat.", "success");
       }
 
       saveState();
@@ -4265,12 +4209,10 @@ service cloud.firestore {
       renderMusyrifTab();
     }
 
-    function deleteMusyrif(musyrifId) {
+    function deleteMusyrifAccount(id) {
       if (!isMainAdmin()) return;
-      const m = appState.auth.musyrifs.find(x => x.id === musyrifId);
-      if (!m) return;
-      if (!confirm(`Hapus akun login milik "${m.nama}"?`)) return;
-      appState.auth.musyrifs = appState.auth.musyrifs.filter(x => x.id !== musyrifId);
+      if (!confirm("Hapus akun pengguna ini?")) return;
+      appState.auth.musyrifs = appState.auth.musyrifs.filter(x => x.id !== id);
       saveState();
       renderMusyrifTab();
       showToast("Akun pengguna dihapus.", "info");
@@ -4290,44 +4232,37 @@ service cloud.firestore {
       const user = document.getElementById('admin-edit-user').value.trim();
       const pass = document.getElementById('admin-edit-pass').value.trim();
       if (!user || !pass) {
-        showToast("Username dan password Admin tidak boleh kosong.", "error");
+        showToast("Username dan password Admin tidak boleh kosong!", "error");
         return;
       }
-      appState.auth.admin.nama = nama || "Administrator";
-      appState.auth.admin.username = user;
-      appState.auth.admin.password = pass;
-
+      appState.auth.admin = { nama: nama || "Administrator Ma'had", username: user, password: pass };
       activeUserSession.nama = appState.auth.admin.nama;
       activeUserSession.username = user;
       sessionStorage.setItem(SESSION_KEY, JSON.stringify(activeUserSession));
       document.getElementById('active-user-name').textContent = activeUserSession.nama;
-
       saveState();
       closeModal('modal-admin-pass');
-      showToast("Username & password Admin Utama berhasil diubah!", "success");
+      showToast("Kredensial Admin Utama berhasil diperbarui.", "success");
     }
 
     // =========================================================================
-    // 16. TAB PENGATURAN KURIKULUM, LOGO SIZE, KERTAS & KOP SURAT
+    // 16. PENGATURAN UKURAN LOGO, KOP SURAT (B/I/U/SIZE) & KURIKULUM
     // =========================================================================
-    const KOP_FIELD_META = [
-      { key: "arabHeader", label: "Baris 1: Tulisan Arab Lembaga", isArabic: true },
-      { key: "yayasanName", label: "Baris 2: Nama Yayasan / Pondok Pesantren", isArabic: false },
-      { key: "alamat1", label: "Baris 3: Alamat Pusat & Nomor Telepon", isArabic: false },
-      { key: "alamat2", label: "Baris 4: Alamat Komplek Pesantren", isArabic: false },
-      { key: "judulRapor", label: "Judul Utama Rapor (Di Bawah Garis Kop)", isArabic: false }
+    const KOP_FIELD_DEFINITIONS = [
+      { key: "arabHeader", label: "Baris 1: Kaligrafi Arab Lembaga", isArabic: true },
+      { key: "yayasanName", label: "Baris 2: Nama Yayasan / Lembaga", isArabic: false },
+      { key: "alamat1", label: "Baris 3: Alamat Kampus 1", isArabic: false },
+      { key: "alamat2", label: "Baris 4: Alamat Kampus 2 (Kemiling)", isArabic: false },
+      { key: "judulRapor", label: "Baris 5: Judul Dokumen Rapor", isArabic: false }
     ];
 
-    function updateKopLogoSize(rawVal) {
-      if (!isMainAdmin()) return;
-      const clamped = Math.max(45, Math.min(130, parseInt(rawVal) || 76));
+    function updateKopLogoSize(val) {
+      const clamped = Math.max(45, Math.min(130, parseInt(val) || 76));
       appState.settings.logoSize = clamped;
-
       const slider = document.getElementById('kop-logo-size-slider');
-      const numBox = document.getElementById('kop-logo-size-number');
+      const numInput = document.getElementById('kop-logo-size-number');
       if (slider) slider.value = clamped;
-      if (numBox) numBox.value = clamped;
-
+      if (numInput) numInput.value = clamped;
       liveUpdateKopPreview();
     }
 
@@ -4338,7 +4273,7 @@ service cloud.firestore {
 
     function resetLogoSize() {
       updateKopLogoSize(76);
-      showToast("Ukuran logo rapor dikembalikan ke default (76px).", "info");
+      showToast("Ukuran logo rapor dikembalikan ke 76px.", "info");
     }
 
     function renderSettingsTab() {
@@ -4348,45 +4283,36 @@ service cloud.firestore {
 
       const logoSize = Number(s.logoSize) || 76;
       const slider = document.getElementById('kop-logo-size-slider');
-      const numBox = document.getElementById('kop-logo-size-number');
+      const numInput = document.getElementById('kop-logo-size-number');
       if (slider) slider.value = logoSize;
-      if (numBox) numBox.value = logoSize;
+      if (numInput) numInput.value = logoSize;
 
-      const paperSel = document.getElementById('set-paper-size');
-      if (paperSel) paperSel.value = getActivePaperSize();
-
-      const kopCtrlContainer = document.getElementById('kop-typography-controls');
-      kopCtrlContainer.innerHTML = KOP_FIELD_META.map(meta => {
-        const line = s.kopLines[meta.key] || DEFAULT_KOP_LINES[meta.key];
+      const kopContainer = document.getElementById('kop-typography-controls');
+      kopContainer.innerHTML = KOP_FIELD_DEFINITIONS.map(def => {
+        const line = s.kopLines[def.key] || DEFAULT_KOP_LINES[def.key];
         return `
-          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <label class="text-xs font-bold text-slate-700">${meta.label}</label>
-              <div class="flex items-center gap-1.5">
-                <button type="button" onclick="toggleKopStyle('${meta.key}', 'bold')" title="Tebal (Bold)"
-                  class="w-7 h-7 rounded-lg text-xs font-extrabold border transition ${line.bold ? 'bg-[#0b2545] text-amber-300 border-[#0b2545]' : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-100'}">
-                  B
-                </button>
-                <button type="button" onclick="toggleKopStyle('${meta.key}', 'italic')" title="Miring (Italic)"
-                  class="w-7 h-7 rounded-lg text-xs italic font-serif font-bold border transition ${line.italic ? 'bg-[#0b2545] text-amber-300 border-[#0b2545]' : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-100'}">
-                  I
-                </button>
-                <button type="button" onclick="toggleKopStyle('${meta.key}', 'underline')" title="Garis Bawah (Underline)"
-                  class="w-7 h-7 rounded-lg text-xs underline font-bold border transition ${line.underline ? 'bg-[#0b2545] text-amber-300 border-[#0b2545]' : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-100'}">
-                  U
-                </button>
-                <div class="flex items-center gap-1 bg-white border border-slate-300 rounded-lg px-2 py-1">
-                  <span class="text-[10px] font-bold text-slate-400">pt</span>
+              <span class="text-xs font-bold text-slate-700">${def.label}</span>
+              <div class="flex items-center gap-1">
+                <button type="button" onclick="toggleKopStyle('${def.key}', 'bold')" title="Tebal (Bold)"
+                  class="w-7 h-7 rounded-lg text-xs font-extrabold border transition ${line.bold ? 'bg-[#0b2545] text-amber-300 border-[#0b2545]' : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-100'}">B</button>
+                <button type="button" onclick="toggleKopStyle('${def.key}', 'italic')" title="Miring (Italic)"
+                  class="w-7 h-7 rounded-lg text-xs italic font-serif font-bold border transition ${line.italic ? 'bg-[#0b2545] text-amber-300 border-[#0b2545]' : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-100'}">I</button>
+                <button type="button" onclick="toggleKopStyle('${def.key}', 'underline')" title="Garis Bawah (Underline)"
+                  class="w-7 h-7 rounded-lg text-xs underline font-bold border transition ${line.underline ? 'bg-[#0b2545] text-amber-300 border-[#0b2545]' : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-100'}">U</button>
+                <div class="flex items-center bg-white border border-slate-300 rounded-lg px-1.5 h-7 ml-1">
                   <input type="number" step="0.5" min="7" max="32" value="${line.size}"
-                    onchange="updateKopFontSize('${meta.key}', this.value)"
-                    class="w-11 text-xs font-bold text-center outline-none">
+                    onchange="updateKopFontSize('${def.key}', this.value)"
+                    class="w-11 text-center text-xs font-bold text-slate-800 outline-none" title="Ukuran Huruf (pt)">
+                  <span class="text-[10px] text-slate-400 font-bold">pt</span>
                 </div>
               </div>
             </div>
-            <input type="text" id="kop-text-${meta.key}" value="${escapeHTML(line.text)}"
-              oninput="updateKopText('${meta.key}', this.value)"
-              ${meta.isArabic ? 'dir="rtl" lang="ar"' : ''}
-              class="w-full border border-slate-300 rounded-lg px-3 py-1.5 text-sm bg-white ${meta.isArabic ? 'font-arab text-right text-lg' : ''}">
+            <input type="text" id="kop-text-${def.key}" value="${line.text}"
+              ${def.isArabic ? 'dir="rtl"' : ''}
+              oninput="updateKopText('${def.key}', this.value)"
+              class="w-full bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-sm ${def.isArabic ? 'font-arab text-lg text-right' : ''}">
           </div>
         `;
       }).join('');
@@ -4396,32 +4322,33 @@ service cloud.firestore {
       document.getElementById('set-tanggal').value = s.tanggalRapor;
       document.getElementById('set-mudir').value = s.namaMudir;
       document.getElementById('set-judul-bagian2').value = s.judulBagian2;
+      document.getElementById('set-paper-size').value = getActivePaperSize();
 
       liveUpdateKopPreview();
 
-      const currLvl = document.getElementById('settings-curriculum-level').value;
-      const activeIds = s.levelSubjects[currLvl] || [];
+      const selectedLvl = document.getElementById('settings-curriculum-level').value;
+      const activeIds = s.levelSubjects[selectedLvl] || [];
       document.getElementById('settings-subject-checklist').innerHTML = s.subjectCatalog.map(subj => {
-        const checked = activeIds.includes(subj.id);
+        const isChecked = activeIds.includes(subj.id);
         return `
-          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border ${checked ? 'bg-sky-50/80 border-sky-300' : 'bg-slate-50 border-slate-200'}">
+          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border ${isChecked ? 'bg-sky-50/70 border-sky-300' : 'bg-slate-50 border-slate-200'}">
             <label class="flex items-center gap-2.5 cursor-pointer flex-1">
-              <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleSubjectForLevel('${currLvl}', '${subj.id}', this.checked)" class="rounded text-sky-600 w-4 h-4">
-              <span class="font-bold text-xs sm:text-sm ${checked ? 'text-[#0b2545]' : 'text-slate-500'}">${escapeHTML(subj.name)}</span>
+              <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleSubjectForLevel('${selectedLvl}', '${subj.id}', this.checked)" class="rounded text-[#134074]">
+              <span class="text-xs font-bold ${isChecked ? 'text-[#0b2545]' : 'text-slate-500'}">${subj.name}</span>
             </label>
             <div class="flex items-center gap-1.5">
               <span class="text-[11px] text-slate-400">KKM:</span>
-              <input type="number" value="${subj.kkm}" onchange="updateSubjectKKM('${subj.id}', this.value)" class="w-12 border border-slate-300 rounded-lg px-1.5 py-1 text-center font-bold text-xs bg-white">
+              <input type="number" min="50" max="100" value="${subj.kkm}" onchange="updateSubjectKkm('${subj.id}', this.value)" class="w-12 text-center border border-slate-300 rounded-lg py-0.5 text-xs font-bold bg-white">
             </div>
           </div>
         `;
       }).join('');
 
       document.getElementById('settings-program-list').innerHTML = s.programs.map((prog, idx) => `
-        <div class="flex items-center gap-2 bg-slate-50 p-2 rounded-xl border border-slate-200">
-          <span class="text-xs font-bold text-slate-400 w-6 text-center">${idx + 1}.</span>
-          <input type="text" value="${escapeHTML(prog.name)}" onchange="updateProgramName(${idx}, this.value)" class="flex-1 bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-sm font-medium">
-          <button onclick="removeProgram(${idx})" class="p-1.5 text-rose-500 hover:bg-rose-50 rounded-lg"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+        <div class="flex items-center gap-2 p-2.5 bg-slate-50 rounded-xl border border-slate-200">
+          <span class="text-xs font-bold text-slate-400 w-5 text-center">${idx + 1}.</span>
+          <input type="text" value="${prog.name}" onchange="updateProgramName('${prog.id}', this.value)" class="flex-1 bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-sm font-medium">
+          <button onclick="deleteProgram('${prog.id}')" class="p-1.5 text-rose-500 hover:bg-rose-50 rounded-lg"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
         </div>
       `).join('');
 
@@ -4429,56 +4356,53 @@ service cloud.firestore {
     }
 
     function toggleKopStyle(key, prop) {
-      if (!isMainAdmin()) return;
       appState.settings.kopLines[key][prop] = !appState.settings.kopLines[key][prop];
       renderSettingsTab();
     }
 
     function updateKopFontSize(key, val) {
-      if (!isMainAdmin()) return;
-      appState.settings.kopLines[key].size = Math.max(7, Math.min(36, parseFloat(val) || 11));
-      liveUpdateKopPreview();
+      const num = parseFloat(val);
+      if (!isNaN(num) && num >= 6 && num <= 40) {
+        appState.settings.kopLines[key].size = num;
+        liveUpdateKopPreview();
+      }
     }
 
     function updateKopText(key, val) {
-      if (!isMainAdmin()) return;
       appState.settings.kopLines[key].text = val;
       liveUpdateKopPreview();
     }
 
     function liveUpdateKopPreview() {
-      const wrapper = document.getElementById('live-kop-preview-wrapper');
-      if (!wrapper) return;
-      const k = appState.settings.kopLines || DEFAULT_KOP_LINES;
-      wrapper.innerHTML = `
-        <div style="font-family: 'Times New Roman', Times, serif; min-width: 440px;">
-          ${buildKopSuratHTML()}
-          <div style="text-align: center; margin-top: 6px;">
-            ${formatKopLineHTML(k.judulRapor)}
-          </div>
+      const previewEl = document.getElementById('live-kop-preview-wrapper');
+      if (!previewEl) return;
+      const k = appState.settings.kopLines;
+      previewEl.innerHTML = `
+        ${buildKopSuratHTML()}
+        <div style="text-align: center; margin-top: 6px;">
+          ${formatKopLineHTML(k.judulRapor)}
         </div>
       `;
     }
 
     function saveKopSettings() {
       if (!isMainAdmin()) return;
-      const s = appState.settings;
-      s.semester = document.getElementById('set-semester').value.trim();
-      s.tahunAjaran = document.getElementById('set-tahun').value.trim();
-      s.tanggalRapor = document.getElementById('set-tanggal').value.trim();
-      s.namaMudir = document.getElementById('set-mudir').value.trim();
-      s.judulBagian2 = document.getElementById('set-judul-bagian2').value.trim();
-      s.paperSize = document.getElementById('set-paper-size').value || "A4";
-      applyPaperSizeStyles(s.paperSize);
+      appState.settings.semester = document.getElementById('set-semester').value.trim();
+      appState.settings.tahunAjaran = document.getElementById('set-tahun').value.trim();
+      appState.settings.tanggalRapor = document.getElementById('set-tanggal').value.trim();
+      appState.settings.namaMudir = document.getElementById('set-mudir').value.trim();
+      appState.settings.judulBagian2 = document.getElementById('set-judul-bagian2').value.trim();
+      appState.settings.paperSize = document.getElementById('set-paper-size').value || "A4";
+      applyPaperSizeStyles(appState.settings.paperSize);
       saveState();
-      showToast("Pengaturan Kop Surat, Ukuran Logo, Kertas & Identitas Rapor berhasil disimpan!", "success");
+      showToast("Pengaturan kop, ukuran logo, dan kertas rapor berhasil disimpan!", "success");
     }
 
-    function updateSubjectKKM(subjectId, val) {
+    function updateSubjectKkm(subjectId, newKkm) {
       if (!isMainAdmin()) return;
-      const subj = appState.settings.subjectCatalog.find(x => x.id === subjectId);
+      const subj = appState.settings.subjectCatalog.find(s => s.id === subjectId);
       if (subj) {
-        subj.kkm = Number(val) || 70;
+        subj.kkm = Number(newKkm) || 70;
         saveState();
         renderQuickLevelChecklist();
         renderGradeGrid();
@@ -4487,51 +4411,51 @@ service cloud.firestore {
 
     function addNewCustomSubject() {
       if (!isMainAdmin()) return;
-      const name = prompt("Masukkan nama Mata Pelajaran baru:");
+      const name = prompt("Masukkan nama mata pelajaran pesantren baru:");
       if (!name || !name.trim()) return;
-      const kkm = Number(prompt("Masukkan nilai KKM (contoh: 70):", "70")) || 70;
-      const newId = "mapel_" + Date.now();
-      appState.settings.subjectCatalog.push({
-        id: newId,
-        name: name.trim(),
-        kkm,
-        short: name.trim().slice(0, 12)
-      });
-      const currLvl = document.getElementById('settings-curriculum-level').value;
-      appState.settings.levelSubjects[currLvl].push(newId);
+      const short = prompt("Singkatan nama mapel di tabel input (maks 10 huruf):", name.trim().slice(0, 10)) || name.trim().slice(0, 10);
+      const id = "mapel_" + Date.now();
+      appState.settings.subjectCatalog.push({ id, name: name.trim(), short: short.trim(), kkm: 70 });
+      const selectedLvl = document.getElementById('settings-curriculum-level').value;
+      appState.settings.levelSubjects[selectedLvl].push(id);
       saveState();
       renderSettingsTab();
       renderQuickLevelChecklist();
       renderGradeGrid();
-      showToast(`Mata pelajaran "${name}" ditambahkan.`, "success");
+      showToast(`Mata pelajaran "${name.trim()}" ditambahkan.`, "success");
     }
 
-    function updateProgramName(idx, val) {
+    function updateProgramName(progId, newName) {
       if (!isMainAdmin()) return;
-      appState.settings.programs[idx].name = val.trim();
-      saveState();
+      const p = appState.settings.programs.find(x => x.id === progId);
+      if (p && newName.trim()) {
+        p.name = newName.trim();
+        saveState();
+      }
     }
 
     function addNewProgram() {
       if (!isMainAdmin()) return;
-      const name = prompt("Masukkan nama Program Kepesantrenan baru:");
+      const name = prompt("Masukkan nama program kepesantrenan baru:");
       if (!name || !name.trim()) return;
       appState.settings.programs.push({ id: "prog_" + Date.now(), name: name.trim() });
       saveState();
       renderSettingsTab();
-      showToast("Program kepesantrenan ditambahkan.", "success");
     }
 
-    function removeProgram(idx) {
+    function deleteProgram(progId) {
       if (!isMainAdmin()) return;
-      if (!confirm("Hapus program kepesantrenan ini?")) return;
-      appState.settings.programs.splice(idx, 1);
+      if (appState.settings.programs.length <= 1) {
+        showToast("Minimal harus terdapat 1 program kepesantrenan.", "error");
+        return;
+      }
+      appState.settings.programs = appState.settings.programs.filter(x => x.id !== progId);
       saveState();
       renderSettingsTab();
     }
 
     // =========================================================================
-    // 17. EXCEL IMPORT/EXPORT & CLOUD JSON BACKUP/MERGE
+    // 17. EXCEL & JSON SYNC HELPERS
     // =========================================================================
     function exportLegerExcel() {
       if (typeof XLSX === 'undefined') {
@@ -4539,13 +4463,13 @@ service cloud.firestore {
         return;
       }
       const kelas = document.getElementById('filter-kelas-input').value;
-      const activeSubjects = getSubjectsForLevel(kelas);
+      const subjects = getSubjectsForLevel(kelas);
       const list = appState.santri.filter(s => s.kelas === kelas);
 
       const rows = list.map((s, idx) => {
         const row = { No: idx + 1, NIS: s.nis || "-", "Nama Santri": s.nama, Tingkat: s.kelas };
         let sum = 0, count = 0;
-        activeSubjects.forEach(subj => {
+        subjects.forEach(subj => {
           const val = s.scores ? s.scores[subj.id] : "";
           row[subj.name] = val !== "" && val !== undefined ? Number(val) : "";
           if (val !== "" && val !== undefined && !isNaN(Number(val))) {
@@ -4553,32 +4477,35 @@ service cloud.firestore {
             count++;
           }
         });
-        row["Rata-rata"] = count > 0 ? Number((sum / count).toFixed(1)) : "";
-        row["Mutu Rata-rata"] = count > 0 ? getGradePredicateInfo(sum / count, 70).full : "-";
-        row["Catatan Wali Santri"] = s.catatan || "";
+        const avg = count > 0 ? Number((sum / count).toFixed(1)) : "";
+        row["Rata-rata"] = avg;
+        row["Predikat Mutu"] = avg !== "" ? getGradePredicateInfo(avg, 70).full : "";
+        row["Catatan"] = s.catatan || "";
         return row;
       });
 
       const wb = XLSX.utils.book_new();
       const ws = XLSX.utils.json_to_sheet(rows);
       XLSX.utils.book_append_sheet(wb, ws, `Tingkat_${kelas.split(' ')[0]}`);
-      XLSX.writeFile(wb, `Leger_Nilai_AlFirdaus_Tingkat_${kelas.split(' ')[0]}_${appState.settings.semester}.xlsx`);
+      XLSX.writeFile(wb, `Leger_Rapor_AlFirdaus_Tingkat_${kelas.split(' ')[0]}.xlsx`);
       showToast(`Leger Excel Tingkat ${kelas} berhasil diunduh.`, "success");
     }
 
-    function importLegerScoresExcel(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      if (typeof XLSX === 'undefined') {
-        showToast("Library Excel belum siap, coba beberapa detik lagi.", "warning");
-        return;
-      }
-      const kelas = document.getElementById('filter-kelas-input').value;
-      if (!canAccessLevel(kelas)) {
-        showToast("Anda tidak memiliki akses untuk tingkat ini.", "error");
-        return;
-      }
+    function downloadTemplateSantriExcel() {
+      if (typeof XLSX === 'undefined') return;
+      const sample = [
+        { NIS: "20260105", "Nama Santri": "Ahmad Zaki Mubarok", Tingkat: "1 (Satu)", "Nama Wali": "Bapak Ridwan", "Nama Musyrif": "Ust. Ahmad Fauzi" },
+        { NIS: "20260610", "Nama Santri": "Fatimah Az-Zahra", Tingkat: "6 (Enam)", "Nama Wali": "Bapak Hasan", "Nama Musyrif": "Ust. Ahmad Fauzi" }
+      ];
+      const wb = XLSX.utils.book_new();
+      const ws = XLSX.utils.json_to_sheet(sample);
+      XLSX.utils.book_append_sheet(wb, ws, "Template_Santri");
+      XLSX.writeFile(wb, "Template_Impor_Santri_AlFirdaus.xlsx");
+    }
 
+    function importSantriExcel(event) {
+      const file = event.target.files[0];
+      if (!file || typeof XLSX === 'undefined') return;
       const reader = new FileReader();
       reader.onload = function(e) {
         try {
@@ -4586,111 +4513,51 @@ service cloud.firestore {
           const workbook = XLSX.read(data, { type: 'array' });
           const sheet = workbook.Sheets[workbook.SheetNames[0]];
           const rows = XLSX.utils.sheet_to_json(sheet);
-
-          const activeSubjects = getSubjectsForLevel(kelas);
-          let updatedSantriCount = 0;
+          let added = 0;
 
           rows.forEach(r => {
-            const nisVal = String(r.NIS || r.nis || "").trim();
-            const namaVal = String(r["Nama Santri"] || r.Nama || r.nama || "").trim().toLowerCase();
+            const nama = r["Nama Santri"] || r["Nama"] || r["nama"];
+            if (!nama) return;
+            let rawKelas = String(r["Tingkat"] || r["Kelas"] || "1 (Satu)").trim();
+            const matchedKelas = LEVELS_LIST.find(l => l.toLowerCase().startsWith(rawKelas.charAt(0))) || "1 (Satu)";
 
-            const targetSantri = appState.santri.find(s =>
-              s.kelas === kelas && (
-                (nisVal && nisVal !== "-" && String(s.nis || "").trim() === nisVal) ||
-                (namaVal && s.nama.trim().toLowerCase() === namaVal)
-              )
-            );
-
-            if (targetSantri) {
-              if (!targetSantri.scores) targetSantri.scores = {};
-              let changed = false;
-              activeSubjects.forEach(subj => {
-                const rawCell = r[subj.name] !== undefined ? r[subj.name] : r[subj.short];
-                if (rawCell !== undefined && rawCell !== "" && !isNaN(Number(rawCell))) {
-                  targetSantri.scores[subj.id] = Math.max(0, Math.min(100, Number(rawCell)));
-                  changed = true;
-                }
-              });
-              if (changed) {
-                ensureSantriAutoDescription(targetSantri);
-                updatedSantriCount++;
-              }
-            }
+            const newSantri = {
+              id: "snt_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+              nis: String(r["NIS"] || r["nis"] || ""),
+              nama: String(nama).trim(),
+              kelas: matchedKelas,
+              wali: String(r["Nama Wali"] || r["Wali"] || ""),
+              musyrif: String(r["Nama Musyrif"] || r["Musyrif"] || ""),
+              scores: {},
+              programs: {},
+              catatan: "",
+              manualCatatanEdited: false,
+              monitoringReminder: null
+            };
+            ensureSantriAutoDescription(newSantri);
+            appState.santri.push(newSantri);
+            added++;
           });
 
           saveState();
+          renderSantriTab();
+          renderSummaryCards();
           renderGradeGrid();
-          showToast(`Berhasil mengimpor nilai untuk ${updatedSantriCount} santri di Tingkat ${kelas}!`, "success");
+          showToast(`Berhasil mengimpor ${added} data santri.`, "success");
         } catch (err) {
-          console.error(err);
-          showToast("Gagal membaca file Excel nilai. Pastikan menggunakan format dari Unduh Excel.", "error");
+          showToast("Gagal membaca file Excel.", "error");
         }
         event.target.value = "";
       };
       reader.readAsArrayBuffer(file);
     }
 
-    function downloadTemplateSantriExcel() {
-      if (typeof XLSX === 'undefined') return;
-      const sample = [
-        { NIS: "20260102", "Nama Santri": "Ahmad Zaki Mubarak", Tingkat: "1 (Satu)", "Nama Wali": "Bapak Hasan Basri", "Musyrif/ah": "Ustadzah Siti Aminah, S.Ag." },
-        { NIS: "20260604", "Nama Santri": "Khadijah Al-Kubra", Tingkat: "6 (Enam)", "Nama Wali": "Bapak Abdul Rahman", "Musyrif/ah": "Ust. Ahmad Fauzi, S.Pd." }
-      ];
-      const wb = XLSX.utils.book_new();
-      const ws = XLSX.utils.json_to_sheet(sample);
-      XLSX.utils.book_append_sheet(wb, ws, "Template_Santri");
-      XLSX.writeFile(wb, "Template_Import_Santri_AlFirdaus.xlsx");
-    }
-
-    function importSantriExcel(event) {
-      if (!isMainAdmin()) return;
-      const file = event.target.files[0];
-      if (!file || typeof XLSX === 'undefined') return;
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        const data = new Uint8Array(e.target.result);
-        const workbook = XLSX.read(data, { type: 'array' });
-        const rows = XLSX.utils.sheet_to_json(workbook.Sheets[workbook.SheetNames[0]]);
-        let added = 0;
-        rows.forEach((r, idx) => {
-          const nama = r["Nama Santri"] || r["Nama"] || r["nama"];
-          if (!nama) return;
-          let rawKelas = String(r["Tingkat"] || r["Kelas"] || "1 (Satu)").trim();
-          const matchedLevel = LEVELS_LIST.find(l => l.toLowerCase().startsWith(rawKelas.charAt(0))) || "1 (Satu)";
-          const newSantri = {
-            id: "snt_" + Date.now() + "_" + idx,
-            nis: String(r["NIS"] || ""),
-            nama: String(nama).trim(),
-            kelas: matchedLevel,
-            wali: String(r["Nama Wali"] || r["Wali"] || ""),
-            musyrif: String(r["Musyrif/ah"] || r["Musyrif"] || ""),
-            scores: {},
-            programs: {},
-            catatan: "",
-            manualCatatanEdited: false,
-            monitoringReminder: null
-          };
-          ensureSantriAutoDescription(newSantri);
-          appState.santri.push(newSantri);
-          added++;
-        });
-        saveState();
-        renderSantriTab();
-        renderSummaryCards();
-        renderGradeGrid();
-        showToast(`${added} data santri berhasil diimpor dari Excel!`, "success");
-        event.target.value = "";
-      };
-      reader.readAsArrayBuffer(file);
-    }
-
     function exportSyncJSON() {
-      const dataStr = JSON.stringify(appState, null, 2);
-      const blob = new Blob([dataStr], { type: "application/json" });
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `Sync_ERapor_AlFirdaus_${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `Cadangan_ERapor_AlFirdaus_${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
       showToast("File cadangan JSON berhasil diunduh.", "success");
@@ -4702,51 +4569,41 @@ service cloud.firestore {
       const reader = new FileReader();
       reader.onload = function(e) {
         try {
-          const imported = JSON.parse(e.target.result);
-          if (!imported.santri || !Array.isArray(imported.santri)) {
-            throw new Error("Format file tidak valid.");
-          }
+          const incoming = JSON.parse(e.target.result);
+          if (!incoming.santri || !Array.isArray(incoming.santri)) throw new Error("Invalid");
 
-          let updatedCount = 0;
-          let addedCount = 0;
-
-          imported.santri.forEach(impSantri => {
-            if (!canAccessLevel(impSantri.kelas)) return;
-            const localMatch = appState.santri.find(
-              s => (s.nis && impSantri.nis && s.nis === impSantri.nis) ||
-                   (s.nama.toLowerCase() === impSantri.nama.toLowerCase() && s.kelas === impSantri.kelas)
-            );
-            if (localMatch) {
-              localMatch.scores = { ...(localMatch.scores || {}), ...(impSantri.scores || {}) };
-              localMatch.programs = { ...(localMatch.programs || {}), ...(impSantri.programs || {}) };
-              if (impSantri.manualCatatanEdited && impSantri.catatan) {
-                localMatch.catatan = impSantri.catatan;
-                localMatch.manualCatatanEdited = true;
-              } else {
-                ensureSantriAutoDescription(localMatch);
-              }
-              updatedCount++;
+          incoming.santri.forEach(inc => {
+            const idx = appState.santri.findIndex(s => s.id === inc.id || (s.nis && s.nis === inc.nis && s.nama === inc.nama));
+            if (idx !== -1) {
+              appState.santri[idx] = {
+                ...appState.santri[idx],
+                ...inc,
+                scores: { ...appState.santri[idx].scores, ...inc.scores },
+                programs: { ...appState.santri[idx].programs, ...inc.programs }
+              };
             } else {
-              appState.santri.push(impSantri);
-              addedCount++;
+              appState.santri.push(inc);
             }
           });
 
-          if (isMainAdmin() && Array.isArray(imported.archives)) {
-            if (!Array.isArray(appState.archives)) appState.archives = [];
-            imported.archives.forEach(impArc => {
-              if (!appState.archives.some(a => a.id === impArc.id)) {
-                appState.archives.push(impArc);
+          if (Array.isArray(incoming.archives)) {
+            incoming.archives.forEach(incArc => {
+              if (!appState.archives.some(a => a.id === incArc.id)) {
+                appState.archives.push(incArc);
               }
             });
           }
 
+          if (isMainAdmin() && incoming.settings) {
+            mergeIncomingState({ ...appState, settings: incoming.settings });
+          }
+
           saveState();
-          refreshAllViewsAfterSync();
           closeModal('modal-sync');
-          showToast(`Sinkronisasi JSON selesai: ${updatedCount} santri diperbarui, ${addedCount} santri ditambahkan.`, "success");
+          refreshAllViewsAfterSync();
+          showToast("Data berhasil digabungkan & disinkronkan ke Cloud!", "success");
         } catch (err) {
-          showToast("Gagal membaca file JSON sinkronisasi.", "error");
+          showToast("Format file JSON tidak valid.", "error");
         }
         event.target.value = "";
       };
@@ -4755,44 +4612,42 @@ service cloud.firestore {
 
     function resetToDemoData() {
       if (!isMainAdmin()) return;
-      if (!confirm("Kembalikan seluruh data ke data contoh awal? Data yang belum dicadangkan akan tertimpa.")) return;
+      if (!confirm("Yakin ingin mereset seluruh aplikasi ke data contoh awal?")) return;
+      localStorage.removeItem(STORAGE_KEY);
       appState = getDefaultState();
-      appState.santri.forEach(s => ensureSantriAutoDescription(s));
       saveState();
-      refreshAllViewsAfterSync();
       closeModal('modal-sync');
-      showToast("Data berhasil dikembalikan ke pengaturan awal.", "info");
+      populateAllowedLevelDropdowns();
+      refreshAllViewsAfterSync();
+      showToast("Data aplikasi direset ke contoh awal.", "info");
     }
 
     // =========================================================================
     // 18. TAB NAVIGATION, MODALS & TOAST
     // =========================================================================
     function switchTab(tabName) {
-      if ((tabName === 'akun-musyrif' || tabName === 'pengaturan-master') && !isMainAdmin()) {
-        showToast("Hanya Admin Utama yang dapat membuka menu ini.", "error");
-        return;
-      }
-      if (tabName === 'data-santri' && !isAdminOrMonitor()) {
-        showToast("Menu ini khusus Admin Utama & Admin 2 Monitoring.", "error");
-        return;
-      }
-
-      document.querySelectorAll('.tab-section').forEach(el => el.classList.add('hidden'));
-      document.getElementById(`tab-${tabName}`).classList.remove('hidden');
-
+      document.querySelectorAll('.tab-section').forEach(sec => sec.classList.add('hidden'));
       document.querySelectorAll('.nav-tab').forEach(btn => {
-        if (btn.dataset.tab === tabName) {
-          btn.classList.add('border-amber-400', 'text-amber-300');
-          btn.classList.remove('border-transparent', 'text-sky-100');
-        } else {
-          btn.classList.remove('border-amber-400', 'text-amber-300');
-          btn.classList.add('border-transparent', 'text-sky-100');
-        }
+        btn.classList.remove('border-amber-400', 'text-amber-300');
+        btn.classList.add('border-transparent', 'text-sky-100');
       });
 
-      if (tabName === 'monitoring-rapor') {
+      const targetSec = document.getElementById(`tab-${tabName}`);
+      const targetBtn = document.querySelector(`.nav-tab[data-tab="${tabName}"]`);
+      if (targetSec) targetSec.classList.remove('hidden');
+      if (targetBtn) {
+        targetBtn.classList.remove('border-transparent', 'text-sky-100');
+        targetBtn.classList.add('border-amber-400', 'text-amber-300');
+      }
+
+      if (tabName === 'input-nilai') {
+        renderSummaryCards();
+        renderQuickLevelChecklist();
+        renderGradeGrid();
+      } else if (tabName === 'monitoring-rapor') {
         renderMonitoringTab();
       } else if (tabName === 'pratinjau-rapor') {
+        applyPaperSizeStyles(getActivePaperSize());
         populatePreviewSantriSelect();
         renderRaporPreview();
       } else if (tabName === 'data-santri') {
@@ -4807,26 +4662,20 @@ service cloud.firestore {
       refreshIcons();
     }
 
-    function openModal(id) {
-      document.getElementById(id).classList.remove('hidden');
-      refreshIcons();
-    }
-
-    function closeModal(id) {
-      document.getElementById(id).classList.add('hidden');
-    }
+    function openModal(id) { document.getElementById(id).classList.remove('hidden'); }
+    function closeModal(id) { document.getElementById(id).classList.add('hidden'); }
 
     function showToast(message, type = "info") {
       const container = document.getElementById('toast-container');
       const colors = {
         success: "bg-[#065f46] text-white border-emerald-400",
-        error: "bg-rose-700 text-white border-rose-400",
+        error: "bg-rose-600 text-white border-rose-400",
         warning: "bg-amber-600 text-white border-amber-300",
-        info: "bg-[#0b2545] text-white border-sky-400"
+        info: "bg-[#0b2545] text-white border-amber-400/60"
       };
       const toast = document.createElement('div');
-      toast.className = `${colors[type] || colors.info} border px-4 py-3 rounded-xl shadow-lg text-xs font-semibold flex items-center gap-2 transition-all duration-300 pointer-events-auto`;
-      toast.innerHTML = `<span>${escapeHTML(message)}</span>`;
+      toast.className = `${colors[type] || colors.info} border px-4 py-3 rounded-xl shadow-lg text-xs font-bold flex items-center gap-2 pointer-events-auto transition-all`;
+      toast.innerHTML = `<span>${message}</span>`;
       container.appendChild(toast);
       setTimeout(() => {
         toast.style.opacity = "0";
@@ -4835,51 +4684,55 @@ service cloud.firestore {
     }
 
     function refreshIcons() {
-      if (window.lucide && typeof window.lucide.createIcons === 'function') {
-        window.lucide.createIcons();
+      if (window.lucide && typeof lucide.createIcons === 'function') {
+        lucide.createIcons();
       }
     }
 
     // =========================================================================
-    // 19. APP INITIALIZATION (FAST BOOT & LAZY HEAVY LIBRARIES)
+    // 19. LAZY LOAD HEAVY LIBRARIES (EXCEL & PDF) AGAR LOADING AWAL SUPER CEPAT
     // =========================================================================
-    window.addEventListener('fb-instance-ready', () => {
-      initFirebaseRealtimeSync();
-    });
+    function loadDeferredScripts() {
+      const scripts = [
+        "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js",
+        "https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"
+      ];
+      scripts.forEach(src => {
+        const s = document.createElement('script');
+        s.src = src;
+        s.async = true;
+        document.body.appendChild(s);
+      });
+    }
 
-    window.addEventListener('fb-instance-error', () => {
-      updateSyncStatusUI('offline', 'Mode Lokal', 'Firebase gagal dimuat. Aplikasi berjalan aman dengan penyimpanan lokal.');
-    });
-
+    // =========================================================================
+    // 20. INITIALIZATION
+    // =========================================================================
     window.addEventListener('DOMContentLoaded', () => {
       initThemeMode();
       loadState();
       updateDynamicLoginClockAndMotivation();
-      setInterval(updateDynamicLoginClockAndMotivation, 30000);
+      setInterval(updateDynamicLoginClockAndMotivation, 15000);
+      refreshIcons();
+
+      try {
+        const savedSession = sessionStorage.getItem(SESSION_KEY);
+        if (savedSession) {
+          activeUserSession = JSON.parse(savedSession);
+          enterApplication();
+        }
+      } catch (e) {
+        sessionStorage.removeItem(SESSION_KEY);
+      }
 
       if (window.__fbReady) {
         initFirebaseRealtimeSync();
-      } else if (window.__fbInitError) {
-        updateSyncStatusUI('offline', 'Mode Lokal');
+      } else {
+        window.addEventListener('fb-instance-ready', () => initFirebaseRealtimeSync());
       }
 
-      const savedSession = sessionStorage.getItem(SESSION_KEY);
-      if (savedSession) {
-        try {
-          activeUserSession = JSON.parse(savedSession);
-          enterApplication();
-          refreshIcons();
-          return;
-        } catch (e) {
-          sessionStorage.removeItem(SESSION_KEY);
-        }
-      }
-      refreshIcons();
+      setTimeout(loadDeferredScripts, 600);
     });
   </script>
-
-  <!-- Library Ekspor PDF & Excel dimuat defer di akhir body -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
 </body>
 </html>

@@ -133,44 +133,52 @@
       background: #ffffff !important;
       color: #000000 !important;
       font-family: "Times New Roman", Times, serif;
-      padding: 11mm 14mm;
+      padding: 8mm 13mm;
       margin: 0 auto;
       box-shadow: 0 20px 35px -10px rgba(11, 37, 69, 0.18);
       box-sizing: border-box;
       position: relative;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      justify-content: flex-start;
     }
 
     .rapor-sheet.paper-a4 {
       width: 210mm;
       min-height: 297mm;
+      padding: 8mm 13mm;
     }
 
     .rapor-sheet.paper-f4 {
       width: 215mm;
       min-height: 330mm;
-      padding: 13mm 15mm;
+      padding: 10mm 14mm;
     }
 
     .rapor-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 10.8pt;
+      font-size: 10.5pt;
       color: #000000 !important;
     }
 
     .rapor-table th,
     .rapor-table td {
       border: 1.5px solid #000000;
-      padding: 4px 6px;
+      padding: 3.5px 6px;
       vertical-align: middle;
     }
 
     .rapor-table th {
       font-weight: bold;
       text-align: center;
+    }
+
+    .rapor-signature-block {
+      margin-top: 12px;
+      padding-top: 2px;
+      page-break-inside: avoid;
+      break-inside: avoid;
     }
 
     .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -183,16 +191,17 @@
       .rapor-sheet {
         box-shadow: none !important;
         margin: 0 !important;
+        min-height: auto !important;
         page-break-after: always;
         break-after: page;
       }
       .rapor-sheet.paper-a4 {
         width: 210mm !important;
-        height: 297mm !important;
+        padding: 8mm 13mm !important;
       }
       .rapor-sheet.paper-f4 {
         width: 215mm !important;
-        height: 330mm !important;
+        padding: 10mm 14mm !important;
       }
       .rapor-sheet:last-child { page-break-after: auto; break-after: auto; }
     }
@@ -1539,24 +1548,20 @@ service cloud.firestore {
     function syncPaperSizeUI() {
       const spec = getActivePaperSpec();
 
-      // Sinkronkan semua dropdown pemilih ukuran kertas
       ['preview-paper-size', 'viewer-archive-paper-size', 'set-paper-size'].forEach(selId => {
         const el = document.getElementById(selId);
         if (el) el.value = spec.code;
       });
 
-      // Perbarui badge label kertas pada tombol Unduh PDF & Cetak
       document.querySelectorAll('.active-paper-badge').forEach(badge => {
         badge.textContent = spec.code;
       });
 
-      // Perbarui aturan CSS @page untuk cetak browser (window.print)
       const printStyleEl = document.getElementById('dynamic-print-page-style');
       if (printStyleEl) {
         printStyleEl.textContent = `@media print { @page { size: ${spec.widthMm}mm ${spec.heightMm}mm; margin: 0; } }`;
       }
 
-      // Perbarui kelas sheet yang sedang tampil di layar
       document.querySelectorAll('.rapor-sheet').forEach(sheet => {
         sheet.classList.remove('paper-a4', 'paper-f4');
         sheet.classList.add(spec.cssClass);
@@ -3727,7 +3732,7 @@ service cloud.firestore {
       const wrapperPx = logoPx + 2;
 
       return `
-        <div style="display: flex; align-items: center; gap: 12px; border-bottom: 3px double #000000; padding-bottom: 8px; margin-bottom: 10px;">
+        <div style="display: flex; align-items: center; gap: 12px; border-bottom: 3px double #000000; padding-bottom: 6px; margin-bottom: 8px;">
           <div style="width: ${wrapperPx}px; height: ${wrapperPx}px; flex-shrink: 0; display: flex; align-items: center; justify-content: center;">
             <img src="${LOGO_PRIMARY_URL}" alt="Logo Al Firdaus" style="width: ${logoPx}px; height: ${logoPx}px; object-fit: contain;" onerror="handleLogoImageError(this)" />
           </div>
@@ -3809,7 +3814,7 @@ service cloud.firestore {
               </tr>
             `;
           }).join('')
-        : `<tr><td colspan="5" style="text-align: center; padding: 10px;">Belum ada mata pelajaran aktif yang dicentang untuk tingkat ini</td></tr>`;
+        : `<tr><td colspan="5" style="text-align: center; padding: 8px;">Belum ada mata pelajaran aktif yang dicentang untuk tingkat ini</td></tr>`;
 
       const programRowsHtml = appState.programs.map((prog, i) => {
         const pGrade = (student.programGrades && student.programGrades[prog.id]) || '';
@@ -3821,7 +3826,7 @@ service cloud.firestore {
             <td style="text-align: center; width: 32px;">${i + 1}</td>
             <td style="padding-left: 8px; width: 175px;">${prog.name}</td>
             <td style="text-align: center; width: 105px; font-weight: bold;">${gradeDisplay}</td>
-            <td style="padding: 5px 8px; line-height: 1.35;">${pDesc}</td>
+            <td style="padding: 4px 8px; line-height: 1.3;">${pDesc}</td>
           </tr>
         `;
       }).join('');
@@ -3839,30 +3844,30 @@ service cloud.firestore {
           <div>
             ${buildKopHeaderBlockHTML(s)}
 
-            <table style="width: 100%; font-size: 10.8pt; margin-bottom: 10px; border: none; color: #000;">
+            <table style="width: 100%; font-size: 10.5pt; margin-bottom: 8px; border: none; color: #000;">
               <tr>
-                <td style="width: 13%; padding: 2px 0;">Nama</td>
-                <td style="width: 2%; padding: 2px 0;">:</td>
-                <td style="width: 45%; padding: 2px 0; font-weight: bold;">${student.nama}</td>
-                <td style="width: 17%; padding: 2px 0;">Semester</td>
-                <td style="width: 2%; padding: 2px 0;">:</td>
-                <td style="width: 21%; padding: 2px 0;">${s.semester}</td>
+                <td style="width: 13%; padding: 1.5px 0;">Nama</td>
+                <td style="width: 2%; padding: 1.5px 0;">:</td>
+                <td style="width: 45%; padding: 1.5px 0; font-weight: bold;">${student.nama}</td>
+                <td style="width: 17%; padding: 1.5px 0;">Semester</td>
+                <td style="width: 2%; padding: 1.5px 0;">:</td>
+                <td style="width: 21%; padding: 1.5px 0;">${s.semester}</td>
               </tr>
               <tr>
-                <td style="padding: 2px 0;">Tingkat</td>
-                <td style="padding: 2px 0;">:</td>
-                <td style="padding: 2px 0;">${student.kelas}</td>
-                <td style="padding: 2px 0;">Tahun Ajaran</td>
-                <td style="padding: 2px 0;">:</td>
-                <td style="padding: 2px 0;">${s.tahunAjaran}</td>
+                <td style="padding: 1.5px 0;">Tingkat</td>
+                <td style="padding: 1.5px 0;">:</td>
+                <td style="padding: 1.5px 0;">${student.kelas}</td>
+                <td style="padding: 1.5px 0;">Tahun Ajaran</td>
+                <td style="padding: 1.5px 0;">:</td>
+                <td style="padding: 1.5px 0;">${s.tahunAjaran}</td>
               </tr>
             </table>
 
-            <div style="font-weight: bold; font-size: 10.8pt; margin-bottom: 5px; padding-left: 14px; color: #000;">
+            <div style="font-weight: bold; font-size: 10.5pt; margin-bottom: 4px; padding-left: 14px; color: #000;">
               I. &nbsp;&nbsp;&nbsp; PENILAIAN INTRAKURIKULER
             </div>
 
-            <table class="rapor-table" style="margin-bottom: 12px;">
+            <table class="rapor-table" style="margin-bottom: 10px;">
               <thead>
                 <tr>
                   <th rowspan="2" style="width: 32px;">No</th>
@@ -3897,11 +3902,11 @@ service cloud.firestore {
               </tbody>
             </table>
 
-            <div style="font-weight: bold; font-size: 10.8pt; margin-bottom: 5px; padding-left: 14px; color: #000;">
+            <div style="font-weight: bold; font-size: 10.5pt; margin-bottom: 4px; padding-left: 14px; color: #000;">
               ${s.judulBagian2}
             </div>
 
-            <table class="rapor-table" style="margin-bottom: 14px;">
+            <table class="rapor-table" style="margin-bottom: 10px;">
               <thead>
                 <tr>
                   <th style="width: 32px;">No</th>
@@ -3915,15 +3920,15 @@ service cloud.firestore {
               </tbody>
             </table>
 
-            <table class="rapor-table" style="margin-bottom: 14px;">
+            <table class="rapor-table" style="margin-bottom: 0;">
               <thead>
                 <tr>
-                  <th style="text-align: center; padding: 4px;">Catatan untuk wali santri</th>
+                  <th style="text-align: center; padding: 3.5px;">Catatan untuk wali santri</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td style="padding: 8px 10px; font-style: italic; line-height: 1.42; text-align: justify;">
+                  <td style="padding: 6px 10px; font-style: italic; line-height: 1.35; text-align: justify;">
                     ${student.customCatatan || generateCatatanWali(student)}
                   </td>
                 </tr>
@@ -3931,21 +3936,21 @@ service cloud.firestore {
             </table>
           </div>
 
-          <div style="margin-top: auto; padding-top: 4px;">
-            <div style="text-align: right; font-weight: bold; font-size: 10.8pt; margin-bottom: 5px; padding-right: 12px; color: #000;">
+          <div class="rapor-signature-block">
+            <div style="text-align: right; font-weight: bold; font-size: 10.5pt; margin-bottom: 4px; padding-right: 12px; color: #000;">
               ${s.tanggalCetak}
             </div>
 
-            <table style="width: 100%; font-size: 10.8pt; text-align: center; border: none; font-weight: bold; color: #000;">
+            <table style="width: 100%; font-size: 10.5pt; text-align: center; border: none; font-weight: bold; color: #000;">
               <tr>
                 <td style="width: 30%;">Orang tua/Wali</td>
                 <td style="width: 40%;">Mudir Ma'had Al Firdaus</td>
                 <td style="width: 30%;">Musyrif/ah</td>
               </tr>
               <tr>
-                <td style="height: 62px;"></td>
-                <td style="height: 62px;"></td>
-                <td style="height: 62px;"></td>
+                <td style="height: 44px;"></td>
+                <td style="height: 44px;"></td>
+                <td style="height: 44px;"></td>
               </tr>
               <tr>
                 <td>( ........................... )</td>
@@ -4115,21 +4120,21 @@ service cloud.firestore {
               </thead>
               <tbody class="divide-y divide-slate-100">
                 ${pageMeta.slice.length === 0
-                  ? `<tr><td colspan="7" class="p-8 text-center text-slate-500">Belum ada data santri yang terdaftar.</td></tr>`
+                  ? `<tr><td colspan="7" class="p-8 text-center text-slate-500">Belum ada data santri yang terdaftar pada tingkat binaan Anda.</td></tr>`
                   : pageMeta.slice.map((s, idx) => `
-                    <tr class="hover:bg-slate-50">
-                      <td class="px-4 py-3 text-slate-500">${pageMeta.startIndex + idx + 1}</td>
+                    <tr class="hover:bg-slate-50/80">
+                      <td class="px-4 py-3 font-medium text-slate-500">${pageMeta.startIndex + idx + 1}</td>
                       <td class="px-4 py-3 font-mono text-xs">${s.nis || '-'}</td>
                       <td class="px-4 py-3 font-bold text-slate-800">${s.nama}</td>
-                      <td class="px-4 py-3"><span class="px-2.5 py-1 rounded-full bg-sky-50 text-[#134074] border border-sky-200 text-xs font-bold">${s.kelas}</span></td>
+                      <td class="px-4 py-3"><span class="px-2.5 py-1 rounded-full text-xs font-bold bg-sky-50 text-[#134074] border border-sky-200">${s.kelas}</span></td>
                       <td class="px-4 py-3 text-slate-600">${s.wali || '-'}</td>
-                      <td class="px-4 py-3 text-slate-600">${s.musyrif || '<span class="text-slate-400 italic">Otomatis dari Akun Tingkat</span>'}</td>
-                      <td class="px-4 py-3 text-right space-x-1">
-                        <button onclick="openSantriModal('${s.id}')" class="p-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200" title="Edit Santri">
-                          <i data-lucide="edit-2" class="w-4 h-4"></i>
+                      <td class="px-4 py-3 text-slate-600">${s.musyrif || '<span class="text-slate-400 italic">Otomatis dari akun</span>'}</td>
+                      <td class="px-4 py-3 text-right space-x-1 whitespace-nowrap">
+                        <button onclick="openSantriModal('${s.id}')" class="p-1.5 rounded-lg text-slate-600 hover:bg-slate-100" title="Edit Santri">
+                          <i data-lucide="pencil" class="w-4 h-4"></i>
                         </button>
                         ${canDelete ? `
-                          <button onclick="deleteSantri('${s.id}')" class="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200" title="Hapus Santri">
+                          <button onclick="deleteSantri('${s.id}')" class="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50" title="Hapus Santri">
                             <i data-lucide="trash-2" class="w-4 h-4"></i>
                           </button>
                         ` : ''}
@@ -4142,6 +4147,7 @@ service cloud.firestore {
           </div>
         </div>
       `;
+
       renderPaginationBar('santri-pagination', 'santri', pageMeta);
       refreshIcons(section);
     }
@@ -4154,19 +4160,20 @@ service cloud.firestore {
         title.textContent = 'Edit Data Santri';
         document.getElementById('form-santri-id').value = s.id;
         document.getElementById('form-santri-nis').value = s.nis || '';
-        document.getElementById('form-santri-nama').value = s.nama;
-        document.getElementById('form-santri-kelas').value = s.kelas;
+        document.getElementById('form-santri-nama').value = s.nama || '';
+        document.getElementById('form-santri-kelas').value = s.kelas || JENJANG_TINGKAT[0];
         document.getElementById('form-santri-wali').value = s.wali || '';
         document.getElementById('form-santri-musyrif').value = s.musyrif || '';
       } else {
-        title.textContent = 'Tambah Data Santri Baru';
+        title.textContent = 'Tambah Santri Baru';
         document.getElementById('form-santri-id').value = '';
         document.getElementById('form-santri-nis').value = '';
         document.getElementById('form-santri-nama').value = '';
         const accessible = getAccessibleLevelsForCurrentUser();
-        document.getElementById('form-santri-kelas').value = accessible[0] || '6 (Enam)';
+        document.getElementById('form-santri-kelas').value = accessible[0] || JENJANG_TINGKAT[0];
         document.getElementById('form-santri-wali').value = '';
-        document.getElementById('form-santri-musyrif').value = '';
+        const curUser = getCurrentUser();
+        document.getElementById('form-santri-musyrif').value = curUser && curUser.role === 'musyrif' ? curUser.name : '';
       }
       openModal('modal-santri');
     }
@@ -4180,73 +4187,60 @@ service cloud.firestore {
       const musyrif = document.getElementById('form-santri-musyrif').value.trim();
 
       if (!nama) {
-        showToast('Nama lengkap santri wajib diisi!', 'warning');
+        showToast('Nama lengkap santri wajib diisi.', 'warning');
         return;
       }
 
       if (id) {
-        const std = appState.students.find(s => s.id === id);
-        if (std) {
-          std.nis = nis;
-          std.nama = nama;
-          std.kelas = kelas;
-          std.wali = wali;
-          std.musyrif = musyrif;
-          if (!std.isManualCatatan) std.customCatatan = generateCatatanWali(std);
+        const s = appState.students.find(st => st.id === id);
+        if (s) {
+          s.nis = nis; s.nama = nama; s.kelas = kelas; s.wali = wali; s.musyrif = musyrif;
+          s.updatedAt = Date.now();
+          if (!s.isManualCatatan) s.customCatatan = generateCatatanWali(s);
         }
+        showToast('Data santri berhasil diperbarui.');
       } else {
-        const newStd = {
+        const newStudent = {
           id: 'std_' + Date.now(),
-          nis,
-          nama,
-          kelas,
-          wali,
-          musyrif,
-          scores: {},
-          programGrades: {},
-          programDescriptions: {},
-          customCatatan: '',
-          isManualCatatan: false,
-          reminders: [],
-          updatedAt: Date.now()
+          nis, nama, kelas, wali, musyrif,
+          scores: {}, programGrades: {}, programDescriptions: {},
+          customCatatan: '', isManualCatatan: false, reminders: [], updatedAt: Date.now()
         };
-        appState.programs.forEach(p => {
-          newStd.programDescriptions[p.id] = generateProgramDescription(newStd, p);
+        appState.programs.forEach(prog => {
+          newStudent.programDescriptions[prog.id] = generateProgramDescription(newStudent, prog);
         });
-        newStd.customCatatan = generateCatatanWali(newStd);
-        appState.students.push(newStd);
+        newStudent.customCatatan = generateCatatanWali(newStudent);
+        appState.students.push(newStudent);
+        showToast('Santri baru berhasil ditambahkan.');
       }
 
       saveState('full_sync');
       closeModal('modal-santri');
       renderSantriTable();
-      renderGradeGrid();
-      showToast('Data santri berhasil disimpan!');
     }
 
     function deleteSantri(studentId) {
       if (!isCurrentUserAdmin()) {
-        showToast('Hanya Admin Utama yang dapat menghapus data santri.', 'warning');
+        showToast('Hanya Admin Utama yang berhak menghapus data santri.', 'warning');
         return;
       }
+      if (!confirm('Hapus data santri beserta seluruh nilainya?')) return;
       appState.students = appState.students.filter(s => s.id !== studentId);
       saveState('full_sync');
       renderSantriTable();
-      renderGradeGrid();
       showToast('Data santri telah dihapus.', 'info');
     }
-
     async function downloadSantriTemplateExcel() {
       const XLSXLib = await ensureXLSX();
       const sampleRows = [
-        { 'NIS': '20260610', 'Nama Santri': 'Ahmad Zaki Mubarak', 'Tingkat': '6 (Enam)', 'Nama Wali': 'Bapak Hendra', 'Musyrif': '' },
-        { 'NIS': '20260110', 'Nama Santri': 'Fatimah Az-Zahra', 'Tingkat': '1 (Satu)', 'Nama Wali': 'Bapak Yusuf', 'Musyrif': '' }
+        { NIS: '20260102', 'Nama Santri': 'Ahmad Zaki Mubaraq', Tingkat: '1 (Satu)', 'Nama Wali': 'Bapak Hendra', Musyrif: 'Ust. Ahmad Fauzi, S.Pd.' },
+        { NIS: '20260603', 'Nama Santri': 'Siti Khadijah', Tingkat: '6 (Enam)', 'Nama Wali': 'Bapak Rahman', Musyrif: 'Ustadzah Fatimah' }
       ];
       const wb = XLSXLib.utils.book_new();
       const ws = XLSXLib.utils.json_to_sheet(sampleRows);
       XLSXLib.utils.book_append_sheet(wb, ws, 'Template_Santri');
       XLSXLib.writeFile(wb, 'Template_Import_Santri_AlFirdaus.xlsx');
-      showToast('Template Excel Santri berhasil diunduh!');
+      showToast('Template Excel santri berhasil diunduh.');
     }
 
     async function importSantriExcel(event) {
@@ -4256,44 +4250,42 @@ service cloud.firestore {
       const reader = new FileReader();
       reader.onload = function (e) {
         try {
-          const wb = XLSXLib.read(e.target.result, { type: 'array' });
-          const sheet = wb.Sheets[wb.SheetNames[0]];
-          const rows = XLSXLib.utils.sheet_to_json(sheet);
-          let added = 0;
+          const data = new Uint8Array(e.target.result);
+          const workbook = XLSXLib.read(data, { type: 'array' });
+          const sheet = workbook.Sheets[workbook.SheetNames[0]];
+          const jsonRows = XLSXLib.utils.sheet_to_json(sheet);
+          const accessible = getAccessibleLevelsForCurrentUser();
+          let importedCount = 0;
 
-          rows.forEach(row => {
-            const nama = (row['Nama Santri'] || row['Nama'] || '').toString().trim();
+          jsonRows.forEach((row, idx) => {
+            const nama = (row['Nama Santri'] || row['Nama'] || row['NAMA'] || '').toString().trim();
             if (!nama) return;
             const rawTingkat = (row['Tingkat'] || row['Kelas'] || '6 (Enam)').toString().trim();
-            const matchedTingkat = JENJANG_TINGKAT.find(t => t.toLowerCase().includes(rawTingkat.toLowerCase())) || '6 (Enam)';
+            const matchedTingkat = JENJANG_TINGKAT.find(t => t.toLowerCase().startsWith(rawTingkat.charAt(0))) || accessible[0];
+            if (!accessible.includes(matchedTingkat)) return;
 
             const newStd = {
-              id: 'std_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+              id: 'std_' + Date.now() + '_' + idx,
               nis: (row['NIS'] || '').toString().trim(),
               nama,
               kelas: matchedTingkat,
               wali: (row['Nama Wali'] || row['Wali'] || '').toString().trim(),
               musyrif: (row['Musyrif'] || '').toString().trim(),
-              scores: {},
-              programGrades: {},
-              programDescriptions: {},
-              customCatatan: '',
-              isManualCatatan: false,
-              reminders: [],
-              updatedAt: Date.now()
+              scores: {}, programGrades: {}, programDescriptions: {},
+              customCatatan: '', isManualCatatan: false, reminders: [], updatedAt: Date.now()
             };
-            appState.programs.forEach(p => {
-              newStd.programDescriptions[p.id] = generateProgramDescription(newStd, p);
+            appState.programs.forEach(prog => {
+              newStd.programDescriptions[prog.id] = generateProgramDescription(newStd, prog);
             });
             newStd.customCatatan = generateCatatanWali(newStd);
             appState.students.push(newStd);
-            added++;
+            importedCount++;
           });
 
           saveState('full_sync');
+          resetTablePage('santri');
           renderSantriTable();
-          renderGradeGrid();
-          showToast(`Berhasil mengimpor ${added} data santri dari Excel!`);
+          showToast(`Berhasil mengimpor ${importedCount} data santri!`);
         } catch (err) {
           showToast('Gagal membaca file Excel. Pastikan format sesuai template.', 'error');
         }
@@ -4303,226 +4295,31 @@ service cloud.firestore {
     }
 
     // =========================================================================
-    // 18. MANAJEMEN AKUN PENGGUNA + PAGINATION ATAS
-    // =========================================================================
-    function renderMusyrifTable() {
-      const tbody = document.getElementById('musyrif-table-body');
-      const staffList = appState.users.filter(u => u.role === 'musyrif' || u.role === 'admin2');
-      const pageMeta = paginateItems(staffList, 'musyrif');
-
-      if (pageMeta.slice.length === 0) {
-        tbody.innerHTML = `
-          <tr>
-            <td colspan="6" class="p-8 text-center space-y-2">
-              <div class="text-slate-700 font-bold">Belum ada akun Musyrif/ah atau Admin 2 yang dibuat</div>
-              <p class="text-xs text-slate-500">Klik tombol <strong>"Buat Akun Pengguna Baru"</strong> di pojok kanan atas untuk membuatkan akun login.</p>
-            </td>
-          </tr>
-        `;
-        renderPaginationBar('musyrif-pagination', 'musyrif', pageMeta);
-        return;
-      }
-
-      tbody.innerHTML = pageMeta.slice.map((u, idx) => {
-        const isAdmin2 = u.role === 'admin2';
-        const roleBadge = isAdmin2
-          ? `<span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 text-xs font-extrabold">Admin 2 (Monitoring)</span>`
-          : `<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-300 text-xs font-extrabold">Musyrif/ah (Guru)</span>`;
-
-        const levelBadges = isAdmin2
-          ? `<span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 text-[11px] font-bold">Pantau Semua Tingkat (1-6)</span>`
-          : (u.assignedLevels || []).map(l => `<span class="px-2 py-0.5 rounded-md bg-sky-50 text-[#134074] border border-sky-200 text-[11px] font-bold">Tingkat ${l}</span>`).join(' ');
-
-        return `
-          <tr class="hover:bg-slate-50">
-            <td class="px-4 py-3 text-slate-500">${pageMeta.startIndex + idx + 1}</td>
-            <td class="px-4 py-3 font-bold text-slate-800">${u.name}</td>
-            <td class="px-4 py-3">${roleBadge}</td>
-            <td class="px-4 py-3 text-xs space-y-0.5">
-              <div><span class="text-slate-400">User:</span> <code class="bg-slate-100 px-1.5 py-0.5 rounded font-mono font-bold text-slate-800">${u.username}</code></div>
-              <div><span class="text-slate-400">Pass:</span> <code class="bg-amber-50 px-1.5 py-0.5 rounded font-mono font-bold text-amber-800">${u.password}</code></div>
-            </td>
-            <td class="px-4 py-3">
-              <div class="flex flex-wrap gap-1">${levelBadges}</div>
-            </td>
-            <td class="px-4 py-3 text-right space-x-1">
-              <button onclick="openMusyrifModal('${u.id}')" class="p-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200" title="Edit Akun">
-                <i data-lucide="edit-2" class="w-4 h-4"></i>
-              </button>
-              <button onclick="deleteMusyrifAccount('${u.id}')" class="p-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200" title="Hapus Akun">
-                <i data-lucide="trash-2" class="w-4 h-4"></i>
-              </button>
-            </td>
-          </tr>
-        `;
-      }).join('');
-      renderPaginationBar('musyrif-pagination', 'musyrif', pageMeta);
-      refreshIcons(tbody);
-    }
-
-    function onFormUserRoleChange() {
-      const role = document.getElementById('form-musyrif-role').value;
-      const levelsBox = document.getElementById('form-musyrif-levels-wrapper');
-      if (role === 'admin2') {
-        levelsBox.classList.add('hidden');
-      } else {
-        levelsBox.classList.remove('hidden');
-      }
-    }
-
-    function openMusyrifModal(userId = null) {
-      const title = document.getElementById('modal-musyrif-title');
-      const boxContainer = document.getElementById('musyrif-levels-checkboxes');
-      let selectedLevels = ['6 (Enam)'];
-
-      if (userId) {
-        const u = appState.users.find(x => x.id === userId);
-        if (!u) return;
-        title.textContent = 'Edit Akun Pengguna';
-        document.getElementById('form-musyrif-id').value = u.id;
-        document.getElementById('form-musyrif-role').value = u.role || 'musyrif';
-        document.getElementById('form-musyrif-nama').value = u.name;
-        document.getElementById('form-musyrif-username').value = u.username;
-        document.getElementById('form-musyrif-password').value = u.password;
-        selectedLevels = u.assignedLevels || [];
-      } else {
-        title.textContent = 'Buat Akun Pengguna Baru';
-        document.getElementById('form-musyrif-id').value = '';
-        document.getElementById('form-musyrif-role').value = 'musyrif';
-        document.getElementById('form-musyrif-nama').value = '';
-        document.getElementById('form-musyrif-username').value = '';
-        document.getElementById('form-musyrif-password').value = '';
-      }
-
-      document.getElementById('form-musyrif-all-levels').checked = selectedLevels.length === JENJANG_TINGKAT.length;
-      boxContainer.innerHTML = JENJANG_TINGKAT.map(lvl => `
-        <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
-          <input type="checkbox" class="musyrif-level-cb rounded text-sky-600" value="${lvl}" ${selectedLevels.includes(lvl) ? 'checked' : ''}>
-          <span>Tingkat ${lvl}</span>
-        </label>
-      `).join('');
-
-      onFormUserRoleChange();
-      openModal('modal-musyrif');
-    }
-
-    function toggleMusyrifLevelCheckboxes() {
-      const allChecked = document.getElementById('form-musyrif-all-levels').checked;
-      document.querySelectorAll('.musyrif-level-cb').forEach(cb => cb.checked = allChecked);
-    }
-
-    function saveMusyrifForm() {
-      const id = document.getElementById('form-musyrif-id').value;
-      const role = document.getElementById('form-musyrif-role').value;
-      const name = document.getElementById('form-musyrif-nama').value.trim();
-      const username = document.getElementById('form-musyrif-username').value.trim();
-      const password = document.getElementById('form-musyrif-password').value.trim();
-
-      let assignedLevels = JENJANG_TINGKAT.slice();
-      if (role === 'musyrif') {
-        assignedLevels = Array.from(document.querySelectorAll('.musyrif-level-cb:checked')).map(cb => cb.value);
-      }
-
-      if (!name || !username || !password) {
-        showToast('Nama lengkap, username, dan password wajib diisi!', 'warning');
-        return;
-      }
-      if (role === 'musyrif' && assignedLevels.length === 0) {
-        showToast('Pilih minimal satu tingkat binaan untuk Musyrif/ah!', 'warning');
-        return;
-      }
-
-      const duplicate = appState.users.find(u => u.username.toLowerCase() === username.toLowerCase() && u.id !== id);
-      if (duplicate) {
-        showToast('Username tersebut sudah digunakan akun lain. Pilih username berbeda.', 'error');
-        return;
-      }
-
-      if (id) {
-        const u = appState.users.find(x => x.id === id);
-        if (u) {
-          u.role = role;
-          u.name = name;
-          u.username = username;
-          u.password = password;
-          u.assignedLevels = assignedLevels;
-        }
-      } else {
-        appState.users.push({
-          id: 'user_' + Date.now(),
-          name,
-          username,
-          password,
-          role,
-          assignedLevels
-        });
-      }
-
-      saveState('full_sync');
-      closeModal('modal-musyrif');
-      renderMusyrifTable();
-      showToast('Akun pengguna berhasil disimpan!');
-    }
-
-    function deleteMusyrifAccount(userId) {
-      appState.users = appState.users.filter(u => u.id !== userId);
-      saveState('full_sync');
-      renderMusyrifTable();
-      showToast('Akun pengguna berhasil dihapus.', 'info');
-    }
-
-    function openChangeAdminPasswordModal() {
-      const admin = appState.users.find(u => u.role === 'admin');
-      if (!admin) return;
-      document.getElementById('admin-edit-nama').value = admin.name;
-      document.getElementById('admin-edit-user').value = admin.username;
-      document.getElementById('admin-edit-pass').value = admin.password;
-      openModal('modal-admin-pass');
-    }
-
-    function saveAdminCredentials() {
-      const admin = appState.users.find(u => u.role === 'admin');
-      if (!admin) return;
-      const name = document.getElementById('admin-edit-nama').value.trim();
-      const username = document.getElementById('admin-edit-user').value.trim();
-      const password = document.getElementById('admin-edit-pass').value.trim();
-
-      if (!name || !username || !password) {
-        showToast('Semua kolom akun Admin wajib diisi!', 'warning');
-        return;
-      }
-
-      admin.name = name;
-      admin.username = username;
-      admin.password = password;
-      saveState('full_sync');
-      closeModal('modal-admin-pass');
-      document.getElementById('active-user-name').textContent = admin.name;
-      showToast('Username & password Admin Utama berhasil diperbarui!');
-    }
-
-    // =========================================================================
-    // 19. FITUR ARSIP NILAI & RAPOR PER TAHUN PELAJARAN
+    // 18. FITUR ARSIP NILAI & E-RAPOR PER TAHUN PELAJARAN
     // =========================================================================
     function renderArchiveTab() {
+      const archives = appState.archives || [];
       const filterSelect = document.getElementById('archive-filter-tahun');
-      const currentVal = filterSelect.value || 'ALL';
-      const uniqueYears = [...new Set((appState.archives || []).map(a => a.tahunAjaran))];
+      const currentVal = filterSelect ? filterSelect.value : 'ALL';
 
-      filterSelect.innerHTML = `<option value="ALL">Semua Tahun Pelajaran (${uniqueYears.length})</option>` +
-        uniqueYears.map(yr => `<option value="${yr}" ${currentVal === yr ? 'selected' : ''}>Tahun Pelajaran ${yr}</option>`).join('');
+      const uniqueYears = [...new Set(archives.map(a => a.tahunAjaran).filter(Boolean))];
+      if (filterSelect) {
+        filterSelect.innerHTML = `<option value="ALL">Semua Tahun Pelajaran</option>` +
+          uniqueYears.map(yr => `<option value="${yr}" ${yr === currentVal ? 'selected' : ''}>TA ${yr}</option>`).join('');
+      }
 
       renderArchiveList();
     }
 
     function renderArchiveList() {
-      const yearFilter = document.getElementById('archive-filter-tahun').value;
-      const query = (document.getElementById('archive-search-input').value || '').toLowerCase().trim();
+      const archives = appState.archives || [];
+      const tahunFilter = document.getElementById('archive-filter-tahun')?.value || 'ALL';
+      const query = (document.getElementById('archive-search-input')?.value || '').toLowerCase().trim();
       const grid = document.getElementById('archive-cards-grid');
-      const counter = document.getElementById('archive-total-counter');
+      const counterEl = document.getElementById('archive-total-counter');
 
-      const archives = (appState.archives || []).filter(arc => {
-        const matchYear = yearFilter === 'ALL' || arc.tahunAjaran === yearFilter;
+      const filtered = archives.filter(arc => {
+        const matchYear = tahunFilter === 'ALL' || arc.tahunAjaran === tahunFilter;
         const matchQuery = !query ||
           (arc.tahunAjaran && arc.tahunAjaran.toLowerCase().includes(query)) ||
           (arc.semester && arc.semester.toLowerCase().includes(query)) ||
@@ -4531,17 +4328,19 @@ service cloud.firestore {
         return matchYear && matchQuery;
       });
 
-      counter.textContent = `Menampilkan ${archives.length} dari ${(appState.archives || []).length} Arsip`;
+      if (counterEl) {
+        counterEl.textContent = `Menampilkan ${filtered.length} dari ${archives.length} Arsip Tersimpan`;
+      }
 
-      if (archives.length === 0) {
+      if (filtered.length === 0) {
         grid.innerHTML = `
-          <div class="col-span-full bg-white rounded-2xl border-2 border-dashed border-slate-300 p-10 text-center space-y-3">
-            <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-700 mx-auto flex items-center justify-center">
+          <div class="col-span-full bg-white border border-dashed border-slate-300 rounded-2xl p-10 text-center space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-700 border border-amber-200 flex items-center justify-center mx-auto">
               <i data-lucide="archive" class="w-6 h-6"></i>
             </div>
-            <h3 class="font-extrabold text-slate-800 text-base">Belum Ada Arsip Nilai & Rapor</h3>
+            <h3 class="font-extrabold text-slate-800 text-base">Belum Ada Arsip Nilai & E-Rapor</h3>
             <p class="text-xs text-slate-500 max-w-md mx-auto">
-              Klik tombol <strong>"Arsipkan Periode Aktif Sekarang"</strong> untuk menyimpan rekam jejak seluruh nilai dan rapor santri pada semester/tahun pelajaran berjalan.
+              Klik tombol <strong>"Arsipkan Periode Aktif Sekarang"</strong> untuk menyimpan salinan permanen rapor semester berjalan per tahun pelajaran.
             </p>
           </div>
         `;
@@ -4549,57 +4348,58 @@ service cloud.firestore {
         return;
       }
 
-      const canDeleteArchive = isCurrentUserAdmin();
+      const canDelete = isCurrentUserAdmin();
 
-      grid.innerHTML = archives.map(arc => {
-        const dateFormatted = new Date(arc.archivedAt).toLocaleDateString('id-ID', {
+      grid.innerHTML = filtered.map(arc => {
+        const dateLabel = new Date(arc.archivedAt).toLocaleDateString('id-ID', {
           day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit'
         });
-        const totalSantri = Array.isArray(arc.students) ? arc.students.length : 0;
+        const studentCount = Array.isArray(arc.students) ? arc.students.length : 0;
+        const subjectCount = Array.isArray(arc.subjects) ? arc.subjects.length : 0;
 
         return `
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-xs hover:shadow-md transition flex flex-col justify-between overflow-hidden">
-            <div class="p-4 sm:p-5 space-y-3">
+          <div class="bg-white rounded-2xl border border-slate-200/90 shadow-xs hover:shadow-md transition p-5 flex flex-col justify-between gap-4">
+            <div class="space-y-3">
               <div class="flex items-start justify-between gap-2">
                 <div>
-                  <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-[#0b2545] text-amber-300">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100 text-[#065f46] border border-emerald-200">
                     TA ${arc.tahunAjaran} • Semester ${arc.semester}
                   </span>
-                  <h3 class="font-extrabold text-slate-800 text-sm sm:text-base mt-2 leading-snug">
-                    ${arc.note || `Arsip Rapor Semester ${arc.semester} ${arc.tahunAjaran}`}
+                  <h3 class="font-extrabold text-base text-[#0b2545] mt-2 leading-snug">
+                    ${arc.note || `Arsip Rapor Semester ${arc.semester} (${arc.tahunAjaran})`}
                   </h3>
                 </div>
-                <span class="w-9 h-9 rounded-xl bg-emerald-50 text-[#065f46] border border-emerald-200 flex items-center justify-center shrink-0">
+                <span class="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 border border-amber-200 flex items-center justify-center shrink-0">
                   <i data-lucide="folder-check" class="w-4 h-4"></i>
                 </span>
               </div>
 
-              <div class="grid grid-cols-2 gap-2 pt-2 border-t border-slate-100 text-xs">
-                <div class="bg-slate-50 p-2 rounded-xl">
-                  <div class="text-[10px] text-slate-400 font-bold uppercase">Jumlah Santri</div>
-                  <div class="font-extrabold text-slate-800">${totalSantri} Santri</div>
+              <div class="grid grid-cols-2 gap-2 bg-slate-50 border border-slate-100 rounded-xl p-2.5 text-xs">
+                <div>
+                  <div class="text-[10px] font-bold uppercase text-slate-400">Jumlah Santri</div>
+                  <div class="font-extrabold text-slate-800">${studentCount} Santri</div>
                 </div>
-                <div class="bg-slate-50 p-2 rounded-xl">
-                  <div class="text-[10px] text-slate-400 font-bold uppercase">Diarsipkan Oleh</div>
-                  <div class="font-bold text-slate-700 truncate">${arc.archivedBy || 'Admin'}</div>
+                <div>
+                  <div class="text-[10px] font-bold uppercase text-slate-400">Mata Pelajaran</div>
+                  <div class="font-extrabold text-slate-800">${subjectCount} Mapel</div>
                 </div>
               </div>
 
-              <div class="text-[11px] text-slate-400 flex items-center gap-1.5">
-                <i data-lucide="calendar" class="w-3.5 h-3.5 text-slate-400"></i>
-                <span>Disimpan: ${dateFormatted}</span>
+              <div class="text-[11px] text-slate-500 space-y-0.5">
+                <div>Diarsipkan: <strong>${dateLabel} WIB</strong></div>
+                <div>Oleh: <strong>${arc.archivedBy || 'Administrator'}</strong></div>
               </div>
             </div>
 
-            <div class="bg-slate-50 px-4 py-3 border-t border-slate-200 flex items-center justify-between gap-2">
-              <button onclick="openArchiveViewer('${arc.id}')" class="flex-1 bg-[#134074] hover:bg-[#0b2545] text-white text-xs font-bold py-2 px-3 rounded-xl flex items-center justify-center gap-1.5 transition">
+            <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+              <button onclick="openArchiveViewer('${arc.id}')" class="flex-1 bg-[#0b2545] hover:bg-[#134074] text-white text-xs font-bold px-3 py-2 rounded-xl flex items-center justify-center gap-1.5 transition">
                 <i data-lucide="eye" class="w-3.5 h-3.5 text-amber-300"></i> Buka Arsip Rapor
               </button>
-              <button onclick="downloadSingleArchiveJSON('${arc.id}')" title="Unduh File Cadangan Arsip (.json)" class="p-2 rounded-xl bg-white hover:bg-sky-50 text-[#134074] border border-slate-300 transition">
+              <button onclick="exportArchiveJSON('${arc.id}')" title="Unduh File Arsip (.json)" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
                 <i data-lucide="download" class="w-4 h-4"></i>
               </button>
-              ${canDeleteArchive ? `
-                <button onclick="deleteArchive('${arc.id}')" title="Hapus Arsip" class="p-2 rounded-xl bg-white hover:bg-rose-50 text-rose-600 border border-slate-300 transition">
+              ${canDelete ? `
+                <button onclick="deleteArchive('${arc.id}')" title="Hapus Arsip" class="p-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 transition">
                   <i data-lucide="trash-2" class="w-4 h-4"></i>
                 </button>
               ` : ''}
@@ -4613,58 +4413,58 @@ service cloud.firestore {
 
     function openCreateArchiveModal() {
       const s = appState.settings;
-      const accessibleLevels = getAccessibleLevelsForCurrentUser();
-      const studentsToArchive = isCurrentUserAdmin()
-        ? appState.students
-        : appState.students.filter(st => accessibleLevels.includes(st.kelas));
+      const totalStudents = appState.students.length;
+      const totalRated = appState.students.filter(st => Object.keys(st.scores || {}).length > 0).length;
 
+      document.getElementById('archive-modal-summary-text').innerHTML = `
+        Periode Aktif: <strong>Semester ${s.semester} • Tahun Pelajaran ${s.tahunAjaran}</strong><br>
+        Total Data Santri: <strong>${totalStudents} Santri</strong> (${totalRated} santri telah memiliki nilai masuk).
+      `;
       document.getElementById('archive-form-tahun').value = s.tahunAjaran || '2026-2027';
       document.getElementById('archive-form-semester').value = s.semester || 'Ganjil';
-      document.getElementById('archive-form-note').value = `Arsip Final E-Rapor Semester ${s.semester} TA ${s.tahunAjaran}`;
+      document.getElementById('archive-form-note').value = `Arsip Rapor Semester ${s.semester} TA ${s.tahunAjaran}`;
       document.getElementById('archive-form-clear-scores').checked = false;
 
       const resetBox = document.getElementById('archive-reset-option-box');
-      if (isCurrentUserAdmin()) resetBox.classList.remove('hidden');
-      else resetBox.classList.add('hidden');
-
-      document.getElementById('archive-modal-summary-text').textContent =
-        `Total ${studentsToArchive.length} data santri, ${appState.subjects.length} mata pelajaran, dan ${appState.programs.length} program kepesantrenan akan dibekukan secara permanen ke dalam arsip.`;
+      if (resetBox) {
+        if (isCurrentUserAdmin()) resetBox.classList.remove('hidden');
+        else resetBox.classList.add('hidden');
+      }
 
       openModal('modal-create-archive');
     }
 
     function confirmCreateArchive() {
-      const tahun = document.getElementById('archive-form-tahun').value.trim();
+      const tahunAjaran = document.getElementById('archive-form-tahun').value.trim();
       const semester = document.getElementById('archive-form-semester').value.trim();
       const note = document.getElementById('archive-form-note').value.trim();
       const clearScoresAfter = isCurrentUserAdmin() && document.getElementById('archive-form-clear-scores').checked;
 
-      if (!tahun || !semester) {
-        showToast('Tahun Pelajaran dan Semester wajib diisi!', 'warning');
+      if (!tahunAjaran || !semester) {
+        showToast('Tahun Pelajaran dan Semester wajib diisi.', 'warning');
         return;
       }
 
       const curUser = getCurrentUser();
-      const newArchive = {
+      const archiveSnapshot = {
         id: 'arc_' + Date.now(),
-        tahunAjaran: tahun,
-        semester: semester,
-        note: note || `Arsip Rapor Semester ${semester} TA ${tahun}`,
+        tahunAjaran,
+        semester,
+        note: note || `Arsip Rapor Semester ${semester} TA ${tahunAjaran}`,
         archivedAt: Date.now(),
         archivedBy: curUser ? curUser.name : 'Administrator',
         settings: JSON.parse(JSON.stringify(appState.settings)),
         subjects: JSON.parse(JSON.stringify(appState.subjects)),
         levelSubjects: JSON.parse(JSON.stringify(appState.levelSubjects)),
         programs: JSON.parse(JSON.stringify(appState.programs)),
-        users: JSON.parse(JSON.stringify(appState.users)),
         students: JSON.parse(JSON.stringify(appState.students))
       };
 
-      newArchive.settings.tahunAjaran = tahun;
-      newArchive.settings.semester = semester;
+      archiveSnapshot.settings.tahunAjaran = tahunAjaran;
+      archiveSnapshot.settings.semester = semester;
 
       if (!Array.isArray(appState.archives)) appState.archives = [];
-      appState.archives.unshift(newArchive);
+      appState.archives.unshift(archiveSnapshot);
 
       if (clearScoresAfter) {
         appState.students.forEach(std => {
@@ -4673,8 +4473,8 @@ service cloud.firestore {
           std.programDescriptions = {};
           std.isManualCatatan = false;
           std.reminders = [];
-          appState.programs.forEach(p => {
-            std.programDescriptions[p.id] = generateProgramDescription(std, p);
+          appState.programs.forEach(prog => {
+            std.programDescriptions[prog.id] = generateProgramDescription(std, prog);
           });
           std.customCatatan = generateCatatanWali(std);
           std.updatedAt = Date.now();
@@ -4684,36 +4484,34 @@ service cloud.firestore {
       saveState('full_sync');
       closeModal('modal-create-archive');
       renderArchiveTab();
-      if (clearScoresAfter) {
-        renderGradeGrid();
-        showToast(`Arsip TA ${tahun} (${semester}) tersimpan & nilai baru telah dikosongkan!`);
-      } else {
-        showToast(`Arsip TA ${tahun} (${semester}) berhasil disimpan ke Arsip Rapor!`);
-      }
+      showToast(clearScoresAfter
+        ? `Arsip TA ${tahunAjaran} tersimpan & form nilai dikosongkan untuk periode baru!`
+        : `Arsip Rapor Semester ${semester} TA ${tahunAjaran} berhasil disimpan!`);
     }
 
     function deleteArchive(archiveId) {
       if (!isCurrentUserAdmin()) {
-        showToast('Hanya Admin Utama yang dapat menghapus arsip.', 'warning');
+        showToast('Hanya Admin Utama yang berhak menghapus arsip.', 'warning');
         return;
       }
+      if (!confirm('Hapus arsip rapor ini secara permanen? Tindakan ini tidak dapat dibatalkan.')) return;
       appState.archives = (appState.archives || []).filter(a => a.id !== archiveId);
       saveState('full_sync');
       renderArchiveTab();
-      showToast('Arsip rapor telah dihapus.', 'info');
+      showToast('Arsip berhasil dihapus.', 'info');
     }
 
-    function downloadSingleArchiveJSON(archiveId) {
+    function exportArchiveJSON(archiveId) {
       const arc = (appState.archives || []).find(a => a.id === archiveId);
       if (!arc) return;
       const blob = new Blob([JSON.stringify(arc, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `Arsip_ERapor_AlFirdaus_${arc.tahunAjaran}_${arc.semester}.json`;
+      a.download = `Arsip_ERapor_AlFirdaus_${arc.tahunAjaran.replace(/\s+/g, '_')}_${arc.semester}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast('File arsip JSON berhasil diunduh!');
+      showToast('File arsip (.json) berhasil diunduh.');
     }
 
     function importArchiveJSON(event) {
@@ -4722,26 +4520,25 @@ service cloud.firestore {
       const reader = new FileReader();
       reader.onload = function (e) {
         try {
-          const imported = JSON.parse(e.target.result);
-          if (!imported || !Array.isArray(imported.students) || !imported.tahunAjaran) {
-            showToast('Format file arsip JSON tidak valid.', 'error');
-            return;
+          const parsed = JSON.parse(e.target.result);
+          if (!parsed || !Array.isArray(parsed.students) || !parsed.tahunAjaran) {
+            throw new Error('Struktur file arsip tidak valid.');
           }
-          imported.id = 'arc_' + Date.now();
+          parsed.id = 'arc_' + Date.now();
+          if (!parsed.archivedAt) parsed.archivedAt = Date.now();
           if (!Array.isArray(appState.archives)) appState.archives = [];
-          appState.archives.unshift(imported);
+          appState.archives.unshift(parsed);
           saveState('full_sync');
           renderArchiveTab();
-          showToast(`Arsip TA ${imported.tahunAjaran} (${imported.semester}) berhasil diimpor!`);
+          showToast(`Arsip TA ${parsed.tahunAjaran} (${parsed.semester}) berhasil diimpor!`);
         } catch (err) {
-          showToast('Gagal membaca file arsip JSON.', 'error');
+          showToast('File arsip JSON tidak valid.', 'error');
         }
         event.target.value = '';
       };
       reader.readAsText(file);
     }
 
-    // --- PENINJAU ARSIP LENGKAP ---
     function openArchiveViewer(archiveId) {
       const arc = (appState.archives || []).find(a => a.id === archiveId);
       if (!arc) return;
@@ -4750,34 +4547,36 @@ service cloud.firestore {
       resetTablePage('archiveLeger');
 
       document.getElementById('viewer-archive-title').textContent =
-        `Arsip TA ${arc.tahunAjaran} • Semester ${arc.semester}`;
+        `${arc.note || 'Arsip Rapor'} • TA ${arc.tahunAjaran} (${arc.semester})`;
+      const dateStr = new Date(arc.archivedAt).toLocaleDateString('id-ID', {
+        day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit'
+      });
       document.getElementById('viewer-archive-subtitle').textContent =
-        `${arc.note || ''} (Disimpan pada ${new Date(arc.archivedAt).toLocaleDateString('id-ID')})`;
+        `Diarsipkan pada ${dateStr} WIB oleh ${arc.archivedBy || 'Administrator'}`;
 
-      const levels = getAccessibleLevelsForCurrentUser();
+      const accessibleLevels = getAccessibleLevelsForCurrentUser();
       const kelasSelect = document.getElementById('viewer-archive-kelas');
-      kelasSelect.innerHTML = levels.map(l => `<option value="${l}">Tingkat ${l}</option>`).join('');
-      const defaultLvl = levels.includes('6 (Enam)') ? '6 (Enam)' : levels[0];
+      kelasSelect.innerHTML = accessibleLevels.map(l => `<option value="${l}">Tingkat ${l}</option>`).join('');
+      const defaultLvl = accessibleLevels.includes('6 (Enam)') ? '6 (Enam)' : accessibleLevels[0];
       kelasSelect.value = defaultLvl;
 
+      syncPaperSizeUI();
       onViewerArchiveLevelChange();
       switchArchiveViewerMode('rapor');
-      syncPaperSizeUI();
       openModal('modal-archive-viewer');
     }
 
     function onViewerArchiveLevelChange() {
       const arc = (appState.archives || []).find(a => a.id === currentlyOpenedArchiveId);
       if (!arc) return;
-      resetTablePage('archiveLeger');
       const kelas = document.getElementById('viewer-archive-kelas').value;
       const students = (arc.students || []).filter(s => s.kelas === kelas);
       const santriSelect = document.getElementById('viewer-archive-santri');
-
       santriSelect.innerHTML = students.map((s, idx) =>
         `<option value="${s.id}">${idx + 1}. ${s.nama}</option>`
       ).join('');
 
+      resetTablePage('archiveLeger');
       renderOpenedArchiveRapor();
       renderOpenedArchiveLeger();
     }
@@ -4793,23 +4592,24 @@ service cloud.firestore {
 
     function switchArchiveViewerMode(mode) {
       archiveViewerMode = mode;
+      const raporPane = document.getElementById('viewer-archive-rapor-pane');
+      const legerPane = document.getElementById('viewer-archive-leger-pane');
       const btnRapor = document.getElementById('viewer-mode-btn-rapor');
       const btnLeger = document.getElementById('viewer-mode-btn-leger');
-      const paneRapor = document.getElementById('viewer-archive-rapor-pane');
-      const paneLeger = document.getElementById('viewer-archive-leger-pane');
 
       if (mode === 'rapor') {
+        raporPane.classList.remove('hidden');
+        legerPane.classList.add('hidden');
         btnRapor.className = 'px-3 py-1.5 rounded-lg bg-[#0b2545] text-white transition';
         btnLeger.className = 'px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition';
-        paneRapor.classList.remove('hidden');
-        paneLeger.classList.add('hidden');
       } else {
+        raporPane.classList.add('hidden');
+        legerPane.classList.remove('hidden');
         btnLeger.className = 'px-3 py-1.5 rounded-lg bg-[#0b2545] text-white transition';
         btnRapor.className = 'px-3 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition';
-        paneLeger.classList.remove('hidden');
-        paneRapor.classList.add('hidden');
         renderOpenedArchiveLeger();
       }
+      syncPaperSizeUI();
     }
 
     function buildArchivedRaporSheetHTML(arc, student) {
@@ -4861,10 +4661,9 @@ service cloud.firestore {
               </tr>
             `;
           }).join('')
-        : `<tr><td colspan="5" style="text-align: center; padding: 10px;">Tidak ada mata pelajaran aktif pada arsip tingkat ini</td></tr>`;
+        : `<tr><td colspan="5" style="text-align: center; padding: 8px;">Tidak ada mata pelajaran aktif pada tingkat ini</td></tr>`;
 
-      const programsList = arc.programs || appState.programs;
-      const programRowsHtml = programsList.map((prog, i) => {
+      const programRowsHtml = (arc.programs || []).map((prog, i) => {
         const pGrade = (student.programGrades && student.programGrades[prog.id]) || '';
         const pPred = getPredicateFromLetter(pGrade);
         const gradeDisplay = pGrade ? `${pPred.letter} (${pPred.label})` : 'A/B';
@@ -4874,49 +4673,42 @@ service cloud.firestore {
             <td style="text-align: center; width: 32px;">${i + 1}</td>
             <td style="padding-left: 8px; width: 175px;">${prog.name}</td>
             <td style="text-align: center; width: 105px; font-weight: bold;">${gradeDisplay}</td>
-            <td style="padding: 5px 8px; line-height: 1.35;">${pDesc}</td>
+            <td style="padding: 4px 8px; line-height: 1.3;">${pDesc}</td>
           </tr>
         `;
       }).join('');
 
-      let musyrifName = (student.musyrif || '').trim();
-      if (!musyrifName) {
-        const arcUsers = arc.users || appState.users;
-        const assignedMusyrif = arcUsers.find(
-          u => u.role === 'musyrif' && Array.isArray(u.assignedLevels) && u.assignedLevels.includes(student.kelas)
-        );
-        musyrifName = assignedMusyrif ? assignedMusyrif.name : '........................';
-      }
+      const musyrifName = (student.musyrif || '').trim() || '........................';
 
       return `
         <div class="rapor-sheet ${paperSpec.cssClass}">
           <div>
             ${buildKopHeaderBlockHTML(s)}
 
-            <table style="width: 100%; font-size: 10.8pt; margin-bottom: 10px; border: none; color: #000;">
+            <table style="width: 100%; font-size: 10.5pt; margin-bottom: 8px; border: none; color: #000;">
               <tr>
-                <td style="width: 13%; padding: 2px 0;">Nama</td>
-                <td style="width: 2%; padding: 2px 0;">:</td>
-                <td style="width: 45%; padding: 2px 0; font-weight: bold;">${student.nama}</td>
-                <td style="width: 17%; padding: 2px 0;">Semester</td>
-                <td style="width: 2%; padding: 2px 0;">:</td>
-                <td style="width: 21%; padding: 2px 0;">${arc.semester || s.semester}</td>
+                <td style="width: 13%; padding: 1.5px 0;">Nama</td>
+                <td style="width: 2%; padding: 1.5px 0;">:</td>
+                <td style="width: 45%; padding: 1.5px 0; font-weight: bold;">${student.nama}</td>
+                <td style="width: 17%; padding: 1.5px 0;">Semester</td>
+                <td style="width: 2%; padding: 1.5px 0;">:</td>
+                <td style="width: 21%; padding: 1.5px 0;">${arc.semester}</td>
               </tr>
               <tr>
-                <td style="padding: 2px 0;">Tingkat</td>
-                <td style="padding: 2px 0;">:</td>
-                <td style="padding: 2px 0;">${student.kelas}</td>
-                <td style="padding: 2px 0;">Tahun Ajaran</td>
-                <td style="padding: 2px 0;">:</td>
-                <td style="padding: 2px 0;">${arc.tahunAjaran || s.tahunAjaran}</td>
+                <td style="padding: 1.5px 0;">Tingkat</td>
+                <td style="padding: 1.5px 0;">:</td>
+                <td style="padding: 1.5px 0;">${student.kelas}</td>
+                <td style="padding: 1.5px 0;">Tahun Ajaran</td>
+                <td style="padding: 1.5px 0;">:</td>
+                <td style="padding: 1.5px 0;">${arc.tahunAjaran}</td>
               </tr>
             </table>
 
-            <div style="font-weight: bold; font-size: 10.8pt; margin-bottom: 5px; padding-left: 14px; color: #000;">
+            <div style="font-weight: bold; font-size: 10.5pt; margin-bottom: 4px; padding-left: 14px; color: #000;">
               I. &nbsp;&nbsp;&nbsp; PENILAIAN INTRAKURIKULER
             </div>
 
-            <table class="rapor-table" style="margin-bottom: 12px;">
+            <table class="rapor-table" style="margin-bottom: 10px;">
               <thead>
                 <tr>
                   <th rowspan="2" style="width: 32px;">No</th>
@@ -4951,11 +4743,11 @@ service cloud.firestore {
               </tbody>
             </table>
 
-            <div style="font-weight: bold; font-size: 10.8pt; margin-bottom: 5px; padding-left: 14px; color: #000;">
+            <div style="font-weight: bold; font-size: 10.5pt; margin-bottom: 4px; padding-left: 14px; color: #000;">
               ${s.judulBagian2}
             </div>
 
-            <table class="rapor-table" style="margin-bottom: 14px;">
+            <table class="rapor-table" style="margin-bottom: 10px;">
               <thead>
                 <tr>
                   <th style="width: 32px;">No</th>
@@ -4969,15 +4761,15 @@ service cloud.firestore {
               </tbody>
             </table>
 
-            <table class="rapor-table" style="margin-bottom: 14px;">
+            <table class="rapor-table" style="margin-bottom: 0;">
               <thead>
                 <tr>
-                  <th style="text-align: center; padding: 4px;">Catatan untuk wali santri</th>
+                  <th style="text-align: center; padding: 3.5px;">Catatan untuk wali santri</th>
                 </tr>
               </thead>
               <tbody>
                 <tr>
-                  <td style="padding: 8px 10px; font-style: italic; line-height: 1.42; text-align: justify;">
+                  <td style="padding: 6px 10px; font-style: italic; line-height: 1.35; text-align: justify;">
                     ${student.customCatatan || '-'}
                   </td>
                 </tr>
@@ -4985,21 +4777,21 @@ service cloud.firestore {
             </table>
           </div>
 
-          <div style="margin-top: auto; padding-top: 4px;">
-            <div style="text-align: right; font-weight: bold; font-size: 10.8pt; margin-bottom: 5px; padding-right: 12px; color: #000;">
+          <div class="rapor-signature-block">
+            <div style="text-align: right; font-weight: bold; font-size: 10.5pt; margin-bottom: 4px; padding-right: 12px; color: #000;">
               ${s.tanggalCetak}
             </div>
 
-            <table style="width: 100%; font-size: 10.8pt; text-align: center; border: none; font-weight: bold; color: #000;">
+            <table style="width: 100%; font-size: 10.5pt; text-align: center; border: none; font-weight: bold; color: #000;">
               <tr>
                 <td style="width: 30%;">Orang tua/Wali</td>
                 <td style="width: 40%;">Mudir Ma'had Al Firdaus</td>
                 <td style="width: 30%;">Musyrif/ah</td>
               </tr>
               <tr>
-                <td style="height: 62px;"></td>
-                <td style="height: 62px;"></td>
-                <td style="height: 62px;"></td>
+                <td style="height: 44px;"></td>
+                <td style="height: 44px;"></td>
+                <td style="height: 44px;"></td>
               </tr>
               <tr>
                 <td>( ........................... )</td>
@@ -5015,12 +4807,12 @@ service cloud.firestore {
     function renderOpenedArchiveRapor() {
       const arc = (appState.archives || []).find(a => a.id === currentlyOpenedArchiveId);
       const pane = document.getElementById('viewer-archive-rapor-pane');
-      if (!arc) return;
+      if (!arc || !pane) return;
 
       const studentId = document.getElementById('viewer-archive-santri').value;
       const student = (arc.students || []).find(s => s.id === studentId);
       if (!student) {
-        pane.innerHTML = `<div class="bg-white p-8 rounded-2xl text-slate-500 font-semibold">Tidak ada data santri pada tingkat arsip ini.</div>`;
+        pane.innerHTML = `<div class="bg-white p-8 rounded-2xl text-slate-500 font-semibold">Tidak ada data santri pada tingkat ini di dalam arsip.</div>`;
         return;
       }
       pane.innerHTML = buildArchivedRaporSheetHTML(arc, student);
@@ -5030,57 +4822,46 @@ service cloud.firestore {
     function renderOpenedArchiveLeger() {
       const arc = (appState.archives || []).find(a => a.id === currentlyOpenedArchiveId);
       const table = document.getElementById('viewer-archive-leger-table');
-      if (!arc) return;
+      if (!arc || !table) return;
 
       const kelas = document.getElementById('viewer-archive-kelas').value;
       const checkedIds = (arc.levelSubjects && arc.levelSubjects[kelas]) || [];
       const activeSubs = (arc.subjects || []).filter(sub => checkedIds.includes(sub.id));
       const students = (arc.students || []).filter(s => s.kelas === kelas);
-      const programs = arc.programs || [];
       const pageMeta = paginateItems(students, 'archiveLeger');
 
       let html = `
         <thead class="bg-[#0b2545] text-white text-xs uppercase">
           <tr>
             <th class="px-3 py-3 text-center">No</th>
-            <th class="px-3 py-3 min-w-[170px]">Nama Santri</th>
-            ${activeSubs.map(sub => `<th class="px-2 py-2.5 text-center">${sub.name}</th>`).join('')}
-            ${programs.map(p => `<th class="px-2 py-2.5 text-center bg-[#065f46]">${p.name}</th>`).join('')}
-            <th class="px-3 py-2.5 text-center bg-[#134074]">Rata-Rata & Mutu</th>
+            <th class="px-3 py-3">NIS</th>
+            <th class="px-3 py-3 min-w-[180px]">Nama Santri</th>
+            ${activeSubs.map(sub => `<th class="px-2 py-3 text-center">${sub.name}</th>`).join('')}
+            <th class="px-3 py-3 text-center bg-[#134074]">Jumlah</th>
+            <th class="px-3 py-3 text-center bg-[#134074]">Rata-Rata</th>
           </tr>
         </thead>
         <tbody class="divide-y divide-slate-200">
       `;
 
       if (pageMeta.slice.length === 0) {
-        html += `<tr><td colspan="${activeSubs.length + programs.length + 3}" class="p-8 text-center text-slate-500">Tidak ada data santri pada tingkat ini.</td></tr>`;
+        html += `<tr><td colspan="${activeSubs.length + 5}" class="p-8 text-center text-slate-500">Tidak ada data santri pada tingkat ini di arsip.</td></tr>`;
       } else {
         pageMeta.slice.forEach((std, idx) => {
-          const rowNumber = pageMeta.startIndex + idx + 1;
           let total = 0, count = 0;
           activeSubs.forEach(sub => {
             const v = parseFloat(std.scores[sub.id]);
             if (!isNaN(v)) { total += v; count++; }
           });
-          const avg = count > 0 ? total / count : 0;
-          const pred = count > 0 ? getPredicateFromNumeric(avg, 75) : { letter: '-', label: 'Kosong', badgeClass: 'bg-slate-100 text-slate-500' };
-
+          const avg = count > 0 ? (total / count).toFixed(1) : '-';
           html += `
             <tr class="hover:bg-slate-50">
-              <td class="px-3 py-2.5 text-center text-slate-500">${rowNumber}</td>
+              <td class="px-3 py-2.5 text-center">${pageMeta.startIndex + idx + 1}</td>
+              <td class="px-3 py-2.5 font-mono text-xs">${std.nis || '-'}</td>
               <td class="px-3 py-2.5 font-bold text-slate-800">${std.nama}</td>
-              ${activeSubs.map(sub => {
-                const v = std.scores[sub.id];
-                const sp = getPredicateFromNumeric(v, sub.kkm);
-                return `<td class="px-2 py-2 text-center font-semibold">${v !== undefined ? `${v} (${sp.letter})` : '-'}</td>`;
-              }).join('')}
-              ${programs.map(p => {
-                const g = (std.programGrades && std.programGrades[p.id]) || '-';
-                return `<td class="px-2 py-2 text-center font-bold text-[#065f46]">${g}</td>`;
-              }).join('')}
-              <td class="px-3 py-2 text-center font-extrabold text-[#0b2545]">
-                ${count > 0 ? `${avg.toFixed(1)} (${pred.letter} - ${pred.label})` : '-'}
-              </td>
+              ${activeSubs.map(sub => `<td class="px-2 py-2.5 text-center font-semibold">${std.scores[sub.id] !== undefined ? std.scores[sub.id] : '-'}</td>`).join('')}
+              <td class="px-3 py-2.5 text-center font-bold">${count > 0 ? total : '-'}</td>
+              <td class="px-3 py-2.5 text-center font-extrabold text-[#065f46]">${avg}</td>
             </tr>
           `;
         });
@@ -5100,87 +4881,273 @@ service cloud.firestore {
 
       const paperSpec = getActivePaperSpec();
       const html2pdfLib = await ensureHtml2Pdf();
-      switchArchiveViewerMode('rapor');
+      if (archiveViewerMode !== 'rapor') switchArchiveViewerMode('rapor');
       const element = document.querySelector('#viewer-archive-rapor-pane .rapor-sheet');
-      showToast(`Menyiapkan PDF Arsip ukuran ${paperSpec.code}...`, 'info');
+      showToast(`Menyiapkan PDF Rapor Arsip (${paperSpec.code})...`, 'info');
 
       const opt = {
         margin: 0,
-        filename: `Arsip_Rapor_${paperSpec.code}_${arc.tahunAjaran}_${arc.semester}_${student.nama.replace(/\s+/g, '_')}.pdf`,
+        filename: `Arsip_Rapor_${paperSpec.code}_${arc.tahunAjaran}_${student.nama.replace(/\s+/g, '_')}.pdf`,
         image: { type: 'jpeg', quality: 0.98 },
         html2canvas: { scale: 2, useCORS: true },
         jsPDF: { unit: 'mm', format: paperSpec.jsPdfFormat, orientation: 'portrait' }
       };
 
       html2pdfLib().set(opt).from(element).save().then(() => {
-        showToast(`PDF Arsip (${paperSpec.code}) berhasil diunduh!`);
+        showToast(`PDF Rapor Arsip (${paperSpec.code}) berhasil diunduh!`);
       });
     }
 
     async function exportOpenedArchiveExcel() {
       const arc = (appState.archives || []).find(a => a.id === currentlyOpenedArchiveId);
       if (!arc) return;
-      const kelas = document.getElementById('viewer-archive-kelas').value;
-      const checkedIds = (arc.levelSubjects && arc.levelSubjects[kelas]) || [];
-      const activeSubs = (arc.subjects || []).filter(sub => checkedIds.includes(sub.id));
-      const students = (arc.students || []).filter(s => s.kelas === kelas);
 
       const XLSXLib = await ensureXLSX();
-      const rows = students.map((std, idx) => {
-        let total = 0, count = 0;
-        const rowObj = {
-          'No': idx + 1,
-          'Tahun Pelajaran': arc.tahunAjaran,
-          'Semester': arc.semester,
-          'NIS': std.nis || '-',
-          'Nama Santri': std.nama,
-          'Tingkat': std.kelas
-        };
-        activeSubs.forEach(sub => {
-          const val = std.scores[sub.id];
-          const pred = getPredicateFromNumeric(val, sub.kkm);
-          if (val !== undefined && val !== '') { total += parseFloat(val); count++; }
-          rowObj[`${sub.name} (Angka)`] = val !== undefined ? val : '';
-          rowObj[`${sub.name} (Mutu)`] = val !== undefined ? `${pred.letter} (${pred.label})` : '-';
+      const wb = XLSXLib.utils.book_new();
+      const accessibleLevels = getAccessibleLevelsForCurrentUser();
+
+      accessibleLevels.forEach(kelas => {
+        const students = (arc.students || []).filter(s => s.kelas === kelas);
+        if (students.length === 0) return;
+
+        const checkedIds = (arc.levelSubjects && arc.levelSubjects[kelas]) || [];
+        const activeSubs = (arc.subjects || []).filter(sub => checkedIds.includes(sub.id));
+
+        const rows = students.map((std, idx) => {
+          let total = 0, count = 0;
+          const r = {
+            'No': idx + 1,
+            'NIS': std.nis || '-',
+            'Nama Santri': std.nama,
+            'Tingkat': std.kelas
+          };
+          activeSubs.forEach(sub => {
+            const val = std.scores[sub.id];
+            if (val !== undefined && val !== '') { total += parseFloat(val); count++; }
+            r[sub.name] = val !== undefined ? val : '';
+          });
+          r['Jumlah'] = count > 0 ? total : 0;
+          r['Rata-Rata'] = count > 0 ? Number((total / count).toFixed(2)) : 0;
+          r['Catatan Wali'] = std.customCatatan || '-';
+          return r;
         });
-        (arc.programs || []).forEach(prog => {
-          const g = (std.programGrades && std.programGrades[prog.id]) || '';
-          const p = getPredicateFromLetter(g);
-          rowObj[prog.name] = g ? `${p.letter} (${p.label})` : '-';
-        });
-        const avg = count > 0 ? total / count : 0;
-        const overallPred = count > 0 ? getPredicateFromNumeric(avg, 75) : { letter: '-', label: '-' };
-        rowObj['Rata-Rata'] = count > 0 ? Number(avg.toFixed(2)) : 0;
-        rowObj['Predikat Mutu'] = count > 0 ? `${overallPred.letter} (${overallPred.label})` : '-';
-        return rowObj;
+
+        const ws = XLSXLib.utils.json_to_sheet(rows);
+        XLSXLib.utils.book_append_sheet(wb, ws, `Tingkat_${kelas.charAt(0)}`);
       });
 
-      const wb = XLSXLib.utils.book_new();
-      const ws = XLSXLib.utils.json_to_sheet(rows);
-      XLSXLib.utils.book_append_sheet(wb, ws, `Arsip_${kelas.replace(/[\\/?*[\]]/g, '')}`);
-      XLSXLib.writeFile(wb, `Arsip_Leger_${arc.tahunAjaran}_${arc.semester}_${kelas.replace(/\s+/g, '_')}.xlsx`);
-      showToast('File Excel Arsip Nilai berhasil diunduh!');
+      XLSXLib.writeFile(wb, `Arsip_Leger_AlFirdaus_${arc.tahunAjaran.replace(/\s+/g, '_')}_${arc.semester}.xlsx`);
+      showToast('Leger Excel Arsip berhasil diunduh!');
     }
 
     // =========================================================================
-    // 20. PENGATURAN KURIKULUM, UKURAN LOGO, UKURAN KERTAS & TIPOGRAFI KOP
+    // 19. MANAJEMEN AKUN PENGGUNA (MUSYRIF/AH & ADMIN 2) + PAGINATION ATAS
     // =========================================================================
-    const KOP_FIELDS_CONFIG = [
-      { key: 'arabHeader', inputId: 'set-arab', label: 'Baris 1: Kalimat Arab Pondok', dir: 'rtl', extraClass: 'font-arab text-lg text-right' },
-      { key: 'subHeaderPondok', inputId: 'set-sub-pondok', label: 'Baris 2: Sub-Judul Lembaga', dir: 'ltr', extraClass: 'font-semibold' },
-      { key: 'namaPondok', inputId: 'set-nama-pondok', label: 'Baris 3: Nama Utama Pondok', dir: 'ltr', extraClass: 'font-bold' },
-      { key: 'motto', inputId: 'set-motto', label: 'Baris 4: Motto Pondok', dir: 'ltr', extraClass: 'italic' },
-      { key: 'alamat', inputId: 'set-alamat', label: 'Baris 5: Alamat Lengkap Pondok', dir: 'ltr', extraClass: '' }
+    function renderMusyrifTable() {
+      const tbody = document.getElementById('musyrif-table-body');
+      const staffAccounts = appState.users.filter(u => u.role !== 'admin');
+      const pageMeta = paginateItems(staffAccounts, 'musyrif');
+
+      if (pageMeta.slice.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" class="p-8 text-center text-slate-500">Belum ada akun Musyrif/ah maupun Admin 2 yang dibuat.</td></tr>`;
+        renderPaginationBar('musyrif-pagination', 'musyrif', pageMeta);
+        return;
+      }
+
+      tbody.innerHTML = pageMeta.slice.map((u, idx) => {
+        const isAdm2 = u.role === 'admin2';
+        return `
+          <tr class="hover:bg-slate-50/80">
+            <td class="px-4 py-3 font-medium text-slate-500">${pageMeta.startIndex + idx + 1}</td>
+            <td class="px-4 py-3 font-bold text-slate-800">${u.name}</td>
+            <td class="px-4 py-3">
+              ${isAdm2
+                ? `<span class="px-2.5 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-900 border border-amber-300">Admin 2 (Monitoring)</span>`
+                : `<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-sky-100 text-[#134074] border border-sky-200">Musyrif/ah (Guru)</span>`
+              }
+            </td>
+            <td class="px-4 py-3 font-mono text-xs">
+              <div>User: <strong class="text-[#134074]">${u.username}</strong></div>
+              <div>Pass: <strong class="text-[#065f46]">${u.password}</strong></div>
+            </td>
+            <td class="px-4 py-3">
+              ${isAdm2
+                ? `<span class="text-xs font-semibold text-slate-600">Seluruh Tingkat (1 - 6)</span>`
+                : `<div class="flex flex-wrap gap-1">${(u.assignedLevels || []).map(lvl => `<span class="px-2 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-[#065f46] border border-emerald-200">${lvl}</span>`).join('')}</div>`
+              }
+            </td>
+            <td class="px-4 py-3 text-right space-x-1 whitespace-nowrap">
+              <button onclick="openMusyrifModal('${u.id}')" class="p-1.5 rounded-lg text-slate-600 hover:bg-slate-100" title="Edit Akun">
+                <i data-lucide="pencil" class="w-4 h-4"></i>
+              </button>
+              <button onclick="deleteMusyrifAccount('${u.id}')" class="p-1.5 rounded-lg text-rose-600 hover:bg-rose-50" title="Hapus Akun">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      renderPaginationBar('musyrif-pagination', 'musyrif', pageMeta);
+      refreshIcons(tbody);
+    }
+
+    function onFormUserRoleChange() {
+      const role = document.getElementById('form-musyrif-role').value;
+      const levelsWrapper = document.getElementById('form-musyrif-levels-wrapper');
+      if (role === 'admin2') {
+        levelsWrapper.classList.add('hidden');
+      } else {
+        levelsWrapper.classList.remove('hidden');
+      }
+    }
+
+    function openMusyrifModal(userId = null) {
+      const title = document.getElementById('modal-musyrif-title');
+      const cbContainer = document.getElementById('musyrif-levels-checkboxes');
+      let selectedLevels = ['6 (Enam)'];
+
+      if (userId) {
+        const u = appState.users.find(usr => usr.id === userId);
+        if (!u) return;
+        title.textContent = 'Edit Akun Pengguna';
+        document.getElementById('form-musyrif-id').value = u.id;
+        document.getElementById('form-musyrif-role').value = u.role || 'musyrif';
+        document.getElementById('form-musyrif-nama').value = u.name;
+        document.getElementById('form-musyrif-username').value = u.username;
+        document.getElementById('form-musyrif-password').value = u.password;
+        selectedLevels = u.assignedLevels || [];
+      } else {
+        title.textContent = 'Buat Akun Pengguna Baru';
+        document.getElementById('form-musyrif-id').value = '';
+        document.getElementById('form-musyrif-role').value = 'musyrif';
+        document.getElementById('form-musyrif-nama').value = '';
+        document.getElementById('form-musyrif-username').value = '';
+        document.getElementById('form-musyrif-password').value = '';
+      }
+
+      document.getElementById('form-musyrif-all-levels').checked = selectedLevels.length === JENJANG_TINGKAT.length;
+      cbContainer.innerHTML = JENJANG_TINGKAT.map(lvl => `
+        <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+          <input type="checkbox" value="${lvl}" class="musyrif-lvl-cb rounded text-sky-600" ${selectedLevels.includes(lvl) ? 'checked' : ''}>
+          <span>Tingkat ${lvl}</span>
+        </label>
+      `).join('');
+
+      onFormUserRoleChange();
+      openModal('modal-musyrif');
+    }
+
+    function toggleMusyrifLevelCheckboxes() {
+      const allChecked = document.getElementById('form-musyrif-all-levels').checked;
+      document.querySelectorAll('.musyrif-lvl-cb').forEach(cb => { cb.checked = allChecked; });
+    }
+
+    function saveMusyrifForm() {
+      const id = document.getElementById('form-musyrif-id').value;
+      const role = document.getElementById('form-musyrif-role').value;
+      const name = document.getElementById('form-musyrif-nama').value.trim();
+      const username = document.getElementById('form-musyrif-username').value.trim();
+      const password = document.getElementById('form-musyrif-password').value.trim();
+      const assignedLevels = role === 'admin2'
+        ? [...JENJANG_TINGKAT]
+        : Array.from(document.querySelectorAll('.musyrif-lvl-cb:checked')).map(cb => cb.value);
+
+      if (!name || !username || !password) {
+        showToast('Nama, username, dan password wajib diisi.', 'warning');
+        return;
+      }
+      if (role === 'musyrif' && assignedLevels.length === 0) {
+        showToast('Pilih minimal satu tingkat binaan.', 'warning');
+        return;
+      }
+
+      const duplicate = appState.users.find(u => u.username.toLowerCase() === username.toLowerCase() && u.id !== id);
+      if (duplicate) {
+        showToast('Username tersebut sudah digunakan akun lain.', 'error');
+        return;
+      }
+
+      if (id) {
+        const u = appState.users.find(usr => usr.id === id);
+        if (u) {
+          u.role = role;
+          u.name = name;
+          u.username = username;
+          u.password = password;
+          u.assignedLevels = assignedLevels;
+        }
+        showToast('Akun pengguna berhasil diperbarui.');
+      } else {
+        appState.users.push({
+          id: 'user_' + Date.now(),
+          name, username, password, role, assignedLevels
+        });
+        showToast(role === 'admin2' ? 'Akun Admin 2 (Monitoring) berhasil dibuat!' : 'Akun Musyrif/ah baru berhasil dibuat!');
+      }
+
+      saveState('full_sync');
+      closeModal('modal-musyrif');
+      renderMusyrifTable();
+    }
+
+    function deleteMusyrifAccount(userId) {
+      if (!confirm('Hapus akun pengguna ini?')) return;
+      appState.users = appState.users.filter(u => u.id !== userId);
+      saveState('full_sync');
+      renderMusyrifTable();
+      showToast('Akun pengguna telah dihapus.', 'info');
+    }
+
+    function openChangeAdminPasswordModal() {
+      const admin = appState.users.find(u => u.role === 'admin');
+      if (!admin) return;
+      document.getElementById('admin-edit-nama').value = admin.name;
+      document.getElementById('admin-edit-user').value = admin.username;
+      document.getElementById('admin-edit-pass').value = admin.password;
+      openModal('modal-admin-pass');
+    }
+
+    function saveAdminCredentials() {
+      const admin = appState.users.find(u => u.role === 'admin');
+      if (!admin) return;
+      const name = document.getElementById('admin-edit-nama').value.trim();
+      const username = document.getElementById('admin-edit-user').value.trim();
+      const password = document.getElementById('admin-edit-pass').value.trim();
+      if (!username || !password) {
+        showToast('Username dan password Admin tidak boleh kosong.', 'warning');
+        return;
+      }
+      admin.name = name || 'Administrator Utama';
+      admin.username = username;
+      admin.password = password;
+      saveState('full_sync');
+      closeModal('modal-admin-pass');
+      document.getElementById('active-user-name').textContent = admin.name;
+      showToast('Kredensial Admin Utama berhasil diperbarui!');
+    }
+
+    // =========================================================================
+    // 20. PENGATURAN KURIKULUM, UKURAN LOGO RAPOR, & KOP SURAT (B / I / U / FONT SIZE)
+    // =========================================================================
+    const KOP_FIELD_META = [
+      { key: 'arabHeader', label: 'Baris 1: Kaligrafi Arab Kop Surat', dir: 'rtl', lang: 'ar', extraClass: 'font-arab text-lg text-right' },
+      { key: 'subHeaderPondok', label: 'Baris 2: Sub-Judul Lembaga (PONDOK PESANTREN)', dir: 'ltr', lang: 'id', extraClass: '' },
+      { key: 'namaPondok', label: 'Baris 3: Nama Utama Pondok Pesantren', dir: 'ltr', lang: 'id', extraClass: 'font-bold' },
+      { key: 'motto', label: 'Baris 4: Motto / Semboyan Pesantren', dir: 'ltr', lang: 'id', extraClass: '' },
+      { key: 'alamat', label: 'Baris 5: Alamat Lengkap Lembaga', dir: 'ltr', lang: 'id', extraClass: 'text-xs' }
     ];
 
     function updateKopLogoSize(rawVal) {
-      const clamped = Math.max(45, Math.min(130, parseInt(rawVal, 10) || DEFAULT_LOGO_SIZE));
-      appState.settings.logoSize = clamped;
+      let sz = parseInt(rawVal, 10);
+      if (isNaN(sz)) sz = DEFAULT_LOGO_SIZE;
+      sz = Math.max(45, Math.min(130, sz));
 
+      appState.settings.logoSize = sz;
       const slider = document.getElementById('kop-logo-size-slider');
       const numBox = document.getElementById('kop-logo-size-number');
-      if (slider) slider.value = clamped;
-      if (numBox) numBox.value = clamped;
+      if (slider) slider.value = sz;
+      if (numBox) numBox.value = sz;
 
       liveUpdateKopPreview();
     }
@@ -5196,160 +5163,138 @@ service cloud.firestore {
     }
 
     function renderKopTypographyControls() {
-      ensureKopFormatDefaults(appState.settings);
       const s = appState.settings;
+      ensureKopFormatDefaults(s);
       const container = document.getElementById('kop-typography-controls');
 
-      container.innerHTML = KOP_FIELDS_CONFIG.map(cfg => {
-        const fmt = s.kopFormat[cfg.key];
-        const val = s[cfg.key] || '';
+      container.innerHTML = KOP_FIELD_META.map(meta => {
+        const fmt = s.kopFormat[meta.key];
         return `
           <div class="p-3 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2">
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <label class="text-xs font-bold text-slate-700">${cfg.label}</label>
-              <div class="flex items-center gap-1">
-                <button type="button" onclick="toggleKopStyle('${cfg.key}', 'bold')" title="Tebal (Bold)"
-                  class="w-7 h-7 rounded-lg text-xs font-extrabold border transition ${fmt.bold ? 'bg-[#0b2545] text-amber-300 border-[#0b2545]' : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-100'}">
+              <label class="text-xs font-bold text-slate-700">${meta.label}</label>
+              <div class="flex items-center gap-1 bg-white border border-slate-300 rounded-lg p-0.5 shadow-2xs">
+                <button type="button" onclick="toggleKopStyle('${meta.key}', 'bold')" title="Tebal (Bold)"
+                  class="w-7 h-7 rounded font-serif font-extrabold text-xs transition ${fmt.bold ? 'bg-[#0b2545] text-amber-300' : 'text-slate-600 hover:bg-slate-100'}">
                   B
                 </button>
-                <button type="button" onclick="toggleKopStyle('${cfg.key}', 'italic')" title="Miring (Italic)"
-                  class="w-7 h-7 rounded-lg text-xs italic font-serif font-bold border transition ${fmt.italic ? 'bg-[#0b2545] text-amber-300 border-[#0b2545]' : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-100'}">
+                <button type="button" onclick="toggleKopStyle('${meta.key}', 'italic')" title="Miring (Italic)"
+                  class="w-7 h-7 rounded font-serif italic font-bold text-xs transition ${fmt.italic ? 'bg-[#0b2545] text-amber-300' : 'text-slate-600 hover:bg-slate-100'}">
                   I
                 </button>
-                <button type="button" onclick="toggleKopStyle('${cfg.key}', 'underline')" title="Garis Bawah (Underline)"
-                  class="w-7 h-7 rounded-lg text-xs underline font-bold border transition ${fmt.underline ? 'bg-[#0b2545] text-amber-300 border-[#0b2545]' : 'bg-white text-slate-600 border-slate-300 hover:bg-slate-100'}">
+                <button type="button" onclick="toggleKopStyle('${meta.key}', 'underline')" title="Garis Bawah (Underline)"
+                  class="w-7 h-7 rounded font-serif underline font-bold text-xs transition ${fmt.underline ? 'bg-[#0b2545] text-amber-300' : 'text-slate-600 hover:bg-slate-100'}">
                   U
                 </button>
-                <div class="flex items-center bg-white border border-slate-300 rounded-lg px-1.5 h-7 ml-1" title="Ukuran Huruf (pt)">
+                <div class="h-4 w-px bg-slate-200 mx-1"></div>
+                <div class="flex items-center gap-1 px-1.5" title="Ukuran Huruf (pt)">
+                  <span class="text-[10px] font-bold text-slate-400">pt</span>
                   <input type="number" step="0.5" min="7" max="32" value="${fmt.size}"
-                    onchange="updateKopFontSize('${cfg.key}', this.value)"
-                    class="w-11 text-center text-xs font-bold text-slate-800 outline-none bg-transparent">
-                  <span class="text-[10px] text-slate-400 font-bold">pt</span>
+                    onchange="updateKopFontSize('${meta.key}', this.value)"
+                    class="w-12 text-center text-xs font-extrabold text-[#0b2545] outline-none bg-transparent" />
                 </div>
               </div>
             </div>
-            <input type="text" id="${cfg.inputId}" dir="${cfg.dir}" value="${val.replace(/"/g, '&quot;')}"
-              oninput="liveUpdateKopPreview()"
-              class="w-full bg-white border border-slate-300 rounded-xl px-3 py-1.5 text-sm ${cfg.extraClass} focus:ring-2 focus:ring-sky-600 outline-none">
+            <input
+              type="text"
+              id="set-kop-${meta.key}"
+              dir="${meta.dir}"
+              lang="${meta.lang}"
+              value="${(s[meta.key] || '').replace(/"/g, '&quot;')}"
+              oninput="onKopTextInput('${meta.key}', this.value)"
+              class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 ${meta.extraClass}"
+            />
           </div>
         `;
       }).join('');
     }
 
-    function toggleKopStyle(fieldKey, prop) {
+    function onKopTextInput(key, val) {
+      appState.settings[key] = val;
+      if (key === 'arabHeader') {
+        const loginArabEl = document.getElementById('login-arab-title');
+        if (loginArabEl) loginArabEl.textContent = val;
+      }
+      liveUpdateKopPreview();
+    }
+
+    function toggleKopStyle(key, prop) {
       ensureKopFormatDefaults(appState.settings);
-      appState.settings.kopFormat[fieldKey][prop] = !appState.settings.kopFormat[fieldKey][prop];
+      appState.settings.kopFormat[key][prop] = !appState.settings.kopFormat[key][prop];
       renderKopTypographyControls();
       liveUpdateKopPreview();
     }
 
-    function updateKopFontSize(fieldKey, rawSize) {
+    function updateKopFontSize(key, val) {
+      const num = parseFloat(val);
+      if (isNaN(num)) return;
       ensureKopFormatDefaults(appState.settings);
-      const parsed = Math.max(7, Math.min(32, parseFloat(rawSize) || 11));
-      appState.settings.kopFormat[fieldKey].size = parsed;
+      appState.settings.kopFormat[key].size = Math.max(7, Math.min(32, num));
       liveUpdateKopPreview();
     }
 
     function liveUpdateKopPreview() {
-      const previewWrapper = document.getElementById('live-kop-preview-wrapper');
-      if (!previewWrapper) return;
-      const tempSettings = JSON.parse(JSON.stringify(appState.settings));
-      KOP_FIELDS_CONFIG.forEach(cfg => {
-        const inp = document.getElementById(cfg.inputId);
-        if (inp) tempSettings[cfg.key] = inp.value;
-      });
-      previewWrapper.innerHTML = buildKopHeaderBlockHTML(tempSettings);
+      const previewEl = document.getElementById('live-kop-preview-wrapper');
+      if (!previewEl) return;
+      previewEl.innerHTML = buildKopHeaderBlockHTML(appState.settings);
     }
 
     function renderSettingsTab() {
       const s = appState.settings;
       ensureKopFormatDefaults(s);
 
-      const logoPx = Math.max(45, Math.min(130, parseInt(s.logoSize, 10) || DEFAULT_LOGO_SIZE));
+      const currentLogoSz = Math.max(45, Math.min(130, parseInt(s.logoSize, 10) || DEFAULT_LOGO_SIZE));
       const slider = document.getElementById('kop-logo-size-slider');
       const numBox = document.getElementById('kop-logo-size-number');
-      if (slider) slider.value = logoPx;
-      if (numBox) numBox.value = logoPx;
+      if (slider) slider.value = currentLogoSz;
+      if (numBox) numBox.value = currentLogoSz;
 
       renderKopTypographyControls();
+      liveUpdateKopPreview();
 
       document.getElementById('set-semester').value = s.semester;
       document.getElementById('set-tahun').value = s.tahunAjaran;
       document.getElementById('set-tanggal').value = s.tanggalCetak;
-      document.getElementById('set-paper-size').value = s.paperSize || 'A4';
       document.getElementById('set-mudir').value = s.mudir;
       document.getElementById('set-judul-bagian2').value = s.judulBagian2;
+      syncPaperSizeUI();
 
-      liveUpdateKopPreview();
+      const selectedLevel = document.getElementById('settings-curriculum-level').value;
+      const checkedIds = (appState.levelSubjects && appState.levelSubjects[selectedLevel]) || [];
+      const subChecklistContainer = document.getElementById('settings-subject-checklist');
 
-      const selectedLvl = document.getElementById('settings-curriculum-level').value;
-      const checkedIds = (appState.levelSubjects && appState.levelSubjects[selectedLvl]) || [];
-      const subContainer = document.getElementById('settings-subject-checklist');
-
-      subContainer.innerHTML = appState.subjects.map(sub => {
+      subChecklistContainer.innerHTML = appState.subjects.map((sub, idx) => {
         const isChecked = checkedIds.includes(sub.id);
         return `
-          <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl border ${isChecked ? 'bg-sky-50/70 border-sky-300' : 'bg-slate-50 border-slate-200'}">
-            <label class="flex items-center gap-2.5 flex-1 cursor-pointer min-w-0">
-              <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleSubjectFromSettings('${selectedLvl}', '${sub.id}', this.checked)" class="w-4 h-4 rounded text-[#134074]">
-              <input type="text" value="${sub.name}" onchange="updateSubjectMeta('${sub.id}', 'name', this.value)" class="w-full bg-white border border-slate-300 rounded-lg px-2 py-1 text-xs font-bold text-slate-800">
-            </label>
-            <div class="flex items-center gap-1.5 shrink-0">
-              <input type="number" value="${sub.kkm}" onchange="updateSubjectMeta('${sub.id}', 'kkm', this.value)" class="w-12 bg-white border border-slate-300 rounded-lg px-1.5 py-1 text-xs text-center font-bold">
-              <button onclick="deleteSubject('${sub.id}')" class="p-1 text-rose-500 hover:bg-rose-100 rounded-lg" title="Hapus Mapel">
-                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-              </button>
+          <div class="flex items-center gap-2 p-2.5 rounded-xl border ${isChecked ? 'bg-sky-50/70 border-sky-300' : 'bg-slate-50 border-slate-200'}">
+            <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleSubjectInSettingsLevel('${selectedLevel}', '${sub.id}', this.checked)" class="w-4 h-4 rounded text-[#134074]">
+            <input type="text" value="${sub.name}" onchange="updateSubjectMaster('${sub.id}', 'name', this.value)" class="flex-1 bg-white border border-slate-300 rounded-lg px-2 py-1 text-xs font-bold">
+            <div class="flex items-center gap-1">
+              <span class="text-[10px] font-bold text-slate-400">KKM</span>
+              <input type="number" value="${sub.kkm}" onchange="updateSubjectMaster('${sub.id}', 'kkm', this.value)" class="w-12 bg-white border border-slate-300 rounded-lg px-1 py-1 text-xs text-center font-bold">
             </div>
+            <button onclick="deleteSubjectMaster('${sub.id}')" class="p-1 text-rose-500 hover:bg-rose-50 rounded-lg" title="Hapus Mapel">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            </button>
           </div>
         `;
       }).join('');
 
       const progContainer = document.getElementById('settings-program-list');
       progContainer.innerHTML = appState.programs.map((prog, idx) => `
-        <div class="flex items-center gap-2 bg-slate-50 p-2 rounded-xl border border-slate-200">
-          <span class="text-xs font-bold text-slate-400 w-5 text-center">${idx + 1}.</span>
-          <input type="text" value="${prog.name}" onchange="updateProgramName('${prog.id}', this.value)" class="flex-1 bg-white border border-slate-300 rounded-lg px-3 py-1.5 text-sm font-semibold">
-          <button onclick="deleteProgram('${prog.id}')" class="p-1.5 text-rose-500 hover:bg-rose-100 rounded-lg" title="Hapus Program">
+        <div class="flex items-center gap-2 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+          <span class="w-6 text-center font-bold text-xs text-slate-400">${idx + 1}.</span>
+          <input type="text" value="${prog.name}" onchange="updateProgramMaster('${prog.id}', this.value)" class="flex-1 bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-sm font-semibold">
+          <button onclick="deleteProgramMaster('${prog.id}')" class="p-1.5 text-rose-500 hover:bg-rose-50 rounded-lg" title="Hapus Program">
             <i data-lucide="trash-2" class="w-4 h-4"></i>
           </button>
         </div>
       `).join('');
 
-      refreshIcons(document.getElementById('tab-pengaturan-master'));
+      refreshIcons();
     }
 
-    function saveKopSettings() {
-      const s = appState.settings;
-      KOP_FIELDS_CONFIG.forEach(cfg => {
-        const inp = document.getElementById(cfg.inputId);
-        if (inp) s[cfg.key] = inp.value;
-      });
-      const numBox = document.getElementById('kop-logo-size-number');
-      if (numBox) {
-        s.logoSize = Math.max(45, Math.min(130, parseInt(numBox.value, 10) || DEFAULT_LOGO_SIZE));
-      }
-      s.semester = document.getElementById('set-semester').value.trim();
-      s.tahunAjaran = document.getElementById('set-tahun').value.trim();
-      s.tanggalCetak = document.getElementById('set-tanggal').value.trim();
-      s.paperSize = document.getElementById('set-paper-size').value === 'F4' ? 'F4' : 'A4';
-      s.mudir = document.getElementById('set-mudir').value.trim();
-      s.judulBagian2 = document.getElementById('set-judul-bagian2').value.trim();
-
-      const loginArabEl = document.getElementById('login-arab-title');
-      if (loginArabEl) loginArabEl.textContent = s.arabHeader;
-
-      appState.students.forEach(std => {
-        if (!std.isManualCatatan) std.customCatatan = generateCatatanWali(std);
-      });
-
-      syncPaperSizeUI();
-      saveState('full_sync');
-      updateHeaderInfo();
-      liveUpdateKopPreview();
-      showToast('Pengaturan ukuran logo, kertas, kop surat & identitas berhasil disimpan!');
-    }
-
-    function toggleSubjectFromSettings(kelas, subId, isChecked) {
+    function toggleSubjectInSettingsLevel(kelas, subId, isChecked) {
       if (!appState.levelSubjects[kelas]) appState.levelSubjects[kelas] = [];
       if (isChecked) {
         if (!appState.levelSubjects[kelas].includes(subId)) appState.levelSubjects[kelas].push(subId);
@@ -5360,81 +5305,120 @@ service cloud.firestore {
       renderSettingsTab();
     }
 
-    function updateSubjectMeta(subId, field, value) {
+    function saveKopSettings() {
+      const s = appState.settings;
+      KOP_FIELD_META.forEach(meta => {
+        const el = document.getElementById(`set-kop-${meta.key}`);
+        if (el) s[meta.key] = el.value.trim();
+      });
+
+      const logoSlider = document.getElementById('kop-logo-size-slider');
+      if (logoSlider) {
+        s.logoSize = Math.max(45, Math.min(130, parseInt(logoSlider.value, 10) || DEFAULT_LOGO_SIZE));
+      }
+
+      const paperEl = document.getElementById('set-paper-size');
+      if (paperEl) {
+        s.paperSize = paperEl.value === 'F4' ? 'F4' : 'A4';
+      }
+
+      s.semester = document.getElementById('set-semester').value.trim();
+      s.tahunAjaran = document.getElementById('set-tahun').value.trim();
+      s.tanggalCetak = document.getElementById('set-tanggal').value.trim();
+      s.mudir = document.getElementById('set-mudir').value.trim();
+      s.judulBagian2 = document.getElementById('set-judul-bagian2').value.trim();
+
+      const loginArabEl = document.getElementById('login-arab-title');
+      if (loginArabEl) loginArabEl.textContent = s.arabHeader;
+
+      saveState('full_sync');
+      updateHeaderInfo();
+      syncPaperSizeUI();
+      liveUpdateKopPreview();
+      showToast('Pengaturan ukuran logo, kertas & kop surat rapor berhasil disimpan!');
+    }
+
+    function updateSubjectMaster(subId, field, value) {
       const sub = appState.subjects.find(s => s.id === subId);
       if (!sub) return;
-      if (field === 'kkm') sub.kkm = parseInt(value, 10) || 75;
-      else sub.name = value.trim();
+      if (field === 'name') sub.name = value.trim() || sub.name;
+      if (field === 'kkm') sub.kkm = parseFloat(value) || 75;
       saveState('full_sync');
+      showToast('Master mata pelajaran diperbarui.');
     }
 
     function addNewCustomSubject() {
-      const newSub = {
-        id: 'sub_' + Date.now(),
-        name: 'Mata Pelajaran Baru',
-        kkm: 75
-      };
+      const name = prompt('Masukkan nama mata pelajaran baru:');
+      if (!name || !name.trim()) return;
+      const newSub = { id: 'sub_' + Date.now(), name: name.trim(), kkm: 75 };
       appState.subjects.push(newSub);
-      const selectedLvl = document.getElementById('settings-curriculum-level').value;
-      if (!appState.levelSubjects[selectedLvl]) appState.levelSubjects[selectedLvl] = [];
-      appState.levelSubjects[selectedLvl].push(newSub.id);
+
+      const selectedLevel = document.getElementById('settings-curriculum-level').value;
+      if (!appState.levelSubjects[selectedLevel]) appState.levelSubjects[selectedLevel] = [];
+      appState.levelSubjects[selectedLevel].push(newSub.id);
+
       saveState('full_sync');
       renderSettingsTab();
-      showToast('Mata pelajaran baru berhasil ditambahkan.');
+      showToast(`Mata pelajaran "${newSub.name}" ditambahkan & diaktifkan di Tingkat ${selectedLevel}.`);
     }
 
-    function deleteSubject(subId) {
+    function deleteSubjectMaster(subId) {
+      if (appState.subjects.length <= 1) {
+        showToast('Minimal harus terdapat 1 mata pelajaran.', 'warning');
+        return;
+      }
+      if (!confirm('Hapus mata pelajaran ini dari seluruh jenjang tingkat?')) return;
       appState.subjects = appState.subjects.filter(s => s.id !== subId);
       Object.keys(appState.levelSubjects).forEach(lvl => {
-        appState.levelSubjects[lvl] = (appState.levelSubjects[lvl] || []).filter(id => id !== subId);
+        appState.levelSubjects[lvl] = appState.levelSubjects[lvl].filter(id => id !== subId);
       });
       saveState('full_sync');
       renderSettingsTab();
-      showToast('Mata pelajaran telah dihapus.', 'info');
+      showToast('Mata pelajaran dihapus.', 'info');
     }
 
-    function updateProgramName(progId, value) {
+    function updateProgramMaster(progId, value) {
       const prog = appState.programs.find(p => p.id === progId);
-      if (prog) {
-        prog.name = value.trim();
-        saveState('full_sync');
-      }
+      if (!prog) return;
+      prog.name = value.trim() || prog.name;
+      saveState('full_sync');
+      showToast('Nama program diperbarui.');
     }
 
     function addNewProgram() {
-      appState.programs.push({
-        id: 'prog_' + Date.now(),
-        name: 'Program Kepesantrenan Baru'
+      const name = prompt('Masukkan nama Program Kepesantrenan baru (misal: Tahfidzul Qur’an):');
+      if (!name || !name.trim()) return;
+      const newProg = { id: 'prog_' + Date.now(), name: name.trim() };
+      appState.programs.push(newProg);
+      appState.students.forEach(std => {
+        if (!std.programDescriptions) std.programDescriptions = {};
+        std.programDescriptions[newProg.id] = generateProgramDescription(std, newProg);
       });
       saveState('full_sync');
       renderSettingsTab();
       showToast('Program kepesantrenan ditambahkan.');
     }
 
-    function deleteProgram(progId) {
+    function deleteProgramMaster(progId) {
+      if (!confirm('Hapus program kepesantrenan ini?')) return;
       appState.programs = appState.programs.filter(p => p.id !== progId);
       saveState('full_sync');
       renderSettingsTab();
-      showToast('Program kepesantrenan dihapus.', 'info');
+      showToast('Program dihapus.', 'info');
     }
 
     // =========================================================================
-    // 21. BACKUP / MERGE JSON & RESET
+    // 21. BACKUP / RESTORE JSON & RESET DATA
     // =========================================================================
     function exportSyncJSON() {
-      const payload = {
-        exportedAt: new Date().toISOString(),
-        app: 'E-Rapor Al Firdaus Kemiling',
-        data: appState
-      };
-      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify(appState, null, 2)], { type: 'application/json' });
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `Backup_ERapor_AlFirdaus_${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `Cadangan_ERapor_AlFirdaus_${new Date().toISOString().slice(0, 10)}.json`;
       a.click();
       URL.revokeObjectURL(url);
-      showToast('File cadangan JSON berhasil diunduh!');
+      showToast('File cadangan (.json) berhasil diunduh.');
     }
 
     function importAndMergeJSON(event) {
@@ -5443,42 +5427,35 @@ service cloud.firestore {
       const reader = new FileReader();
       reader.onload = function (e) {
         try {
-          const parsed = JSON.parse(e.target.result);
-          const incoming = parsed.data || parsed;
-          if (!Array.isArray(incoming.students)) {
-            showToast('Format file JSON tidak dikenali.', 'error');
-            return;
+          const incoming = JSON.parse(e.target.result);
+          if (!incoming || !Array.isArray(incoming.students)) {
+            throw new Error('Format file tidak valid.');
           }
 
-          let updatedCount = 0, addedCount = 0;
           incoming.students.forEach(incStd => {
-            const existing = appState.students.find(
-              s => s.id === incStd.id || (s.nama.toLowerCase() === incStd.nama.toLowerCase() && s.kelas === incStd.kelas)
+            const existingIdx = appState.students.findIndex(s =>
+              (incStd.nis && s.nis === incStd.nis && s.kelas === incStd.kelas) ||
+              (s.nama.toLowerCase() === incStd.nama.toLowerCase() && s.kelas === incStd.kelas)
             );
-            if (existing) {
-              existing.scores = { ...existing.scores, ...incStd.scores };
-              existing.programGrades = { ...existing.programGrades, ...incStd.programGrades };
-              existing.programDescriptions = { ...existing.programDescriptions, ...incStd.programDescriptions };
-              if (incStd.isManualCatatan) {
-                existing.customCatatan = incStd.customCatatan;
-                existing.isManualCatatan = true;
-              } else if (!existing.isManualCatatan) {
-                existing.customCatatan = generateCatatanWali(existing);
-              }
-              updatedCount++;
+            if (existingIdx >= 0) {
+              const cur = appState.students[existingIdx];
+              appState.students[existingIdx] = {
+                ...cur, ...incStd,
+                scores: { ...(cur.scores || {}), ...(incStd.scores || {}) },
+                programGrades: { ...(cur.programGrades || {}), ...(incStd.programGrades || {}) },
+                programDescriptions: { ...(cur.programDescriptions || {}), ...(incStd.programDescriptions || {}) }
+              };
             } else {
               appState.students.push(incStd);
-              addedCount++;
             }
           });
 
           saveState('full_sync');
           closeModal('modal-sync');
           renderGradeGrid();
-          renderSantriTable();
-          showToast(`Sinkronisasi selesai! ${updatedCount} diperbarui, ${addedCount} ditambahkan.`);
+          showToast('Data berhasil digabung & tersinkron ke Firebase!');
         } catch (err) {
-          showToast('Gagal membaca file JSON.', 'error');
+          showToast('File JSON tidak valid atau rusak.', 'error');
         }
         event.target.value = '';
       };
@@ -5486,15 +5463,14 @@ service cloud.firestore {
     }
 
     function resetToDemoData() {
+      if (!confirm('PERINGATAN: Seluruh data akan dikembalikan ke contoh awal. Lanjutkan?')) return;
       localStorage.removeItem(STORAGE_KEY);
       localStorage.removeItem(PENDING_QUEUE_KEY);
-      sessionStorage.removeItem(SESSION_KEY);
+      appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      saveState('full_sync');
       location.reload();
     }
 
-    // =========================================================================
-    // BOOTSTRAP
-    // =========================================================================
     window.addEventListener('DOMContentLoaded', initApp);
   </script>
 </body>
